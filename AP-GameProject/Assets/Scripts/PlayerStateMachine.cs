@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class PlayerStateMachine : MonoBehaviour
 {
@@ -17,6 +18,12 @@ public class PlayerStateMachine : MonoBehaviour
     public Vector2 MoveInput { get; private set; }
     public Vector2 LastMovedDirection { get; private set; }
     public bool AttackInput { get; private set; }
+
+    public static List<PlayerStateMachine> ActivePlayers = new List<PlayerStateMachine>();
+
+    // ۲. متغیر تعیین طبقه کاراکتر
+    [Header("Elevation")]
+    public int currentFloor = 1;
 
     void Awake()
     {
@@ -83,5 +90,23 @@ public class PlayerStateMachine : MonoBehaviour
         {
             AttackInput = Input.GetKeyDown(KeyCode.Return);
         }
+    }
+
+    
+
+    // ... بقیه کدهای خودت (مثل استیت ماشین و متدهای آپدیت) اینجا هستند ...
+
+    // ۳. متدهای ثبت‌نام و حذف از لیست
+    private void OnEnable()
+    {
+        if (!ActivePlayers.Contains(this))
+        {
+            ActivePlayers.Add(this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        ActivePlayers.Remove(this);
     }
 }

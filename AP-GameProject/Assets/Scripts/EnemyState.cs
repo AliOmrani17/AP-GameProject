@@ -11,8 +11,8 @@ public abstract class EnemyState
         this.stateMachine = stateMachine;
     }
 
-    public virtual void Enter() { }
-    public virtual void Update() { }
-    public virtual void PhysicsUpdate() { }
-    public virtual void Exit() { }
+    public abstract void Enter();
+    public abstract void Update();
+    public abstract void FixedUpdate();
+    public abstract void Exit();
 }

@@ -1,10 +1,11 @@
 ﻿using UnityEngine;
 
-public abstract class EnemyBase : MonoBehaviour
+public abstract class EnemyBase : MonoBehaviour, IDamageable
 {
     [Header("Base Components")]
     public Rigidbody2D Rb { get; private set; }
     public Animator Anim { get; private set; }
+    public SpriteRenderer Sr { get; private set; }
     public EnemyStateMachine StateMachine { get; private set; }
 
     [Header("Base Stats")]
@@ -12,8 +13,19 @@ public abstract class EnemyBase : MonoBehaviour
     public float detectionRadius = 7f;
     public float attackRadius = 1.5f;
 
+    [Header("Hit & Stun Settings")]
+    public float hitStunDuration = 0.4f;
+    public float knockbackForce = 3.5f;
+
+    [Header("Health System")]
+    public int maxHealth = 100;
+    public int currentHealth;
+    public bool isDead = false;
+
     [Header("Elevation System")]
-    public int currentFloor = 1; // طبقه فعلی خود انمی (1، 2 یا 3)
+    public int currentFloor = 1;
+
+    public Vector2 LastLookDirection { get; set; }
 
     protected Transform currentTarget;
 
@@ -21,60 +33,78 @@ public abstract class EnemyBase : MonoBehaviour
     {
         Rb = GetComponent<Rigidbody2D>();
         Anim = GetComponent<Animator>();
+        Sr = GetComponent<SpriteRenderer>();
         StateMachine = new EnemyStateMachine();
+        LastLookDirection = new Vector2(0, -1);
     }
 
     protected virtual void Start()
     {
-        // این متد را اینجا می‌نویسیم تا خطای کامپایل MeleeEnemyBase برطرف شود
+        currentHealth = maxHealth;
     }
 
     protected virtual void Update()
     {
-        FindClosestPlayer();
+        if (isDead) return;
 
-        // اگر استیت ماشین مقداردهی شده بود، آپدیتش کن
+        FindClosestPlayer();
         StateMachine.CurrentState?.Update();
     }
 
     protected virtual void FixedUpdate()
     {
-        StateMachine.CurrentState?.PhysicsUpdate();
+        if (isDead) return;
+
+        StateMachine.CurrentState?.FixedUpdate();
     }
 
     public void FindClosestPlayer()
     {
-        // پیدا کردن اسکریپتی که روی کاراکترهای پلیر چسبیده (باید بجای Player اسم کلاس مونو پلیرت را بگذاری)
-        if (PlayerStateMachine.ActivePlayers.Count == 0)
-        {
-            currentTarget = null;
-            return;
-        }
+        if (isDead) return;
 
-        Transform closest = null;
-        float minDistance = Mathf.Infinity;
+        PlayerStateMachine closestPlayer = null;
+        float closestDistance = Mathf.Infinity;
 
         foreach (var player in PlayerStateMachine.ActivePlayers)
         {
-            // فیلتر طبقات مپ: اگر شوالیه در طبقه انمی نباشد، انمی او را نادیده می‌گیرد
+            if (player.isDead) continue;
             if (player.currentFloor != this.currentFloor) continue;
 
             float distance = Vector2.Distance(transform.position, player.transform.position);
-
-            // چک کردن محدوده رادار دید انمی
-            if (distance < minDistance && distance <= detectionRadius)
+            if (distance < detectionRadius && distance < closestDistance)
             {
-                minDistance = distance;
-                closest = player.transform;
+                closestDistance = distance;
+                closestPlayer = player;
             }
         }
 
-        currentTarget = closest;
+        currentTarget = closestPlayer != null ? closestPlayer.transform : null;
+    }
+
+    public virtual void TakeDamage(int damageAmount)
+    {
+        if (isDead) return;
+
+        currentHealth -= damageAmount;
+
+        if (currentTarget != null)
+        {
+            Vector2 knockbackDirection = ((Vector2)transform.position - (Vector2)currentTarget.position).normalized;
+            Rb.linearVelocity = knockbackDirection * knockbackForce;
+        }
+
+        if (currentHealth <= 0)
+        {
+            StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
+        }
+        else
+        {
+            StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
+        }
     }
 
     public Transform GetTarget() => currentTarget;
 
-    // رسم دایره رادار در ادیتور برای اینکه راحت‌تر محدوده دید انمی را تنظیم کنی
     protected virtual void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

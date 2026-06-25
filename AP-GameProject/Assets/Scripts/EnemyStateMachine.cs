@@ -10,7 +10,7 @@ public class EnemyStateMachine
 
     public void ChangeState(EnemyState newState)
     {
-        CurrentState.Exit();
+        CurrentState?.Exit();
         CurrentState = newState;
         CurrentState.Enter();
     }

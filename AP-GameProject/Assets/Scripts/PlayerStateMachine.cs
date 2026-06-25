@@ -7,6 +7,24 @@ public class PlayerStateMachine : MonoBehaviour
     public int playerID;
     public float moveSpeed;
 
+    [Header("Health System")]
+    public int maxHealth = 100;
+    public int currentHealth;
+    public bool isDead = false;
+
+    [Header("Attack Settings (تغییر پویا در یونیتی و کد)")]
+    [SerializeField] private int baseAttackDamage = 25;
+    public float attackRadius = 1.2f;
+    public float attackDuration = 0.4f;
+    public float attackOffset = 0.8f; // فاصله نقطه مرکز دایره ضربه از پلیر
+
+    // پروپرتی عمومی برای دسترسی و تغییر دمیج از کدهای دیگر (مثال: معجون یا لول آپ)
+    public int AttackDamage
+    {
+        get => baseAttackDamage;
+        set => baseAttackDamage = value;
+    }
+
     [Header("State System")]
     private PlayerBaseState currentState;
     public PlayerIdleState IdleState { get; private set; }
@@ -21,7 +39,6 @@ public class PlayerStateMachine : MonoBehaviour
 
     public static List<PlayerStateMachine> ActivePlayers = new List<PlayerStateMachine>();
 
-    // ۲. متغیر تعیین طبقه کاراکتر
     [Header("Elevation")]
     public int currentFloor = 1;
 
@@ -39,18 +56,22 @@ public class PlayerStateMachine : MonoBehaviour
 
     void Start()
     {
+        currentHealth = maxHealth;
         SwitchState(IdleState);
     }
 
     void Update()
     {
-        ReadInput();
+        if (isDead) return;
 
+        ReadInput();
         currentState?.Update();
     }
 
     void FixedUpdate()
     {
+        if (isDead) return;
+
         currentState?.FixedUpdate();
     }
 
@@ -59,6 +80,20 @@ public class PlayerStateMachine : MonoBehaviour
         currentState?.Exit();
         currentState = newState;
         currentState.Enter();
+    }
+
+    public void TakeDamage(int damageAmount)
+    {
+        if (isDead) return;
+
+        currentHealth -= damageAmount;
+
+        if (currentHealth <= 0)
+        {
+            isDead = true;
+            Rb.linearVelocity = Vector2.zero;
+            Anim.Play("Death");
+        }
     }
 
     private void ReadInput()
@@ -92,11 +127,6 @@ public class PlayerStateMachine : MonoBehaviour
         }
     }
 
-    
-
-    // ... بقیه کدهای خودت (مثل استیت ماشین و متدهای آپدیت) اینجا هستند ...
-
-    // ۳. متدهای ثبت‌نام و حذف از لیست
     private void OnEnable()
     {
         if (!ActivePlayers.Contains(this))
@@ -108,5 +138,13 @@ public class PlayerStateMachine : MonoBehaviour
     private void OnDisable()
     {
         ActivePlayers.Remove(this);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        // رسم دایره دیباگ کاملاً متصل به مقادیر زنده اینسپکتور یونیتی
+        Vector2 attackPosition = (Vector2)transform.position + LastMovedDirection * attackOffset;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(attackPosition, attackRadius);
     }
 }

@@ -2,31 +2,59 @@
 
 public class PlayerAttackState : PlayerBaseState
 {
+    private PlayerStateMachine player;
     private float attackTimer;
-    private float attackDuration = 0.9f;
+    private bool hasSlashed;
 
-    public PlayerAttackState(PlayerStateMachine stateMachine) : base(stateMachine) { }
+    public PlayerAttackState(PlayerStateMachine player) : base(player)
+    {
+        this.player = player;
+    }
 
     public override void Enter()
     {
-        stateMachine.Rb.linearVelocity = Vector2.zero;
-
-        stateMachine.Anim.Play("Attack");
-
-        attackTimer = attackDuration;
+        player.Rb.linearVelocity = Vector2.zero;
+        player.Anim.Play("Attack");
+        attackTimer = player.attackDuration;
+        hasSlashed = false;
     }
 
     public override void Update()
     {
         attackTimer -= Time.deltaTime;
 
+        if (!hasSlashed && (player.attackDuration - attackTimer) >= 0.2f)
+        {
+            PerformSwordSlash();
+            hasSlashed = true;
+        }
+
         if (attackTimer <= 0)
         {
-            stateMachine.SwitchState(stateMachine.IdleState);
+            player.SwitchState(player.IdleState);
+        }
+    }
+
+    private void PerformSwordSlash()
+    {
+        Vector2 attackPosition = (Vector2)player.transform.position + player.LastMovedDirection * player.attackOffset;
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(attackPosition, player.attackRadius);
+
+        foreach (Collider2D collider in hitColliders)
+        {
+            IDamageable damageable = collider.GetComponent<IDamageable>();
+
+            if (damageable != null && collider.gameObject != player.gameObject)
+            {
+                EnemyBase enemy = collider.GetComponent<EnemyBase>();
+                if (enemy != null && enemy.currentFloor == player.currentFloor)
+                {
+                    damageable.TakeDamage(player.AttackDamage);
+                }
+            }
         }
     }
 
     public override void FixedUpdate() { }
-
     public override void Exit() { }
 }

@@ -6,7 +6,7 @@ public class EnemyChaseState : EnemyState
 
     public override void Enter()
     {
-        enemy.Anim.Play("Move");
+        enemy.Anim.Play("Walk");
     }
 
     public override void Update()

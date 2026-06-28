@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class PlayerStateMachine : MonoBehaviour
 {
+    public enum PlayerType { Knight, Archer }
+    [Header("Character Class Settings")]
+    public PlayerType playerType;
+
     [Header("Player Settings")]
     public int playerID;
     public float moveSpeed;
@@ -12,7 +16,7 @@ public class PlayerStateMachine : MonoBehaviour
     public int currentHealth;
     public bool isDead = false;
 
-    [Header("Attack Settings (تغییر پویا در یونیتی و کد)")]
+    [Header("Attack Settings")]
     [SerializeField] private int baseAttackDamage = 25;
     public float attackRadius = 1.2f;
     public float attackDuration = 0.4f;
@@ -29,7 +33,7 @@ public class PlayerStateMachine : MonoBehaviour
     private PlayerBaseState currentState;
     public PlayerIdleState IdleState { get; private set; }
     public PlayerMoveState MoveState { get; private set; }
-    public PlayerAttackState AttackState { get; private set; }
+    public PlayerBaseState AttackState { get; private set; }
 
     public Rigidbody2D Rb { get; private set; }
     public Animator Anim { get; private set; }
@@ -42,6 +46,13 @@ public class PlayerStateMachine : MonoBehaviour
     [Header("Elevation")]
     public int currentFloor = 1;
 
+    public GameObject arrowPrefab;
+
+    [Header("Ranged Attack Settings")]
+    public Transform arrowSpawnPoint;
+    public float shootDelay = 0.9f;
+
+
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
@@ -49,7 +60,16 @@ public class PlayerStateMachine : MonoBehaviour
 
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
-        AttackState = new PlayerAttackState(this);
+
+        // بررسی نوع پلیر برای تخصیص استیت حمله مناسب
+        if (playerType == PlayerType.Knight)
+        {
+            AttackState = new PlayerAttackState(this); // استیت شمشیرزنی قبلی
+        }
+        else if (playerType == PlayerType.Archer)
+        {
+            AttackState = new PlayerRangedAttackState(this); // استیت تیراندازی جدید
+        }
 
         LastMovedDirection = new Vector2(0, -1);
     }
@@ -98,13 +118,13 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void ReadInput()
     {
-        if (playerID == 1)
+        if (playerType == PlayerType.Knight)
         {
             float x = (Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0);
             float y = (Input.GetKey(KeyCode.W) ? 1 : 0) - (Input.GetKey(KeyCode.S) ? 1 : 0);
             MoveInput = new Vector2(x, y);
         }
-        else if (playerID == 2)
+        else if (playerType == PlayerType.Archer)
         {
             float x = (Input.GetKey(KeyCode.RightArrow) ? 1 : 0) - (Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
             float y = (Input.GetKey(KeyCode.UpArrow) ? 1 : 0) - (Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
@@ -117,11 +137,11 @@ public class PlayerStateMachine : MonoBehaviour
             LastMovedDirection = MoveInput;
         }
 
-        if (playerID == 1)
+        if (playerType == PlayerType.Knight)
         {
             AttackInput = Input.GetKeyDown(KeyCode.Space);
         }
-        else if (playerID == 2)
+        else if (playerType == PlayerType.Archer)
         {
             AttackInput = Input.GetKeyDown(KeyCode.Return);
         }
@@ -142,9 +162,12 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        // رسم دایره دیباگ کاملاً متصل به مقادیر زنده اینسپکتور یونیتی
-        Vector2 attackPosition = (Vector2)transform.position + LastMovedDirection * attackOffset;
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(attackPosition, attackRadius);
+        // فقط اگر پلیر از نوع شوالیه بود، دایره دیباگ ضربه رو رسم کن
+        if (playerType == PlayerType.Knight)
+        {
+            Vector2 attackPosition = (Vector2)transform.position + LastMovedDirection * attackOffset;
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(attackPosition, attackRadius);
+        }
     }
 }

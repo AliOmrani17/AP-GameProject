@@ -14,8 +14,12 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     public float attackRadius = 1.5f;
 
     [Header("Hit & Stun Settings")]
-    public float hitStunDuration = 0.4f;
-    public float knockbackForce = 3.5f;
+    public float hitStunDuration = 0.52f;
+    public float knockbackForce = 3f;    
+    public float knockbackDelay = 0.2f;
+
+    [Header("Arrow Settings")]
+    public float arrowChaseDistance = 10f;
 
     [Header("Health System")]
     public int maxHealth = 100;
@@ -58,6 +62,30 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         StateMachine.CurrentState?.FixedUpdate();
     }
 
+    // ۱. متد ضربه نزدیک (مثل شمشیر شوالیه - انمی جابجا نمی‌شود)
+    public virtual void TakeDamage(int damageAmount)
+    {
+        if (isDead) return;
+        currentHealth -= damageAmount;
+
+        if (currentHealth <= 0)
+            StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
+        else
+            StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
+    }
+
+    // ۲. متد ضربه از راه دور (مخصوص تیر کماندار - موقعیت شلیک‌کننده را می‌گیرد)
+    public virtual void TakeDamage(int damageAmount, Vector2 shooterPosition)
+    {
+        if (isDead) return;
+        currentHealth -= damageAmount;
+
+        if (currentHealth <= 0)
+            StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
+        else
+            StateMachine.ChangeState(new EnemyHitState(this, StateMachine, shooterPosition));
+    }
+
     public void FindClosestPlayer()
     {
         if (isDead) return;
@@ -79,28 +107,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         }
 
         currentTarget = closestPlayer != null ? closestPlayer.transform : null;
-    }
-
-    public virtual void TakeDamage(int damageAmount)
-    {
-        if (isDead) return;
-
-        currentHealth -= damageAmount;
-
-        if (currentTarget != null)
-        {
-            Vector2 knockbackDirection = ((Vector2)transform.position - (Vector2)currentTarget.position).normalized;
-            Rb.linearVelocity = knockbackDirection * knockbackForce;
-        }
-
-        if (currentHealth <= 0)
-        {
-            StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
-        }
-        else
-        {
-            StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
-        }
     }
 
     public Transform GetTarget() => currentTarget;

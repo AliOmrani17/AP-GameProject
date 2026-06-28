@@ -35,16 +35,16 @@ AnimationClip:
     - time: 0.33333334
       value: {fileID: 7088132145924055914, guid: 9e5d89131927d3e4980fc8a67eb5b570,
         type: 3}
-    - time: 1.2166667
+    - time: 1.1666666
       value: {fileID: 8005952561991407602, guid: 9e5d89131927d3e4980fc8a67eb5b570,
         type: 3}
-    - time: 1.3
+    - time: 1.25
       value: {fileID: -8663020379450829617, guid: 9e5d89131927d3e4980fc8a67eb5b570,
         type: 3}
-    - time: 1.3833333
+    - time: 1.3333334
       value: {fileID: -1185791135942825145, guid: 9e5d89131927d3e4980fc8a67eb5b570,
         type: 3}
-    - time: 1.4666667
+    - time: 1.4166666
       value: {fileID: 6217800774734199997, guid: 9e5d89131927d3e4980fc8a67eb5b570,
         type: 3}
     - time: 2

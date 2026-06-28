@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5551424281566748466}
   - component: {fileID: 752318454879949040}
+  - component: {fileID: 5662029961316209479}
   - component: {fileID: 933285212496397655}
   - component: {fileID: 3506257485286976750}
   - component: {fileID: 898682229660564956}
@@ -96,6 +97,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &5662029961316209479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109771800787885092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04745abff7e9a6a4dbd0fd8bb831ab2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkinController
+  newSkinOverride: {fileID: 22100000, guid: 45815c58d6e326441b6fe6dbbe0a8f5c, type: 2}
 --- !u!114 &933285212496397655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,6 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59995fae9c1215e48a209c51d0a35e54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
+  playerType: 0
   playerID: 1
   moveSpeed: 1.5
   maxHealth: 100
@@ -118,6 +133,9 @@ MonoBehaviour:
   attackDuration: 0.9
   attackOffset: 0.55
   currentFloor: 1
+  arrowPrefab: {fileID: 0}
+  arrowSpawnPoint: {fileID: 0}
+  shootDelay: 0.9
 --- !u!61 &3506257485286976750
 BoxCollider2D:
   m_ObjectHideFlags: 0

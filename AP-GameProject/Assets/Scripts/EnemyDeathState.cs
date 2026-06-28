@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class EnemyDeathState : EnemyState
+{
+    public EnemyDeathState(EnemyBase enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
+
+    public override void Enter()
+    {
+        enemy.isDead = true;
+        enemy.Rb.linearVelocity = Vector2.zero;
+
+        Collider2D collider = enemy.GetComponent<Collider2D>();
+        if (collider != null)
+        {
+            collider.enabled = false;
+        }
+
+        enemy.Anim.Play("Death");
+
+        enemy.Anim.SetFloat("MoveX", enemy.LastLookDirection.x);
+        enemy.Anim.SetFloat("MoveY", enemy.LastLookDirection.y);
+
+        Object.Destroy(enemy.gameObject, 20f);
+    }
+
+    public override void Update() { }
+
+    public override void FixedUpdate() { }
+
+    public override void Exit() { }
+}

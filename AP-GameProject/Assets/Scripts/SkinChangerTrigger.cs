@@ -3,7 +3,6 @@
 public class SkinChangerTrigger : MonoBehaviour
 {
     [Header("Target Skin Settings")]
-    // اینجا هم نوع متغیر تغییر کرد
     public RuntimeAnimatorController targetSkinOverride;
 
     private void OnTriggerEnter2D(Collider2D collision)

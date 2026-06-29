@@ -5,7 +5,6 @@ public class PlayerSkinController : MonoBehaviour
     private Animator animator;
 
     [Header("Default Settings")]
-    // نوع متغیر را به RuntimeAnimatorController تغییر دادیم تا هر نوع کنترلری را قبول کند
     public RuntimeAnimatorController startingSkinOverride;
 
     void Start()

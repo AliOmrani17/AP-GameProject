@@ -20,9 +20,8 @@ public class PlayerStateMachine : MonoBehaviour
     [SerializeField] private int baseAttackDamage = 25;
     public float attackRadius = 1.2f;
     public float attackDuration = 0.4f;
-    public float attackOffset = 0.8f; // فاصله نقطه مرکز دایره ضربه از پلیر
+    public float attackOffset = 0.8f;
 
-    // پروپرتی عمومی برای دسترسی و تغییر دمیج از کدهای دیگر (مثال: معجون یا لول آپ)
     public int AttackDamage
     {
         get => baseAttackDamage;
@@ -61,14 +60,13 @@ public class PlayerStateMachine : MonoBehaviour
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
 
-        // بررسی نوع پلیر برای تخصیص استیت حمله مناسب
         if (playerType == PlayerType.Knight)
         {
-            AttackState = new PlayerAttackState(this); // استیت شمشیرزنی قبلی
+            AttackState = new PlayerAttackState(this);
         }
         else if (playerType == PlayerType.Archer)
         {
-            AttackState = new PlayerRangedAttackState(this); // استیت تیراندازی جدید
+            AttackState = new PlayerRangedAttackState(this);
         }
 
         LastMovedDirection = new Vector2(0, -1);
@@ -162,7 +160,6 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        // فقط اگر پلیر از نوع شوالیه بود، دایره دیباگ ضربه رو رسم کن
         if (playerType == PlayerType.Knight)
         {
             Vector2 attackPosition = (Vector2)transform.position + LastMovedDirection * attackOffset;

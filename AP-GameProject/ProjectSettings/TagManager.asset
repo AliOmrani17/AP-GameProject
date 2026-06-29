@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Bush
   - Rock
+  - barrel
+  - pot
+  - box
   layers:
   - Default
   - TransparentFX

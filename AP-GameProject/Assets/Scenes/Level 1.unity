@@ -117348,7 +117348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd873f21a76880419fdaf93ab1bef72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkinChangerTrigger
-  targetSkinOverride: {fileID: 22100000, guid: 45815c58d6e326441b6fe6dbbe0a8f5c, type: 2}
+  targetSkinOverride: {fileID: 9100000, guid: 9ed110529674aa040bc2921a195fe2af, type: 2}
 --- !u!1001 &1170461071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -135500,7 +135500,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -135540,7 +135540,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -135652,6 +135652,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 2
+    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25

@@ -5,12 +5,13 @@ public class PlayerSkinController : MonoBehaviour
     private Animator animator;
 
     [Header("Default Settings")]
-    public AnimatorOverrideController startingSkinOverride;
+    // نوع متغیر را به RuntimeAnimatorController تغییر دادیم تا هر نوع کنترلری را قبول کند
+    public RuntimeAnimatorController startingSkinOverride;
 
     void Start()
     {
         animator = GetComponent<Animator>();
-        //Invoke("ApplyStartingSkin", 0.05f);
+        ApplyStartingSkin();
     }
 
     void ApplyStartingSkin()
@@ -21,7 +22,7 @@ public class PlayerSkinController : MonoBehaviour
         }
     }
 
-    public void ChangeSkin(AnimatorOverrideController newSkin)
+    public void ChangeSkin(RuntimeAnimatorController newSkin)
     {
         if (newSkin != null)
         {

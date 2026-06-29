@@ -113621,7 +113621,7 @@ PrefabInstance:
     - target: {fileID: 4743772244470571711, guid: 6ee9d70eae8645e4787987f1b79a501e,
         type: 3}
       propertyPath: orthographic size
-      value: 11.458816
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 6443403659476909134, guid: 6ee9d70eae8645e4787987f1b79a501e,
         type: 3}

@@ -4,7 +4,7 @@ public class EnemyHitState : EnemyState
 {
     private float walkTimer;
     private float flashTimer;
-    private const float FLASH_DURATION = 0.15f; // مدت زمان چشمک زدن قرمز
+    private const float FLASH_DURATION = 0.15f;
 
     private float knockbackDelayTimer;
     private bool knockbackApplied;
@@ -13,14 +13,12 @@ public class EnemyHitState : EnemyState
     private Vector2 moveDirection;
     private bool isArrowHit;
 
-    // سازنده ضربه نزدیک (میلی)
     public EnemyHitState(EnemyBase enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine)
     {
         this.shooterPos = (Vector2)enemy.transform.position;
         this.isArrowHit = false;
     }
 
-    // سازنده ضربه تیر
     public EnemyHitState(EnemyBase enemy, EnemyStateMachine stateMachine, Vector2 shooterPosition) : base(enemy, stateMachine)
     {
         this.shooterPos = shooterPosition;
@@ -35,14 +33,12 @@ public class EnemyHitState : EnemyState
         {
             enemy.Rb.linearVelocity = Vector2.zero;
 
-            // 🔴 مقداردهی تاخیر دقیقاً از متغیر اینسپکتور (مثلاً 0.2)
             knockbackDelayTimer = enemy.knockbackDelay;
             knockbackApplied = false;
 
             enemy.Anim.SetFloat("MoveX", enemy.LastLookDirection.x);
             enemy.Anim.SetFloat("MoveY", enemy.LastLookDirection.y);
 
-            // 🔴 زمان کل استیت = تاخیر پرتاب + مدت زمان شوک (هر دو از اینسپکتور)
             walkTimer = enemy.knockbackDelay + enemy.hitStunDuration;
         }
         else
@@ -73,7 +69,6 @@ public class EnemyHitState : EnemyState
             }
         }
 
-        // منطق تاخیر پرتاب برای ضربه شمشیر
         if (!isArrowHit && !knockbackApplied)
         {
             knockbackDelayTimer -= Time.deltaTime;
@@ -90,7 +85,6 @@ public class EnemyHitState : EnemyState
                     knockbackDirection = ((Vector2)enemy.transform.position - (Vector2)enemy.GetTarget().position).normalized;
                 }
 
-                // 🔴 تنظیم قدرت پرتاب دقیقاً بر اساس متغیر Knockback Force اینسپکتور
                 enemy.Rb.linearVelocity = knockbackDirection * enemy.knockbackForce;
             }
         }

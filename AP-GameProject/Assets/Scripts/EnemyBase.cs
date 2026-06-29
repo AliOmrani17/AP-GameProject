@@ -62,7 +62,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         StateMachine.CurrentState?.FixedUpdate();
     }
 
-    // ۱. متد ضربه نزدیک (مثل شمشیر شوالیه - انمی جابجا نمی‌شود)
     public virtual void TakeDamage(int damageAmount)
     {
         if (isDead) return;
@@ -74,7 +73,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
             StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
     }
 
-    // ۲. متد ضربه از راه دور (مخصوص تیر کماندار - موقعیت شلیک‌کننده را می‌گیرد)
     public virtual void TakeDamage(int damageAmount, Vector2 shooterPosition)
     {
         if (isDead) return;

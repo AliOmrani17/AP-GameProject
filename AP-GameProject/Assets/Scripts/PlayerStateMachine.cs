@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem; // ۱. اضافه شدن کتابخانه سیستم اینپوت جدید
 
 public class PlayerStateMachine : MonoBehaviour
 {
@@ -51,6 +52,11 @@ public class PlayerStateMachine : MonoBehaviour
     public Transform arrowSpawnPoint;
     public float shootDelay = 0.9f;
 
+    // ۲. تعریف متغیرهای کلاس جنریت شده سیستم اینپوت
+    private GameInputControls inputActions;
+    private GameInputControls.KnightActions knightInput;
+    private GameInputControls.ArcherActions archerInput;
+
 
     void Awake()
     {
@@ -70,6 +76,20 @@ public class PlayerStateMachine : MonoBehaviour
         }
 
         LastMovedDirection = new Vector2(0, -1);
+
+        // ۳. مقداردهی و فعال‌سازی اکشن مپ اختصاصی هر کاراکتر
+        inputActions = new GameInputControls();
+
+        if (playerType == PlayerType.Knight)
+        {
+            knightInput = inputActions.Knight;
+            knightInput.Enable();
+        }
+        else if (playerType == PlayerType.Archer)
+        {
+            archerInput = inputActions.Archer;
+            archerInput.Enable();
+        }
     }
 
     void Start()
@@ -114,19 +134,17 @@ public class PlayerStateMachine : MonoBehaviour
         }
     }
 
+    // ۴. بازنویسی متد قدیمی و خواندن مستقیم مقادیر برداری و فریم دکمه‌ها
     private void ReadInput()
     {
+        // خواندن حرکت
         if (playerType == PlayerType.Knight)
         {
-            float x = (Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0);
-            float y = (Input.GetKey(KeyCode.W) ? 1 : 0) - (Input.GetKey(KeyCode.S) ? 1 : 0);
-            MoveInput = new Vector2(x, y);
+            MoveInput = knightInput.Move.ReadValue<Vector2>();
         }
         else if (playerType == PlayerType.Archer)
         {
-            float x = (Input.GetKey(KeyCode.RightArrow) ? 1 : 0) - (Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
-            float y = (Input.GetKey(KeyCode.UpArrow) ? 1 : 0) - (Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
-            MoveInput = new Vector2(x, y);
+            MoveInput = archerInput.Move.ReadValue<Vector2>();
         }
 
         if (MoveInput != Vector2.zero)
@@ -135,13 +153,14 @@ public class PlayerStateMachine : MonoBehaviour
             LastMovedDirection = MoveInput;
         }
 
+        // خواندن وضعیت تک‌فریم حمله
         if (playerType == PlayerType.Knight)
         {
-            AttackInput = Input.GetKeyDown(KeyCode.Space);
+            AttackInput = knightInput.Attack.WasPressedThisFrame();
         }
         else if (playerType == PlayerType.Archer)
         {
-            AttackInput = Input.GetKeyDown(KeyCode.Return);
+            AttackInput = archerInput.Attack.WasPressedThisFrame();
         }
     }
 
@@ -156,6 +175,9 @@ public class PlayerStateMachine : MonoBehaviour
     private void OnDisable()
     {
         ActivePlayers.Remove(this);
+
+        // ۵. غیرفعال کردن سراسری برای جلوگیری از مموری لیک (Memory Leak)
+        inputActions?.Disable();
     }
 
     private void OnDrawGizmosSelected()

@@ -1,0 +1,1068 @@
+fileFormatVersion: 2
+guid: 1e7cf63bd6cfb5d42b6f7f1731452b08
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7960355012134268173
+    second: OrcFemale2_0
+  - first:
+      213: -2923158550289314504
+    second: OrcFemale2_1
+  - first:
+      213: -5871355911430810130
+    second: OrcFemale2_2
+  - first:
+      213: 8642414432548782200
+    second: OrcFemale2_3
+  - first:
+      213: 3253561265042387516
+    second: OrcFemale2_4
+  - first:
+      213: 853474697358876520
+    second: OrcFemale2_5
+  - first:
+      213: 889227107462389038
+    second: OrcFemale2_6
+  - first:
+      213: 2819223208113865363
+    second: OrcFemale2_7
+  - first:
+      213: 6956704728617163411
+    second: OrcFemale2_8
+  - first:
+      213: 6461737826368597637
+    second: OrcFemale2_9
+  - first:
+      213: 6609357092164076466
+    second: OrcFemale2_10
+  - first:
+      213: -1633804534711211382
+    second: OrcFemale2_11
+  - first:
+      213: -2187323387392465311
+    second: OrcFemale2_12
+  - first:
+      213: 3397510299105778247
+    second: OrcFemale2_13
+  - first:
+      213: 3005809682258722774
+    second: OrcFemale2_14
+  - first:
+      213: 5435715181638550446
+    second: OrcFemale2_15
+  - first:
+      213: -8413768376665296248
+    second: OrcFemale2_16
+  - first:
+      213: 7618200750636148660
+    second: OrcFemale2_17
+  - first:
+      213: -1003319131671050528
+    second: OrcFemale2_18
+  - first:
+      213: -5943579250126792091
+    second: OrcFemale2_19
+  - first:
+      213: 6584591138178332330
+    second: OrcFemale2_20
+  - first:
+      213: 8513366475294783873
+    second: OrcFemale2_21
+  - first:
+      213: -4643360618879713469
+    second: OrcFemale2_22
+  - first:
+      213: 3228673307385328938
+    second: OrcFemale2_23
+  - first:
+      213: -2749241944645189526
+    second: OrcFemale2_24
+  - first:
+      213: -7949277972684201666
+    second: OrcFemale2_25
+  - first:
+      213: 6837247241489057620
+    second: OrcFemale2_26
+  - first:
+      213: 7590696316793731711
+    second: OrcFemale2_27
+  - first:
+      213: -4270570590894598775
+    second: OrcFemale2_28
+  - first:
+      213: -3203725126707443303
+    second: OrcFemale2_29
+  - first:
+      213: -8572457144412067824
+    second: OrcFemale2_30
+  - first:
+      213: -5029806789858324356
+    second: OrcFemale2_31
+  - first:
+      213: 794444310390606627
+    second: OrcFemale2_32
+  - first:
+      213: -4457664214698576830
+    second: OrcFemale2_33
+  - first:
+      213: -3918164268121373944
+    second: OrcFemale2_34
+  - first:
+      213: -7273916256500906849
+    second: OrcFemale2_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: OrcFemale2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d634035bcd87e60800000000000000
+      internalID: 7960355012134268173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d0cdb39cade67d0800000000000000
+      internalID: -2923158550289314504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5d64508e0c48ea0800000000000000
+      internalID: -5871355911430810130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87087cd032600f770800000000000000
+      internalID: 8642414432548782200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3272d18bb8f62d20800000000000000
+      internalID: 3253561265042387516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f1cd027b628db00800000000000000
+      internalID: 853474697358876520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d91f8c75b275c00800000000000000
+      internalID: 889227107462389038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3920a262294ef1720800000000000000
+      internalID: 2819223208113865363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 381
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a918ca71e2b8060800000000000000
+      internalID: 6956704728617163411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ea76c3154bca950800000000000000
+      internalID: 6461737826368597637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b30628e14729bb50800000000000000
+      internalID: 6609357092164076466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_11
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8aad149e6f8359e0800000000000000
+      internalID: -1633804534711211382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_12
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1666195d7f015a1e0800000000000000
+      internalID: -2187323387392465311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a5ee2cd91662f20800000000000000
+      internalID: 3397510299105778247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_14
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dff5750bf7c6b920800000000000000
+      internalID: 3005809682258722774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea383c5782a8f6b40800000000000000
+      internalID: 5435715181638550446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_16
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882337e4d3a4c3b80800000000000000
+      internalID: -8413768376665296248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_17
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 257
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b72841483949b960800000000000000
+      internalID: 7618200750636148660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6c468c09e7312f0800000000000000
+      internalID: -1003319131671050528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_19
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a5fc5992a248da0800000000000000
+      internalID: -5943579250126792091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6fd46e0ca216b50800000000000000
+      internalID: 6584591138178332330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_21
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1893aaa14bd852670800000000000000
+      internalID: 8513366475294783873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ff2a36e187f8fb0800000000000000
+      internalID: -4643360618879713469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25fc7e444d8ecc20800000000000000
+      internalID: 3228673307385328938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60c1d7740bb8d9d0800000000000000
+      internalID: -2749241944645189526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3122590dcd7ea190800000000000000
+      internalID: -7949277972684201666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 133
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457897e0428c2ee50800000000000000
+      internalID: 6837247241489057620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a3b583512975960800000000000000
+      internalID: 7590696316793731711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_28
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9855f7d8ca2ebb4c0800000000000000
+      internalID: -4270570590894598775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_29
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9990c98a8f41a83d0800000000000000
+      internalID: -3203725126707443303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0182f0f55a3880980800000000000000
+      internalID: -8572457144412067824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_31
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7095a9af59823ab0800000000000000
+      internalID: -5029806789858324356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_32
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b89a224ee660b00800000000000000
+      internalID: 794444310390606627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_33
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 244bbe2b3023322c0800000000000000
+      internalID: -4457664214698576830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_34
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8034ff28b52ef99c0800000000000000
+      internalID: -3918164268121373944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OrcFemale2_35
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 9
+        width: 128
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94035d14bbdd0b90800000000000000
+      internalID: -7273916256500906849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0aa297cbe53f45f4baaf30349f1aca35
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":18.0,"y":30.0},"gridSpriteSize":{"x":128.0,"y":124.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      OrcFemale2_0: 7960355012134268173
+      OrcFemale2_1: -2923158550289314504
+      OrcFemale2_10: 6609357092164076466
+      OrcFemale2_11: -1633804534711211382
+      OrcFemale2_12: -2187323387392465311
+      OrcFemale2_13: 3397510299105778247
+      OrcFemale2_14: 3005809682258722774
+      OrcFemale2_15: 5435715181638550446
+      OrcFemale2_16: -8413768376665296248
+      OrcFemale2_17: 7618200750636148660
+      OrcFemale2_18: -1003319131671050528
+      OrcFemale2_19: -5943579250126792091
+      OrcFemale2_2: -5871355911430810130
+      OrcFemale2_20: 6584591138178332330
+      OrcFemale2_21: 8513366475294783873
+      OrcFemale2_22: -4643360618879713469
+      OrcFemale2_23: 3228673307385328938
+      OrcFemale2_24: -2749241944645189526
+      OrcFemale2_25: -7949277972684201666
+      OrcFemale2_26: 6837247241489057620
+      OrcFemale2_27: 7590696316793731711
+      OrcFemale2_28: -4270570590894598775
+      OrcFemale2_29: -3203725126707443303
+      OrcFemale2_3: 8642414432548782200
+      OrcFemale2_30: -8572457144412067824
+      OrcFemale2_31: -5029806789858324356
+      OrcFemale2_32: 794444310390606627
+      OrcFemale2_33: -4457664214698576830
+      OrcFemale2_34: -3918164268121373944
+      OrcFemale2_35: -7273916256500906849
+      OrcFemale2_4: 3253561265042387516
+      OrcFemale2_5: 853474697358876520
+      OrcFemale2_6: 889227107462389038
+      OrcFemale2_7: 2819223208113865363
+      OrcFemale2_8: 6956704728617163411
+      OrcFemale2_9: 6461737826368597637
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

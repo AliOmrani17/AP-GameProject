@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 654c284de3bfd2e46a82c3b68e063218, type: 3}
+  m_Name: Energy potion
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: Energy Potion
+  icon: {fileID: -630937788449126273, guid: ca739db3579f9a543a44cce4d94b77ef, type: 3}

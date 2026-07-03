@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // ۱. اضافه شدن کتابخانه سیستم اینپوت جدید
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement; // اضافه شدن مدیریت سین‌ها برای لود مجدد مپ
 
 public class PlayerStateMachine : MonoBehaviour
 {
@@ -52,7 +53,6 @@ public class PlayerStateMachine : MonoBehaviour
     public Transform arrowSpawnPoint;
     public float shootDelay = 0.9f;
 
-    // ۲. تعریف متغیرهای کلاس جنریت شده سیستم اینپوت
     private GameInputControls inputActions;
     private GameInputControls.KnightActions knightInput;
     private GameInputControls.ArcherActions archerInput;
@@ -77,7 +77,6 @@ public class PlayerStateMachine : MonoBehaviour
 
         LastMovedDirection = new Vector2(0, -1);
 
-        // ۳. مقداردهی و فعال‌سازی اکشن مپ اختصاصی هر کاراکتر
         inputActions = new GameInputControls();
 
         if (playerType == PlayerType.Knight)
@@ -131,13 +130,17 @@ public class PlayerStateMachine : MonoBehaviour
             isDead = true;
             Rb.linearVelocity = Vector2.zero;
             Anim.Play("Death");
+
+            if (ActivePlayers.Contains(this))
+            {
+                ActivePlayers.Remove(this);
+            }
+            FindObjectOfType<GameOverManager>()?.ShowGameOverMenu();
         }
     }
 
-    // ۴. بازنویسی متد قدیمی و خواندن مستقیم مقادیر برداری و فریم دکمه‌ها
     private void ReadInput()
     {
-        // خواندن حرکت
         if (playerType == PlayerType.Knight)
         {
             MoveInput = knightInput.Move.ReadValue<Vector2>();
@@ -153,7 +156,6 @@ public class PlayerStateMachine : MonoBehaviour
             LastMovedDirection = MoveInput;
         }
 
-        // خواندن وضعیت تک‌فریم حمله
         if (playerType == PlayerType.Knight)
         {
             AttackInput = knightInput.Attack.WasPressedThisFrame();
@@ -174,9 +176,11 @@ public class PlayerStateMachine : MonoBehaviour
 
     private void OnDisable()
     {
-        ActivePlayers.Remove(this);
+        if (ActivePlayers.Contains(this))
+        {
+            ActivePlayers.Remove(this);
+        }
 
-        // ۵. غیرفعال کردن سراسری برای جلوگیری از مموری لیک (Memory Leak)
         inputActions?.Disable();
     }
 

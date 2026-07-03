@@ -26,27 +26,22 @@ public class RangedChaseState : EnemyState
 
         float distance = Vector2.Distance(enemy.transform.position, target.position);
 
-        // ۱. اولویت اول: پلیر خیلی نزدیکه (دایره قرمز) -> فرار کن!
         if (distance <= enemy.attackRadius && !rangedEnemy.hasDashed)
         {
             stateMachine.ChangeState(new RangedDashState(enemy, stateMachine));
             return;
         }
 
-        // ۲. اولویت دوم: پلیر توی دایره زرده
         if (distance <= enemy.detectionRadius)
         {
-            // آیا زمان کافی از شلیک قبلی گذشته؟
             if (Time.time >= rangedEnemy.lastAttackTime + rangedEnemy.attackCooldown)
             {
                 stateMachine.ChangeState(new EnemyRangedAttackState(enemy, stateMachine));
             }
             else
             {
-                // توقف و انتظار برای شارژ شدن تیر
                 enemy.Rb.linearVelocity = Vector2.zero;
 
-                // فقط نگاهش می‌کنه و آیدل می‌مونه
                 Vector2 lookDir = ((Vector2)target.position - (Vector2)enemy.transform.position).normalized;
                 enemy.LastLookDirection = lookDir;
                 enemy.Anim.SetFloat("MoveX", lookDir.x);
@@ -56,7 +51,6 @@ public class RangedChaseState : EnemyState
             return;
         }
 
-        // ۳. اولویت سوم: پلیر دوره -> بدو دنبالش
         Vector2 direction = ((Vector2)target.position - (Vector2)enemy.transform.position).normalized;
         enemy.Rb.linearVelocity = direction * enemy.moveSpeed;
         enemy.LastLookDirection = direction;

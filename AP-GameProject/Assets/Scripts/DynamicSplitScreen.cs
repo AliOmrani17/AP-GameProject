@@ -24,10 +24,8 @@ public class DynamicSplitScreen : MonoBehaviour
 
     void Start()
     {
-        // دوربین اول تمام صفحه است
         camLeft.rect = new Rect(0, 0, 1, 1);
 
-        // ✨ ترفند حل مشکل: به جای صفر کردن عرض، دوربین رو موقتاً خاموش می‌کنیم
         camRight.enabled = false;
 
         cmShared.Priority = 10;
@@ -55,15 +53,14 @@ public class DynamicSplitScreen : MonoBehaviour
 
         currentSplit = Mathf.Lerp(currentSplit, targetSplit, Time.deltaTime * splitSpeed);
 
-        // ✨ جلوگیری از باگ SendMouseEvents یونیتی
-        if (currentSplit < 0.001f) // وقتی پرده کاملاً بسته است
+        if (currentSplit < 0.001f) 
         {
             camRight.enabled = false;
             camLeft.rect = new Rect(0, 0, 1, 1);
         }
-        else // وقتی پرده در حال باز شدن یا باز است
+        else 
         {
-            camRight.enabled = true; // دوربین روشن می‌شود
+            camRight.enabled = true; 
 
             float leftWidth = 1f - (currentSplit * 0.5f);
             camLeft.rect = new Rect(0, 0, leftWidth, 1);

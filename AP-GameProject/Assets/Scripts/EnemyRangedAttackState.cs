@@ -21,7 +21,6 @@ public class EnemyRangedAttackState : EnemyState
         attackTimer = rangedEnemy.attackDuration;
         hasFired = false;
 
-        // ثبت زمان شروع این حمله
         rangedEnemy.lastAttackTime = Time.time;
     }
 
@@ -34,7 +33,6 @@ public class EnemyRangedAttackState : EnemyState
             return;
         }
 
-        // اگر پلیر تو دایره قرمز اومد، وسط اتک هم بود فرار کنه!
         float distance = Vector2.Distance(enemy.transform.position, target.position);
         if (distance <= enemy.attackRadius && !rangedEnemy.hasDashed)
         {

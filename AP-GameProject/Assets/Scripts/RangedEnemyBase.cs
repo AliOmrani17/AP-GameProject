@@ -7,25 +7,23 @@ public class RangedEnemyBase : EnemyBase
     public float attackDuration = 1f;
     public GameObject arrowPrefab;
     public Transform firePoint;
+    public float attackCooldown = 2f;
+    [HideInInspector] public float lastAttackTime = -100f;
 
     [Header("Patrol Settings")]
     public Transform patrolStart;
     public Transform patrolEnd;
     public float patrolWaitTime = 2f;
 
-    [Header("Ranged Settings")]
-    public float attackCooldown = 2f; // زمان استراحت بین هر شلیک (مثلاً ۲ ثانیه)
-    [HideInInspector] public float lastAttackTime = -100f;
-
     [Header("Dash Settings")]
-    public float dashSpeed = 15f;      // سرعت فرار
-    public float dashDuration = 0.2f;  // زمان دش
-    public GameObject dashEffect;      // پریفب افکت دش (اختیاری)
-    [HideInInspector] public bool hasDashed = false; // فقط یکبار اجرا بشه
+    public float dashSpeed = 15f;
+    public float dashDuration = 0.2f;
+    public GameObject dashEffect;
+    [HideInInspector] public bool hasDashed = false;
 
-    [HideInInspector] public bool isRelentless = false;
     [HideInInspector] public Transform currentPatrolTarget;
-    private Transform lockedTarget = null;
+
+    [HideInInspector] public bool isAggroed = false;
 
     protected override void Start()
     {
@@ -38,32 +36,44 @@ public class RangedEnemyBase : EnemyBase
     {
         if (isDead) return;
 
-        if (!isRelentless)
+        if (!isAggroed)
         {
             base.FindClosestPlayer();
             if (currentTarget != null)
             {
-                isRelentless = true;
-                lockedTarget = currentTarget;
+                isAggroed = true; 
             }
         }
         else
         {
-            currentTarget = lockedTarget;
-            if (lockedTarget != null)
-            {
-                PlayerStateMachine player = lockedTarget.GetComponent<PlayerStateMachine>();
-                if (player != null && player.isDead)
-                {
-                    isRelentless = false;
-                    lockedTarget = null;
-                    currentTarget = null;
-                    StateMachine.ChangeState(new RangedPatrolState(this, StateMachine));
-                }
-            }
+            FindClosestActivePlayerGlobal();
         }
 
         StateMachine.CurrentState?.Update();
+    }
+
+    private void FindClosestActivePlayerGlobal()
+    {
+        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+        float minDistance = Mathf.Infinity;
+        Transform closest = null;
+
+        foreach (GameObject p in players)
+        {
+            PlayerStateMachine psm = p.GetComponent<PlayerStateMachine>();
+            if (psm != null && psm.isDead) continue;
+
+            float dist = Vector2.Distance(transform.position, p.transform.position);
+            if (dist < minDistance)
+            {
+                minDistance = dist;
+                closest = p.transform;
+            }
+        }
+
+        currentTarget = closest;
+
+        if (closest == null) isAggroed = false;
     }
 
     public virtual void FireArrow(Vector2 targetPos)

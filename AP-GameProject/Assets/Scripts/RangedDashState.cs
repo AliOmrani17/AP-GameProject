@@ -13,6 +13,7 @@ public class RangedDashState : EnemyState
 
     public override void Enter()
     {
+        enemy.Anim.Play("Dash");
         rangedEnemy.hasDashed = true;
         dashTimer = rangedEnemy.dashDuration;
 

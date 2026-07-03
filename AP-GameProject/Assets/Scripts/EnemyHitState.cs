@@ -27,12 +27,21 @@ public class EnemyHitState : EnemyState
 
     public override void Enter()
     {
+        // اگر دشمن کماندار بود، فقط بایسته و قرمز بشه (سُر نخوره)
+        if (enemy is RangedEnemyBase)
+        {
+            enemy.Sr.color = Color.red;
+            flashTimer = FLASH_DURATION;
+            enemy.Rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        // کدهای مربوط به دشمن میلی
         enemy.Anim.Play("Walk");
 
         if (!isArrowHit)
         {
             enemy.Rb.linearVelocity = Vector2.zero;
-
             knockbackDelayTimer = enemy.knockbackDelay;
             knockbackApplied = false;
 
@@ -58,8 +67,7 @@ public class EnemyHitState : EnemyState
 
     public override void Update()
     {
-        walkTimer -= Time.deltaTime;
-
+        // مدیریت فلش چشمک‌زن قرمز برای هر دو نوع دشمن
         if (flashTimer > 0)
         {
             flashTimer -= Time.deltaTime;
@@ -68,6 +76,18 @@ public class EnemyHitState : EnemyState
                 enemy.Sr.color = Color.white;
             }
         }
+
+        // اگر دشمن کماندار بود، بعد از فلش زدن سریع بره برای تعقیب و مبارزه
+        if (enemy is RangedEnemyBase)
+        {
+            if (flashTimer <= 0)
+            {
+                stateMachine.ChangeState(new RangedChaseState(enemy, stateMachine));
+            }
+            return;
+        }
+
+        walkTimer -= Time.deltaTime;
 
         if (!isArrowHit && !knockbackApplied)
         {
@@ -106,6 +126,8 @@ public class EnemyHitState : EnemyState
 
     public override void FixedUpdate()
     {
+        if (enemy is RangedEnemyBase) return;
+
         if (isArrowHit)
         {
             enemy.Rb.linearVelocity = moveDirection * enemy.moveSpeed;

@@ -19,16 +19,22 @@ public class RangedChaseState : EnemyState
         Transform target = enemy.GetTarget();
         if (target == null)
         {
-            rangedEnemy.isRelentless = false;
             stateMachine.ChangeState(new RangedPatrolState(enemy, stateMachine));
             return;
         }
 
         float distance = Vector2.Distance(enemy.transform.position, target.position);
 
-        if (distance <= enemy.attackRadius && !rangedEnemy.hasDashed)
+        if (distance <= enemy.attackRadius)
         {
-            stateMachine.ChangeState(new RangedDashState(enemy, stateMachine));
+            if (!rangedEnemy.hasDashed)
+            {
+                stateMachine.ChangeState(new RangedDashState(enemy, stateMachine));
+            }
+            else
+            {
+                stateMachine.ChangeState(new RangedRetreatState(enemy, stateMachine));
+            }
             return;
         }
 
@@ -56,7 +62,7 @@ public class RangedChaseState : EnemyState
         enemy.LastLookDirection = direction;
         enemy.Anim.SetFloat("MoveX", direction.x);
         enemy.Anim.SetFloat("MoveY", direction.y);
-        enemy.Anim.Play("Move");
+        enemy.Anim.Play("Walk");
     }
 
     public override void FixedUpdate() { }

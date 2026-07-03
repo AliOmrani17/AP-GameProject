@@ -20,7 +20,7 @@ public class RangedIdleState : EnemyState
 
     public override void Update()
     {
-        if (rangedEnemy.isRelentless)
+        if (enemy.GetTarget() != null)
         {
             stateMachine.ChangeState(new RangedChaseState(enemy, stateMachine));
             return;

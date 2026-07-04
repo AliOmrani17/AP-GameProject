@@ -6,6 +6,11 @@ public class MeleeEnemyBase : EnemyBase
     public int meleeDamage = 10;
     public float attackDuration = 0.9f;
 
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip enemySwordSound;
+    public float enemySwordSoundDelay = 0.3f;
+
     protected override void Start()
     {
         base.Start();

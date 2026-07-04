@@ -5,6 +5,7 @@ public class PlayerAttackState : PlayerBaseState
     private PlayerStateMachine player;
     private float attackTimer;
     private bool hasSlashed;
+    private bool hasPlayedSound;
 
     public PlayerAttackState(PlayerStateMachine player) : base(player)
     {
@@ -17,13 +18,24 @@ public class PlayerAttackState : PlayerBaseState
         player.Anim.Play("Attack");
         attackTimer = player.attackDuration;
         hasSlashed = false;
+        hasPlayedSound = false;
     }
 
     public override void Update()
     {
         attackTimer -= Time.deltaTime;
+        float elapsedTime = player.attackDuration - attackTimer;
 
-        if (!hasSlashed && (player.attackDuration - attackTimer) >= 0.2f)
+        if (!hasPlayedSound && elapsedTime >= player.swordSoundDelay)
+        {
+            if (player.audioSource != null && player.swordSound != null)
+            {
+                player.audioSource.PlayOneShot(player.swordSound);
+            }
+            hasPlayedSound = true;
+        }
+
+        if (!hasSlashed && elapsedTime >= 0.2f)
         {
             PerformSwordSlash();
             hasSlashed = true;

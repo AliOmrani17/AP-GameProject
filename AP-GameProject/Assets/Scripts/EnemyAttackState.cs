@@ -1,9 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EnemyAttackState : EnemyState
 {
     private MeleeEnemyBase meleeEnemy;
     private float attackTimer;
+    private bool hasPlayedSound;
 
     public EnemyAttackState(EnemyBase enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine)
     {
@@ -14,6 +15,7 @@ public class EnemyAttackState : EnemyState
     {
         enemy.Rb.linearVelocity = Vector2.zero;
         enemy.Anim.Play("Attack");
+        hasPlayedSound = false;
 
         Transform target = enemy.GetTarget();
         if (target != null)
@@ -34,6 +36,16 @@ public class EnemyAttackState : EnemyState
     public override void Update()
     {
         attackTimer -= Time.deltaTime;
+        float elapsedTime = meleeEnemy.attackDuration - attackTimer;
+
+        if (!hasPlayedSound && elapsedTime >= meleeEnemy.enemySwordSoundDelay)
+        {
+            if (meleeEnemy.audioSource != null && meleeEnemy.enemySwordSound != null)
+            {
+                meleeEnemy.audioSource.PlayOneShot(meleeEnemy.enemySwordSound);
+            }
+            hasPlayedSound = true;
+        }
 
         if (attackTimer <= 0)
         {
@@ -42,6 +54,5 @@ public class EnemyAttackState : EnemyState
     }
 
     public override void FixedUpdate() { }
-
     public override void Exit() { }
 }

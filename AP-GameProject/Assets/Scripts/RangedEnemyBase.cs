@@ -21,6 +21,13 @@ public class RangedEnemyBase : EnemyBase
     public GameObject dashEffect;
     [HideInInspector] public bool hasDashed = false;
 
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip enemyDashSound;
+    public float enemyDashSoundDelay = 0.1f;
+    public AudioClip enemyBowSound;
+    public float enemyBowSoundDelay = 0.2f;
+
     [HideInInspector] public Transform currentPatrolTarget;
 
     [HideInInspector] public bool isAggroed = false;

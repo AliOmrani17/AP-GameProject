@@ -5,6 +5,7 @@ public class PlayerRangedAttackState : PlayerBaseState
     private PlayerStateMachine player;
     private float attackTimer;
     private bool hasShot;
+    private bool hasPlayedSound;
 
     public PlayerRangedAttackState(PlayerStateMachine player) : base(player)
     {
@@ -17,13 +18,22 @@ public class PlayerRangedAttackState : PlayerBaseState
         player.Anim.Play("Attack");
         attackTimer = player.attackDuration;
         hasShot = false;
+        hasPlayedSound = false;
     }
 
     public override void Update()
     {
         attackTimer -= Time.deltaTime;
-
         float elapsedTime = player.attackDuration - attackTimer;
+
+        if (!hasPlayedSound && elapsedTime >= player.bowSoundDelay)
+        {
+            if (player.audioSource != null && player.bowSound != null)
+            {
+                player.audioSource.PlayOneShot(player.bowSound);
+            }
+            hasPlayedSound = true;
+        }
 
         if (!hasShot && elapsedTime >= player.shootDelay)
         {

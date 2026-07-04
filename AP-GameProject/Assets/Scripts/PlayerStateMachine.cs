@@ -25,6 +25,13 @@ public class PlayerStateMachine : MonoBehaviour
     public float attackDuration = 0.4f;
     public float attackOffset = 0.8f;
 
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip swordSound;
+    public float swordSoundDelay = 0.2f;
+    public AudioClip bowSound;
+    public float bowSoundDelay = 0.2f;
+
     public int AttackDamage
     {
         get => baseAttackDamage;

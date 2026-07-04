@@ -5,6 +5,7 @@ public class RangedDashState : EnemyState
     private RangedEnemyBase rangedEnemy;
     private float dashTimer;
     private TrailRenderer trail;
+    private bool hasPlayedSound;
 
     public RangedDashState(EnemyBase enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine)
     {
@@ -16,6 +17,7 @@ public class RangedDashState : EnemyState
         enemy.Anim.Play("Dash");
         rangedEnemy.hasDashed = true;
         dashTimer = rangedEnemy.dashDuration;
+        hasPlayedSound = false;
 
         if (rangedEnemy.dashEffect != null)
         {
@@ -35,6 +37,16 @@ public class RangedDashState : EnemyState
     public override void Update()
     {
         dashTimer -= Time.deltaTime;
+        float elapsedTime = rangedEnemy.dashDuration - dashTimer;
+
+        if (!hasPlayedSound && elapsedTime >= rangedEnemy.enemyDashSoundDelay)
+        {
+            if (rangedEnemy.audioSource != null && rangedEnemy.enemyDashSound != null)
+            {
+                rangedEnemy.audioSource.PlayOneShot(rangedEnemy.enemyDashSound);
+            }
+            hasPlayedSound = true;
+        }
 
         if (dashTimer <= 0)
         {

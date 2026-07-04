@@ -8,6 +8,11 @@ public class GameOverManager : MonoBehaviour
 
     private bool isGameOver = false;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(this.gameObject);
+    }
+
     void Start()
     {
         if (gameOverPanel != null)

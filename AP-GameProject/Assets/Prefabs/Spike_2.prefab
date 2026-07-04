@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8691679751730015979}
   - component: {fileID: 1217871829667547717}
   - component: {fileID: 9056909513030326172}
+  - component: {fileID: 7338591206416217439}
   m_Layer: 0
   m_Name: Spike_2
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510700038556766168}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.65, y: -1.1, z: 0}
   m_LocalScale: {x: 3.34, y: 2.61, z: 0.9576251}
   m_ConstrainProportionsScale: 0
@@ -152,3 +153,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.0025157954, y: 0.07280587}
   m_Radius: 0.071799435
+--- !u!114 &7338591206416217439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6510700038556766168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b3bd0837b9d8e445ad038f966f3047c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Trap
+  damageAmount: 25
+  destroyOnTrigger: 1
+  damageCooldown: 0.5

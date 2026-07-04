@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3506257485286976750}
   - component: {fileID: 898682229660564956}
   - component: {fileID: 961162548136416166}
+  - component: {fileID: 1564500168366286051}
   m_Layer: 3
   m_Name: Player_1
   m_TagString: Player
@@ -126,7 +127,7 @@ MonoBehaviour:
   playerType: 0
   playerID: 1
   moveSpeed: 1.5
-  maxHealth: 100
+  maxHealth: 200
   currentHealth: 0
   isDead: 0
   baseAttackDamage: 25
@@ -137,6 +138,8 @@ MonoBehaviour:
   arrowPrefab: {fileID: 0}
   arrowSpawnPoint: {fileID: 0}
   shootDelay: 0.9
+  characterSprite: {fileID: 0}
+  flashDuration: 0.15
 --- !u!61 &3506257485286976750
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -232,3 +235,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1564500168366286051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109771800787885092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2422caa9cd329c14bb04464bef090649, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPickup

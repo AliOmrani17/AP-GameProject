@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement; // اضافه شدن مدیریت سین‌ها برای لود مجدد مپ
+using UnityEngine.SceneManagement;
 
 public class PlayerStateMachine : MonoBehaviour
 {
@@ -53,6 +54,12 @@ public class PlayerStateMachine : MonoBehaviour
     public Transform arrowSpawnPoint;
     public float shootDelay = 0.9f;
 
+    [Header("Visual Effects")]
+    [SerializeField] private SpriteRenderer characterSprite;
+    [SerializeField] private float flashDuration = 0.15f;
+    private Color originalColor = Color.white;
+    private Coroutine flashCoroutine;
+
     private GameInputControls inputActions;
     private GameInputControls.KnightActions knightInput;
     private GameInputControls.ArcherActions archerInput;
@@ -62,6 +69,16 @@ public class PlayerStateMachine : MonoBehaviour
     {
         Rb = GetComponent<Rigidbody2D>();
         Anim = GetComponent<Animator>();
+
+        if (characterSprite == null)
+        {
+            characterSprite = GetComponent<SpriteRenderer>();
+        }
+
+        if (characterSprite != null)
+        {
+            originalColor = characterSprite.color;
+        }
 
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
@@ -125,6 +142,8 @@ public class PlayerStateMachine : MonoBehaviour
 
         currentHealth -= damageAmount;
 
+        TriggerFlashEffect();
+
         if (currentHealth <= 0)
         {
             isDead = true;
@@ -137,6 +156,28 @@ public class PlayerStateMachine : MonoBehaviour
             }
             FindObjectOfType<GameOverManager>()?.ShowGameOverMenu();
         }
+    }
+
+    private void TriggerFlashEffect()
+    {
+        if (characterSprite == null) return;
+
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+
+        flashCoroutine = StartCoroutine(FlashRedRoutine());
+    }
+
+    private IEnumerator FlashRedRoutine()
+    {
+        characterSprite.color = Color.red;
+
+        yield return new WaitForSeconds(flashDuration);
+
+        characterSprite.color = originalColor;
+        flashCoroutine = null;
     }
 
     private void ReadInput()

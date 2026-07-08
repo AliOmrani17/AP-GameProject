@@ -137,7 +137,7 @@ MonoBehaviour:
   attackOffset: 0.55
   audioSource: {fileID: 1586882068107866316}
   swordSound: {fileID: 8300000, guid: 952947a61e5ff2746b5063afa421280d, type: 3}
-  swordSoundDelay: 0.2
+  swordSoundDelay: 0.165
   bowSound: {fileID: 8300000, guid: 16d174ad4709d6d4ba9c164cbe6ceacd, type: 3}
   bowSoundDelay: 0.2
   currentFloor: 1

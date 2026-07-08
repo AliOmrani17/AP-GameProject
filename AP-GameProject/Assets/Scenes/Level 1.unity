@@ -3078,6 +3078,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: stone_pressure_plate (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1905771798284134505, guid: aa83bd2c9466681499a5d12eb6c47a3b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8722644855124809908, guid: aa83bd2c9466681499a5d12eb6c47a3b,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -106339,6 +106344,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: stone_pressure_plate (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1905771798284134505, guid: aa83bd2c9466681499a5d12eb6c47a3b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8722644855124809908, guid: aa83bd2c9466681499a5d12eb6c47a3b,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -110322,11 +110332,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 933285212496397655, guid: 5009fbd389659444598d23b6621f2bef,
-        type: 3}
-      propertyPath: swordSoundDelay
-      value: 0.165
-      objectReference: {fileID: 0}
     - target: {fileID: 2109771800787885092, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: m_Name
@@ -140193,9 +140198,6 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
-  - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25
@@ -149163,6 +149165,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: stone_pressure_plate (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1905771798284134505, guid: aa83bd2c9466681499a5d12eb6c47a3b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8722644855124809908, guid: aa83bd2c9466681499a5d12eb6c47a3b,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -158114,6 +158121,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: stone_pressure_plate
       objectReference: {fileID: 0}
+    - target: {fileID: 1905771798284134505, guid: aa83bd2c9466681499a5d12eb6c47a3b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8722644855124809908, guid: aa83bd2c9466681499a5d12eb6c47a3b,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -160552,11 +160564,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 603324945585317451, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: orthographic size
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 1193592535867855394, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -160632,21 +160639,6 @@ PrefabInstance:
       propertyPath: dividerCanvasGroup
       value: 
       objectReference: {fileID: 1162774862}
-    - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 13.24
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 28.56
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
-      objectReference: {fileID: 0}
     - target: {fileID: 2937694664863513865, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: Targets.Array.data[0].Object
@@ -160667,26 +160659,6 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 805558780}
-    - target: {fileID: 7053260050093652506, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: orthographic size
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 28.14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -161123,6 +161095,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7927571799280693612, guid: 8b656d614598170409aa9473c339e90a,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -162251,11 +162228,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Player_2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1791015853668989972, guid: 5112e132882d9eb49bba63747b7c931e,
-        type: 3}
-      propertyPath: bowSoundDelay
-      value: 0.68
       objectReference: {fileID: 0}
     - target: {fileID: 4331785392770925490, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}

@@ -125,7 +125,7 @@ MonoBehaviour:
   swordSound: {fileID: 8300000, guid: 952947a61e5ff2746b5063afa421280d, type: 3}
   swordSoundDelay: 0.2
   bowSound: {fileID: 8300000, guid: 16d174ad4709d6d4ba9c164cbe6ceacd, type: 3}
-  bowSoundDelay: 0.64
+  bowSoundDelay: 0.68
   currentFloor: 1
   arrowPrefab: {fileID: 800296384707830303, guid: 9b4b494ac45864b41884895bb834686c,
     type: 3}

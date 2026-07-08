@@ -15,7 +15,6 @@ public class DynamicSplitScreen : MonoBehaviour
 
     [Header("Lens Zoom Settings")]
     public float normalOrthoSize = 5f;
-    public float verticalSplitOrthoSize = 3.5f;
     public float cutsceneZoomSize = 3f;
 
     [Header("Unity Cameras")]
@@ -33,7 +32,6 @@ public class DynamicSplitScreen : MonoBehaviour
 
     private float currentSplit = 0f;
     private bool isSplit = false;
-    private bool splitIsHorizontal = true;
     private bool knightIsFirst = true;
 
     private bool isInCutscene = false;
@@ -59,18 +57,14 @@ public class DynamicSplitScreen : MonoBehaviour
             if (isSplit)
             {
                 currentSplit = 1f;
-                splitIsHorizontal = Mathf.Abs(diff.x) > Mathf.Abs(diff.y);
-
-                if (splitIsHorizontal) knightIsFirst = diff.x > 0;
-                else knightIsFirst = diff.y > 0;
+                knightIsFirst = diff.x >= 0;
 
                 if (cmShared) cmShared.Priority = 0;
                 if (cmKnight) cmKnight.Priority = 10;
                 if (cmArcher) cmArcher.Priority = 10;
 
-                float initialOrtho = splitIsHorizontal ? normalOrthoSize : verticalSplitOrthoSize;
-                SetOrthoSize(cmKnight, initialOrtho);
-                SetOrthoSize(cmArcher, initialOrtho);
+                SetOrthoSize(cmKnight, normalOrthoSize);
+                SetOrthoSize(cmArcher, normalOrthoSize);
 
                 cmKnight.transform.position = new Vector3(knight.position.x, knight.position.y, cmKnight.transform.position.z);
                 cmArcher.transform.position = new Vector3(archer.position.x, archer.position.y, cmArcher.transform.position.z);
@@ -123,10 +117,7 @@ public class DynamicSplitScreen : MonoBehaviour
             if (currentShouldSplit && !isSplit)
             {
                 isSplit = true;
-                splitIsHorizontal = Mathf.Abs(diff.x) > Mathf.Abs(diff.y);
-
-                if (splitIsHorizontal) knightIsFirst = diff.x > 0;
-                else knightIsFirst = diff.y > 0;
+                knightIsFirst = diff.x >= 0;
 
                 if (cmShared) cmShared.Priority = 0;
                 if (cmKnight) cmKnight.Priority = 10;
@@ -149,10 +140,6 @@ public class DynamicSplitScreen : MonoBehaviour
         if (isInCutscene && isSplit)
         {
             currentOrthoTarget = cutsceneZoomSize;
-        }
-        else if (isSplit && !splitIsHorizontal)
-        {
-            currentOrthoTarget = verticalSplitOrthoSize;
         }
 
         if (cmKnight)
@@ -211,61 +198,31 @@ public class DynamicSplitScreen : MonoBehaviour
         camArcher.enabled = true;
         float seamPos = 0f;
 
-        if (splitIsHorizontal)
+        if (knightIsFirst)
         {
-            if (knightIsFirst)
-            {
-                camKnight.rect = new Rect(0, 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
-                float archerX = Mathf.Lerp(1f, 0.5f, splitVal);
-                camArcher.rect = new Rect(archerX, 0, 0.5f, 1);
-                seamPos = archerX;
-            }
-            else
-            {
-                camKnight.rect = new Rect(Mathf.Lerp(0f, 0.5f, splitVal), 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
-                float archerX = Mathf.Lerp(-0.5f, 0f, splitVal);
-                camArcher.rect = new Rect(archerX, 0, 0.5f, 1);
-                seamPos = Mathf.Lerp(0f, 0.5f, splitVal);
-            }
-            UpdateDividerTransform(true, seamPos);
+            camKnight.rect = new Rect(0, 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
+            float archerX = Mathf.Lerp(1f, 0.5f, splitVal);
+            camArcher.rect = new Rect(archerX, 0, 0.5f, 1);
+            seamPos = archerX;
         }
         else
         {
-            if (knightIsFirst)
-            {
-                camKnight.rect = new Rect(0, 0, 1, Mathf.Lerp(1f, 0.5f, splitVal));
-                float archerY = Mathf.Lerp(1f, 0.5f, splitVal);
-                camArcher.rect = new Rect(0, archerY, 1, 0.5f);
-                seamPos = archerY;
-            }
-            else
-            {
-                camKnight.rect = new Rect(0, Mathf.Lerp(0f, 0.5f, splitVal), 1, Mathf.Lerp(1f, 0.5f, splitVal));
-                float archerY = Mathf.Lerp(-0.5f, 0f, splitVal);
-                camArcher.rect = new Rect(0, archerY, 1, 0.5f);
-                seamPos = Mathf.Lerp(0f, 0.5f, splitVal);
-            }
-            UpdateDividerTransform(false, seamPos);
+            camKnight.rect = new Rect(Mathf.Lerp(0f, 0.5f, splitVal), 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
+            float archerX = Mathf.Lerp(-0.5f, 0f, splitVal);
+            camArcher.rect = new Rect(archerX, 0, 0.5f, 1);
+            seamPos = Mathf.Lerp(0f, 0.5f, splitVal);
         }
+
+        UpdateDividerTransform(seamPos);
     }
 
-    void UpdateDividerTransform(bool isHorizontal, float seamPosition)
+    void UpdateDividerTransform(float seamPosition)
     {
         if (dividerLine == null) return;
 
-        if (isHorizontal)
-        {
-            dividerLine.anchorMin = new Vector2(seamPosition, 0);
-            dividerLine.anchorMax = new Vector2(seamPosition, 1);
-            dividerLine.offsetMin = new Vector2(-2, 0);
-            dividerLine.offsetMax = new Vector2(2, 0);
-        }
-        else
-        {
-            dividerLine.anchorMin = new Vector2(0, seamPosition);
-            dividerLine.anchorMax = new Vector2(1, seamPosition);
-            dividerLine.offsetMin = new Vector2(0, -2);
-            dividerLine.offsetMax = new Vector2(0, 2);
-        }
+        dividerLine.anchorMin = new Vector2(seamPosition, 0);
+        dividerLine.anchorMax = new Vector2(seamPosition, 1);
+        dividerLine.offsetMin = new Vector2(-2, 0);
+        dividerLine.offsetMax = new Vector2(2, 0);
     }
 }

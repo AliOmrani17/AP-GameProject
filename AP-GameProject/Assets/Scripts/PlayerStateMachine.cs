@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class PlayerStateMachine : MonoBehaviour
 {
     public enum PlayerType { Knight, Archer }
+
     [Header("Character Class Settings")]
     public PlayerType playerType;
 
@@ -43,11 +44,12 @@ public class PlayerStateMachine : MonoBehaviour
     public PlayerIdleState IdleState { get; private set; }
     public PlayerMoveState MoveState { get; private set; }
     public PlayerBaseState AttackState { get; private set; }
+    public PlayerCutsceneState CutsceneState { get; private set; }
 
     public Rigidbody2D Rb { get; private set; }
     public Animator Anim { get; private set; }
     public Vector2 MoveInput { get; private set; }
-    public Vector2 LastMovedDirection { get; private set; }
+    public Vector2 LastMovedDirection { get; set; }
     public bool AttackInput { get; private set; }
 
     public static List<PlayerStateMachine> ActivePlayers = new List<PlayerStateMachine>();
@@ -71,7 +73,6 @@ public class PlayerStateMachine : MonoBehaviour
     private GameInputControls.KnightActions knightInput;
     private GameInputControls.ArcherActions archerInput;
 
-
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
@@ -89,6 +90,7 @@ public class PlayerStateMachine : MonoBehaviour
 
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
+        CutsceneState = new PlayerCutsceneState(this);
 
         if (playerType == PlayerType.Knight)
         {
@@ -148,7 +150,6 @@ public class PlayerStateMachine : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= damageAmount;
-
         TriggerFlashEffect();
 
         if (currentHealth <= 0)
@@ -168,34 +169,36 @@ public class PlayerStateMachine : MonoBehaviour
     private void TriggerFlashEffect()
     {
         if (characterSprite == null) return;
-
-        if (flashCoroutine != null)
-        {
-            StopCoroutine(flashCoroutine);
-        }
-
+        if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         flashCoroutine = StartCoroutine(FlashRedRoutine());
     }
 
     private IEnumerator FlashRedRoutine()
     {
         characterSprite.color = Color.red;
-
         yield return new WaitForSeconds(flashDuration);
-
         characterSprite.color = originalColor;
         flashCoroutine = null;
     }
 
     private void ReadInput()
     {
+        if (currentState == CutsceneState)
+        {
+            MoveInput = Vector2.zero;
+            AttackInput = false;
+            return;
+        }
+
         if (playerType == PlayerType.Knight)
         {
             MoveInput = knightInput.Move.ReadValue<Vector2>();
+            AttackInput = knightInput.Attack.WasPressedThisFrame();
         }
         else if (playerType == PlayerType.Archer)
         {
             MoveInput = archerInput.Move.ReadValue<Vector2>();
+            AttackInput = archerInput.Attack.WasPressedThisFrame();
         }
 
         if (MoveInput != Vector2.zero)
@@ -203,14 +206,19 @@ public class PlayerStateMachine : MonoBehaviour
             MoveInput = MoveInput.normalized;
             LastMovedDirection = MoveInput;
         }
+    }
 
-        if (playerType == PlayerType.Knight)
+    public void SetCutsceneMode(bool isCutscene)
+    {
+        if (isDead) return;
+
+        if (isCutscene)
         {
-            AttackInput = knightInput.Attack.WasPressedThisFrame();
+            SwitchState(CutsceneState);
         }
-        else if (playerType == PlayerType.Archer)
+        else
         {
-            AttackInput = archerInput.Attack.WasPressedThisFrame();
+            SwitchState(IdleState);
         }
     }
 
@@ -228,7 +236,6 @@ public class PlayerStateMachine : MonoBehaviour
         {
             ActivePlayers.Remove(this);
         }
-
         inputActions?.Disable();
     }
 

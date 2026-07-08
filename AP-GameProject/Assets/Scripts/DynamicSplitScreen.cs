@@ -3,6 +3,8 @@ using Unity.Cinemachine;
 
 public class DynamicSplitScreen : MonoBehaviour
 {
+    public static DynamicSplitScreen Instance { get; private set; }
+
     [Header("Players")]
     public Transform knight;
     public Transform archer;
@@ -14,6 +16,7 @@ public class DynamicSplitScreen : MonoBehaviour
     [Header("Lens Zoom Settings")]
     public float normalOrthoSize = 5f;
     public float verticalSplitOrthoSize = 3.5f;
+    public float cutsceneZoomSize = 3f;
 
     [Header("Unity Cameras")]
     public Camera camKnight;
@@ -32,6 +35,20 @@ public class DynamicSplitScreen : MonoBehaviour
     private bool isSplit = false;
     private bool splitIsHorizontal = true;
     private bool knightIsFirst = true;
+
+    private bool isInCutscene = false;
+
+    public bool IsCurrentlySplit => isSplit;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
 
     void Start()
     {
@@ -55,41 +72,54 @@ public class DynamicSplitScreen : MonoBehaviour
         Vector3 diff = archer.position - knight.position;
         float distance = diff.magnitude;
 
-        bool shouldSplit = distance > splitDistance;
-        float targetSplit = shouldSplit ? 1f : 0f;
+        bool currentShouldSplit = isSplit;
 
-        if (shouldSplit && !isSplit)
+        if (!isInCutscene)
         {
-            isSplit = true;
-            splitIsHorizontal = Mathf.Abs(diff.x) > Mathf.Abs(diff.y);
+            currentShouldSplit = distance > splitDistance;
 
-            // جهت رو همینجا موقع اسپلیت قفل می‌کنیم تا موقع جمع شدن دوربیبن‌ها قاطی نکنه
-            if (splitIsHorizontal) knightIsFirst = diff.x > 0;
-            else knightIsFirst = diff.y > 0;
+            if (currentShouldSplit && !isSplit)
+            {
+                isSplit = true;
+                splitIsHorizontal = Mathf.Abs(diff.x) > Mathf.Abs(diff.y);
 
-            if (cmShared) cmShared.Priority = 0;
-            if (cmKnight) cmKnight.Priority = 10;
-            if (cmArcher) cmArcher.Priority = 10;
+                if (splitIsHorizontal) knightIsFirst = diff.x > 0;
+                else knightIsFirst = diff.y > 0;
+
+                if (cmShared) cmShared.Priority = 0;
+                if (cmKnight) cmKnight.Priority = 10;
+                if (cmArcher) cmArcher.Priority = 10;
+            }
+            else if (!currentShouldSplit && isSplit)
+            {
+                isSplit = false;
+                if (cmShared) cmShared.Priority = 10;
+                if (cmKnight) cmKnight.Priority = 0;
+                if (cmArcher) cmArcher.Priority = 0;
+            }
         }
-        else if (!shouldSplit && isSplit)
-        {
-            isSplit = false;
-            if (cmShared) cmShared.Priority = 10;
-            if (cmKnight) cmKnight.Priority = 0;
-            if (cmArcher) cmArcher.Priority = 0;
-        }
 
-        // حرکت نرم با سرعت بالا
+        float targetSplit = currentShouldSplit ? 1f : 0f;
         currentSplit = Mathf.Lerp(currentSplit, targetSplit, Time.deltaTime * splitSpeed);
 
-        // اصلاح بخش زووم (دیگه کل ساختار لنز رو نیو نمی‌کنیم که دوربین خراب بشه)
-        float currentOrthoTarget = (isSplit && !splitIsHorizontal) ? verticalSplitOrthoSize : normalOrthoSize;
+        float currentOrthoTarget = normalOrthoSize;
+
+        if (isInCutscene && isSplit)
+        {
+            currentOrthoTarget = cutsceneZoomSize;
+        }
+        else if (isSplit && !splitIsHorizontal)
+        {
+            currentOrthoTarget = verticalSplitOrthoSize;
+        }
+
         if (cmKnight)
         {
             LensSettings lens = cmKnight.Lens;
             lens.OrthographicSize = Mathf.Lerp(lens.OrthographicSize, currentOrthoTarget, Time.deltaTime * splitSpeed);
             cmKnight.Lens = lens;
         }
+
         if (cmArcher)
         {
             LensSettings lens = cmArcher.Lens;
@@ -97,10 +127,9 @@ public class DynamicSplitScreen : MonoBehaviour
             cmArcher.Lens = lens;
         }
 
-        // مدیریت زمان‌بندی خط وسط
         if (dividerCanvasGroup != null)
         {
-            if (shouldSplit)
+            if (currentShouldSplit)
             {
                 dividerCanvasGroup.alpha = (currentSplit > 0.85f) ? 1f : 0f;
             }
@@ -111,6 +140,11 @@ public class DynamicSplitScreen : MonoBehaviour
         }
 
         UpdateScreen(currentSplit);
+    }
+
+    public void SetCutsceneState(bool state)
+    {
+        isInCutscene = state;
     }
 
     void SetOrthoSize(CinemachineCamera cam, float size)
@@ -137,14 +171,14 @@ public class DynamicSplitScreen : MonoBehaviour
 
         if (splitIsHorizontal)
         {
-            if (knightIsFirst) // نایت سمت چپ، آرچر سمت راست
+            if (knightIsFirst)
             {
                 camKnight.rect = new Rect(0, 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
                 float archerX = Mathf.Lerp(1f, 0.5f, splitVal);
                 camArcher.rect = new Rect(archerX, 0, 0.5f, 1);
                 seamPos = archerX;
             }
-            else // نایت سمت راست، آرچر سمت چپ
+            else
             {
                 camKnight.rect = new Rect(Mathf.Lerp(0f, 0.5f, splitVal), 0, Mathf.Lerp(1f, 0.5f, splitVal), 1);
                 float archerX = Mathf.Lerp(-0.5f, 0f, splitVal);
@@ -155,14 +189,14 @@ public class DynamicSplitScreen : MonoBehaviour
         }
         else
         {
-            if (knightIsFirst) // نایت پایین، آرچر بالا
+            if (knightIsFirst)
             {
                 camKnight.rect = new Rect(0, 0, 1, Mathf.Lerp(1f, 0.5f, splitVal));
                 float archerY = Mathf.Lerp(1f, 0.5f, splitVal);
                 camArcher.rect = new Rect(0, archerY, 1, 0.5f);
                 seamPos = archerY;
             }
-            else // نایت بالا، آرچر پایین
+            else
             {
                 camKnight.rect = new Rect(0, Mathf.Lerp(0f, 0.5f, splitVal), 1, Mathf.Lerp(1f, 0.5f, splitVal));
                 float archerY = Mathf.Lerp(-0.5f, 0f, splitVal);

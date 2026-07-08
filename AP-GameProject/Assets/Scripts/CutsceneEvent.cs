@@ -6,7 +6,8 @@ public enum CutsceneEventType
     Dialogue,
     MoveCharacter,
     CameraFocus,
-    PlayAnimation
+    PlayAnimation,
+    WideCameraShot
 }
 
 [System.Serializable]
@@ -41,6 +42,11 @@ public class CutsceneEvent
 
     [Header("Camera Settings")]
     public Transform cameraTarget;
+    public float focusZoomSize = 4f;
+
+    [Header("Wide Shot Settings")]
+    public Transform wideShotTarget;
+    public float wideShotZoomSize = 12f;
 
     [Header("Animation Settings")]
     public Transform characterToAnimate;

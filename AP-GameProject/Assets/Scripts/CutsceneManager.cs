@@ -69,7 +69,7 @@ public class CutsceneManager : MonoBehaviour
             if (isAnimatingText)
             {
                 StopAllCoroutines();
-                dialogueText.maxVisibleCharacters = dialogueText.text.Length;
+                ShowAllCharacters();
                 isAnimatingText = false;
             }
             else
@@ -127,6 +127,9 @@ public class CutsceneManager : MonoBehaviour
             case CutsceneEventType.PlayAnimation:
                 StartCoroutine(PlayAnimationRoutine(currentEvent));
                 break;
+            case CutsceneEventType.WideCameraShot:
+                TriggerWideShot(currentEvent);
+                break;
         }
     }
 
@@ -173,15 +176,82 @@ public class CutsceneManager : MonoBehaviour
         isAnimatingText = true;
 
         dialogueText.text = text;
-        dialogueText.maxVisibleCharacters = 0;
+        dialogueText.firstVisibleCharacter = 0;
+        dialogueText.maxVisibleCharacters = 999999;
 
-        for (int i = 0; i <= text.Length; i++)
+        dialogueText.ForceMeshUpdate();
+        TMP_TextInfo textInfo = dialogueText.textInfo;
+
+        SetAllCharactersAlpha(textInfo, 0);
+
+        if (isPersianLanguage)
         {
-            dialogueText.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(0.03f);
+            for (int i = 0; i < textInfo.lineCount; i++)
+            {
+                int firstChar = textInfo.lineInfo[i].firstCharacterIndex;
+                int lastChar = textInfo.lineInfo[i].lastCharacterIndex;
+
+                for (int j = lastChar; j >= firstChar; j--)
+                {
+                    if (!textInfo.characterInfo[j].isVisible) continue;
+
+                    ShowCharacter(textInfo, j);
+                    dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+                    yield return new WaitForSeconds(0.03f);
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < textInfo.characterCount; i++)
+            {
+                if (!textInfo.characterInfo[i].isVisible) continue;
+
+                ShowCharacter(textInfo, i);
+                dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+                yield return new WaitForSeconds(0.03f);
+            }
         }
 
         isAnimatingText = false;
+    }
+
+    private void SetAllCharactersAlpha(TMP_TextInfo textInfo, byte alpha)
+    {
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            if (!textInfo.characterInfo[i].isVisible) continue;
+
+            int materialIndex = textInfo.characterInfo[i].materialReferenceIndex;
+            int vertexIndex = textInfo.characterInfo[i].vertexIndex;
+            Color32[] vertexColors = textInfo.meshInfo[materialIndex].colors32;
+
+            vertexColors[vertexIndex + 0].a = alpha;
+            vertexColors[vertexIndex + 1].a = alpha;
+            vertexColors[vertexIndex + 2].a = alpha;
+            vertexColors[vertexIndex + 3].a = alpha;
+        }
+        dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+    }
+
+    private void ShowCharacter(TMP_TextInfo textInfo, int charIndex)
+    {
+        int materialIndex = textInfo.characterInfo[charIndex].materialReferenceIndex;
+        int vertexIndex = textInfo.characterInfo[charIndex].vertexIndex;
+        Color32[] vertexColors = textInfo.meshInfo[materialIndex].colors32;
+
+        vertexColors[vertexIndex + 0].a = 255;
+        vertexColors[vertexIndex + 1].a = 255;
+        vertexColors[vertexIndex + 2].a = 255;
+        vertexColors[vertexIndex + 3].a = 255;
+    }
+
+    private void ShowAllCharacters()
+    {
+        if (dialogueText.textInfo != null)
+        {
+            SetAllCharactersAlpha(dialogueText.textInfo, 255);
+        }
     }
 
     private IEnumerator MoveCharacterRoutine(CutsceneEvent evt)
@@ -219,6 +289,11 @@ public class CutsceneManager : MonoBehaviour
         if (cmCutscene != null && evt.cameraTarget != null)
         {
             cmCutscene.Follow = evt.cameraTarget;
+
+            LensSettings lens = cmCutscene.Lens;
+            lens.OrthographicSize = evt.focusZoomSize;
+            cmCutscene.Lens = lens;
+
             cmCutscene.Priority = 20;
         }
 
@@ -244,6 +319,33 @@ public class CutsceneManager : MonoBehaviour
         }
 
         yield return new WaitForSeconds(evt.waitTimeAfterAnimation);
+        NextEvent();
+    }
+
+    private void TriggerWideShot(CutsceneEvent evt)
+    {
+        dialoguePanel.SetActive(false);
+
+        if (DynamicSplitScreen.Instance != null)
+        {
+            DynamicSplitScreen.Instance.ForceMergeForCutscene();
+            isSplitCutscene = false;
+        }
+
+        if (cmCutscene != null)
+        {
+            if (evt.wideShotTarget != null)
+            {
+                cmCutscene.Follow = evt.wideShotTarget;
+            }
+
+            LensSettings lens = cmCutscene.Lens;
+            lens.OrthographicSize = evt.wideShotZoomSize;
+            cmCutscene.Lens = lens;
+
+            cmCutscene.Priority = 20;
+        }
+
         NextEvent();
     }
 

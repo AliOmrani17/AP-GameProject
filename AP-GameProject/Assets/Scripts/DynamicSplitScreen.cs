@@ -35,6 +35,7 @@ public class DynamicSplitScreen : MonoBehaviour
     private bool knightIsFirst = true;
 
     private bool isInCutscene = false;
+    private bool isForceMerged = false;
 
     public bool IsCurrentlySplit => isSplit;
 
@@ -110,7 +111,7 @@ public class DynamicSplitScreen : MonoBehaviour
 
         bool currentShouldSplit = isSplit;
 
-        if (!isInCutscene)
+        if (!isInCutscene && !isForceMerged)
         {
             currentShouldSplit = distance > splitDistance;
 
@@ -131,13 +132,17 @@ public class DynamicSplitScreen : MonoBehaviour
                 if (cmArcher) cmArcher.Priority = 0;
             }
         }
+        else if (isForceMerged)
+        {
+            currentShouldSplit = false;
+        }
 
         float targetSplit = currentShouldSplit ? 1f : 0f;
         currentSplit = Mathf.Lerp(currentSplit, targetSplit, Time.deltaTime * splitSpeed);
 
         float currentOrthoTarget = normalOrthoSize;
 
-        if (isInCutscene && isSplit)
+        if (isInCutscene && isSplit && !isForceMerged)
         {
             currentOrthoTarget = cutsceneZoomSize;
         }
@@ -174,6 +179,20 @@ public class DynamicSplitScreen : MonoBehaviour
     public void SetCutsceneState(bool state)
     {
         isInCutscene = state;
+        if (!state)
+        {
+            isForceMerged = false;
+        }
+    }
+
+    public void ForceMergeForCutscene()
+    {
+        isForceMerged = true;
+        isSplit = false;
+
+        if (cmShared) cmShared.Priority = 10;
+        if (cmKnight) cmKnight.Priority = 0;
+        if (cmArcher) cmArcher.Priority = 0;
     }
 
     void SetOrthoSize(CinemachineCamera cam, float size)

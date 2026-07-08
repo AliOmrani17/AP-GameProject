@@ -101165,6 +101165,9 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 3
     cameraTarget: {fileID: 805558780}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 0}
     animationStateName: 
     waitTimeAfterAnimation: 1
@@ -101184,6 +101187,9 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 0}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 0}
     animationStateName: 
     waitTimeAfterAnimation: 1
@@ -101203,6 +101209,9 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 0}
     animationStateName: 
     waitTimeAfterAnimation: 1
@@ -101222,6 +101231,9 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 0}
     animationStateName: 
     waitTimeAfterAnimation: 1
@@ -101241,6 +101253,9 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 5342869916945734337}
     animationStateName: Archer_Death
     waitTimeAfterAnimation: 5
@@ -101260,6 +101275,53 @@ MonoBehaviour:
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_Death
+    waitTimeAfterAnimation: 1
+  - eventType: 4
+    speakerNameEnglish: 
+    speakerNamePersian: "Jo\xF8 nHk\xBAI\xB5\xA8 pIMow"
+    englishText: 
+    persianText: "\xB7\xBCT\xBA\xBCi \xBBoM"
+    speakerPortrait: {fileID: 2766648349833093572, guid: fa0531a20af1eac49bc379b3d3034e16,
+      type: 3}
+    portraitOnRight: 0
+    nameFontSize: 40
+    dialogueFontSize: 36
+    nameColor: {r: 0, g: 0, b: 0, a: 1}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 1}
+    characterToMove: {fileID: 805558780}
+    targetMovePosition: {fileID: 5342869916945734337}
+    moveSpeed: 3
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 805558780}
+    wideShotZoomSize: 12
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_Death
+    waitTimeAfterAnimation: 1
+  - eventType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: "Jo\xF8 nHk\xBAI\xB5\xA8 pIMow"
+    englishText: 
+    persianText: "\xB7\xBCT\xBA\xBCi \xBBoM"
+    speakerPortrait: {fileID: 2766648349833093572, guid: fa0531a20af1eac49bc379b3d3034e16,
+      type: 3}
+    portraitOnRight: 0
+    nameFontSize: 40
+    dialogueFontSize: 36
+    nameColor: {r: 0, g: 0, b: 0, a: 1}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 1}
+    characterToMove: {fileID: 805558780}
+    targetMovePosition: {fileID: 5342869916945734337}
+    moveSpeed: 3
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
     characterToAnimate: {fileID: 5342869916945734337}
     animationStateName: Archer_Death
     waitTimeAfterAnimation: 1
@@ -140828,7 +140890,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -140868,7 +140930,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -140980,6 +141042,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 2
+    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25

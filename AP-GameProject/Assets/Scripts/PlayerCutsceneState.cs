@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerCutsceneState : PlayerBaseState
 {
     private Vector3 lastPosition;
+    private bool isPlayingCustomAnim = false;
 
     public PlayerCutsceneState(PlayerStateMachine stateMachine) : base(stateMachine) { }
 
@@ -10,7 +11,14 @@ public class PlayerCutsceneState : PlayerBaseState
     {
         lastPosition = stateMachine.transform.position;
         stateMachine.Rb.linearVelocity = Vector2.zero;
+        isPlayingCustomAnim = false;
         stateMachine.Anim.Play("Idle");
+    }
+
+    public void PlayCustomAnimation(string animName)
+    {
+        isPlayingCustomAnim = true;
+        stateMachine.Anim.Play(animName);
     }
 
     public override void Update()
@@ -20,13 +28,15 @@ public class PlayerCutsceneState : PlayerBaseState
 
         if (direction.sqrMagnitude > 0.001f)
         {
+            isPlayingCustomAnim = false;
+
             stateMachine.Anim.Play("Walk");
             stateMachine.Anim.SetFloat("MoveX", direction.x);
             stateMachine.Anim.SetFloat("MoveY", direction.y);
 
             stateMachine.LastMovedDirection = direction;
         }
-        else
+        else if (!isPlayingCustomAnim)
         {
             stateMachine.Anim.Play("Idle");
             stateMachine.Anim.SetFloat("MoveX", stateMachine.LastMovedDirection.x);
@@ -43,5 +53,6 @@ public class PlayerCutsceneState : PlayerBaseState
 
     public override void Exit()
     {
+        isPlayingCustomAnim = false;
     }
 }

@@ -20,11 +20,17 @@ public class CutsceneManager : MonoBehaviour
     public TMP_FontAsset persianNameFont;
     public TMP_FontAsset persianDialogueFont;
 
-    [Header("UI References")]
+    [Header("UI References - Main")]
     public GameObject dialoguePanel;
-    public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
-    public Image portraitImage;
+
+    [Header("UI References - Left Layout")]
+    public Image leftPortraitImage;
+    public TextMeshProUGUI leftNameText;
+
+    [Header("UI References - Right Layout")]
+    public Image rightPortraitImage;
+    public TextMeshProUGUI rightNameText;
 
     [Header("Camera Reference")]
     public CinemachineCamera cmCutscene;
@@ -63,8 +69,7 @@ public class CutsceneManager : MonoBehaviour
             if (isAnimatingText)
             {
                 StopAllCoroutines();
-                string fullText = isPersianLanguage ? currentEvents[currentEventIndex].persianText : currentEvents[currentEventIndex].englishText;
-                dialogueText.text = fullText;
+                dialogueText.maxVisibleCharacters = dialogueText.text.Length;
                 isAnimatingText = false;
             }
             else
@@ -119,6 +124,9 @@ public class CutsceneManager : MonoBehaviour
             case CutsceneEventType.CameraFocus:
                 FocusCamera(currentEvent);
                 break;
+            case CutsceneEventType.PlayAnimation:
+                StartCoroutine(PlayAnimationRoutine(currentEvent));
+                break;
         }
     }
 
@@ -126,36 +134,50 @@ public class CutsceneManager : MonoBehaviour
     {
         dialoguePanel.SetActive(true);
 
-        nameText.text = isPersianLanguage ? evt.speakerNamePersian : evt.speakerNameEnglish;
-        string textToType = isPersianLanguage ? evt.persianText : evt.englishText;
+        string currentName = isPersianLanguage ? evt.speakerNamePersian : evt.speakerNameEnglish;
+        string currentText = isPersianLanguage ? evt.persianText : evt.englishText;
+        TMP_FontAsset currentNameFont = isPersianLanguage ? persianNameFont : englishNameFont;
+        TMP_FontAsset currentDialogueFont = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
 
-        nameText.font = isPersianLanguage ? persianNameFont : englishNameFont;
-        dialogueText.font = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
-
-        nameText.fontSize = evt.nameFontSize;
+        dialogueText.font = currentDialogueFont;
         dialogueText.fontSize = evt.dialogueFontSize;
+        dialogueText.color = evt.dialogueColor;
+        dialogueText.alignment = isPersianLanguage ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+
+        leftPortraitImage.gameObject.SetActive(false);
+        leftNameText.gameObject.SetActive(false);
+        rightPortraitImage.gameObject.SetActive(false);
+        rightNameText.gameObject.SetActive(false);
+
+        TextMeshProUGUI activeNameText = evt.portraitOnRight ? rightNameText : leftNameText;
+        Image activePortraitImage = evt.portraitOnRight ? rightPortraitImage : leftPortraitImage;
+
+        activeNameText.gameObject.SetActive(true);
+        activeNameText.text = currentName;
+        activeNameText.font = currentNameFont;
+        activeNameText.fontSize = evt.nameFontSize;
+        activeNameText.color = evt.nameColor;
+        activeNameText.alignment = isPersianLanguage ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
 
         if (evt.speakerPortrait != null)
         {
-            portraitImage.gameObject.SetActive(true);
-            portraitImage.sprite = evt.speakerPortrait;
-        }
-        else
-        {
-            portraitImage.gameObject.SetActive(false);
+            activePortraitImage.gameObject.SetActive(true);
+            activePortraitImage.sprite = evt.speakerPortrait;
         }
 
-        StartCoroutine(TypeText(textToType));
+        StartCoroutine(TypeText(currentText));
     }
 
     private IEnumerator TypeText(string text)
     {
         isAnimatingText = true;
-        dialogueText.text = "";
 
-        foreach (char c in text.ToCharArray())
+        dialogueText.text = text;
+        dialogueText.maxVisibleCharacters = 0;
+
+        for (int i = 0; i <= text.Length; i++)
         {
-            dialogueText.text += c;
+            dialogueText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(0.03f);
         }
 
@@ -200,6 +222,28 @@ public class CutsceneManager : MonoBehaviour
             cmCutscene.Priority = 20;
         }
 
+        NextEvent();
+    }
+
+    private IEnumerator PlayAnimationRoutine(CutsceneEvent evt)
+    {
+        dialoguePanel.SetActive(false);
+
+        if (evt.characterToAnimate != null && !string.IsNullOrEmpty(evt.animationStateName))
+        {
+            PlayerStateMachine psm = evt.characterToAnimate.GetComponent<PlayerStateMachine>();
+            if (psm != null && psm.CutsceneState != null)
+            {
+                psm.CutsceneState.PlayCustomAnimation(evt.animationStateName);
+            }
+            else
+            {
+                Animator anim = evt.characterToAnimate.GetComponent<Animator>();
+                if (anim != null) anim.Play(evt.animationStateName);
+            }
+        }
+
+        yield return new WaitForSeconds(evt.waitTimeAfterAnimation);
         NextEvent();
     }
 

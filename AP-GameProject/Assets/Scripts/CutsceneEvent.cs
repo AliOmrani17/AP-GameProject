@@ -5,7 +5,8 @@ public enum CutsceneEventType
 {
     Dialogue,
     MoveCharacter,
-    CameraFocus
+    CameraFocus,
+    PlayAnimation
 }
 
 [System.Serializable]
@@ -24,10 +25,14 @@ public class CutsceneEvent
     public string persianText;
 
     public Sprite speakerPortrait;
+    public bool portraitOnRight = false;
 
     [Header("Typography Overrides")]
-    public float nameFontSize = 50f;
-    public float dialogueFontSize = 45f;
+    public float nameFontSize = 40f;
+    public float dialogueFontSize = 36f;
+
+    public Color nameColor = Color.black;
+    public Color dialogueColor = Color.black;
 
     [Header("Movement Settings")]
     public Transform characterToMove;
@@ -36,4 +41,9 @@ public class CutsceneEvent
 
     [Header("Camera Settings")]
     public Transform cameraTarget;
+
+    [Header("Animation Settings")]
+    public Transform characterToAnimate;
+    public string animationStateName;
+    public float waitTimeAfterAnimation = 1f;
 }

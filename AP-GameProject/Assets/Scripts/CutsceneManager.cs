@@ -9,11 +9,24 @@ public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance { get; private set; }
 
+    [Header("Global Settings")]
+    public bool isPersianLanguage = true;
+
+    [Header("Global Typography (English)")]
+    public TMP_FontAsset englishNameFont;
+    public TMP_FontAsset englishDialogueFont;
+
+    [Header("Global Typography (Persian)")]
+    public TMP_FontAsset persianNameFont;
+    public TMP_FontAsset persianDialogueFont;
+
+    [Header("UI References")]
     public GameObject dialoguePanel;
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
     public Image portraitImage;
 
+    [Header("Camera Reference")]
     public CinemachineCamera cmCutscene;
 
     private List<CutsceneEvent> currentEvents;
@@ -50,7 +63,8 @@ public class CutsceneManager : MonoBehaviour
             if (isAnimatingText)
             {
                 StopAllCoroutines();
-                dialogueText.text = currentEvents[currentEventIndex].dialogueText;
+                string fullText = isPersianLanguage ? currentEvents[currentEventIndex].persianText : currentEvents[currentEventIndex].englishText;
+                dialogueText.text = fullText;
                 isAnimatingText = false;
             }
             else
@@ -68,15 +82,15 @@ public class CutsceneManager : MonoBehaviour
         currentEventIndex = -1;
         isPlaying = true;
 
-        foreach (var player in PlayerStateMachine.ActivePlayers)
-        {
-            player.SetCutsceneMode(true);
-        }
-
         if (DynamicSplitScreen.Instance != null)
         {
             isSplitCutscene = DynamicSplitScreen.Instance.IsCurrentlySplit;
             DynamicSplitScreen.Instance.SetCutsceneState(true);
+        }
+
+        foreach (var player in PlayerStateMachine.ActivePlayers)
+        {
+            player.SetCutsceneMode(true);
         }
 
         NextEvent();
@@ -111,7 +125,15 @@ public class CutsceneManager : MonoBehaviour
     private void PlayDialogue(CutsceneEvent evt)
     {
         dialoguePanel.SetActive(true);
-        nameText.text = evt.speakerName;
+
+        nameText.text = isPersianLanguage ? evt.speakerNamePersian : evt.speakerNameEnglish;
+        string textToType = isPersianLanguage ? evt.persianText : evt.englishText;
+
+        nameText.font = isPersianLanguage ? persianNameFont : englishNameFont;
+        dialogueText.font = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
+
+        nameText.fontSize = evt.nameFontSize;
+        dialogueText.fontSize = evt.dialogueFontSize;
 
         if (evt.speakerPortrait != null)
         {
@@ -123,7 +145,7 @@ public class CutsceneManager : MonoBehaviour
             portraitImage.gameObject.SetActive(false);
         }
 
-        StartCoroutine(TypeText(evt.dialogueText));
+        StartCoroutine(TypeText(textToType));
     }
 
     private IEnumerator TypeText(string text)
@@ -186,11 +208,6 @@ public class CutsceneManager : MonoBehaviour
         isPlaying = false;
         dialoguePanel.SetActive(false);
 
-        foreach (var player in PlayerStateMachine.ActivePlayers)
-        {
-            player.SetCutsceneMode(false);
-        }
-
         if (cmCutscene != null)
         {
             cmCutscene.Priority = 0;
@@ -199,6 +216,11 @@ public class CutsceneManager : MonoBehaviour
         if (DynamicSplitScreen.Instance != null)
         {
             DynamicSplitScreen.Instance.SetCutsceneState(false);
+        }
+
+        foreach (var player in PlayerStateMachine.ActivePlayers)
+        {
+            player.SetCutsceneMode(false);
         }
     }
 }

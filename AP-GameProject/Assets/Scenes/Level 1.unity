@@ -9214,6 +9214,38 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 213072485}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &214475230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 214475231}
+  m_Layer: 0
+  m_Name: CutsceneTriggers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &214475231
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214475230}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.01854, y: 29.91586, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 461799282}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &214554840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100914,12 +100946,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 461799281}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.53, y: 29.07, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.54854, y: -0.88585854, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 214475231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &461799283
 BoxCollider2D:
@@ -100982,36 +101014,52 @@ MonoBehaviour:
   playOnlyOnce: 0
   cutsceneEvents:
   - eventType: 2
-    speakerName: 
-    dialogueText: 
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    englishText: 
+    persianText: 
     speakerPortrait: {fileID: 0}
+    nameFontSize: 40
+    dialogueFontSize: 36
     characterToMove: {fileID: 0}
     targetMovePosition: {fileID: 0}
     moveSpeed: 3
     cameraTarget: {fileID: 805558780}
   - eventType: 0
-    speakerName: Player1
-    dialogueText: ' salamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalamsalam'
+    speakerNameEnglish: 
+    speakerNamePersian: "\xBE\xC3\xB2H\xBC{"
+    englishText: hiii
+    persianText: "?\xC1oTij xHj \xB3\xB0w\r\n\xB3ovQ xHj \xBE\xBA"
     speakerPortrait: {fileID: 5352844810446741194, guid: c97118e24164d9a4091b23cb9fb99958,
       type: 3}
+    nameFontSize: 40
+    dialogueFontSize: 36
     characterToMove: {fileID: 0}
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 0}
   - eventType: 2
-    speakerName: Player2
-    dialogueText: Bye
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    englishText: 
+    persianText: 
     speakerPortrait: {fileID: 2766648349833093572, guid: fa0531a20af1eac49bc379b3d3034e16,
       type: 3}
+    nameFontSize: 40
+    dialogueFontSize: 36
     characterToMove: {fileID: 0}
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
     cameraTarget: {fileID: 5342869916945734337}
   - eventType: 0
-    speakerName: Player2
-    dialogueText: Bye
+    speakerNameEnglish: 
+    speakerNamePersian: "Jo\xF8 nHk\xBAI\xB5\xA8 pIMow"
+    englishText: 
+    persianText: "\xB7\xBCT\xBA\xBCi \xBBoM"
     speakerPortrait: {fileID: 2766648349833093572, guid: fa0531a20af1eac49bc379b3d3034e16,
       type: 3}
+    nameFontSize: 40
+    dialogueFontSize: 36
     characterToMove: {fileID: 0}
     targetMovePosition: {fileID: 0}
     moveSpeed: 0
@@ -108176,8 +108224,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -465, y: 127.16}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 59.27762, y: 127.16}
+  m_SizeDelta: {x: 1239.9048, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &697376519
 MonoBehaviour:
@@ -108233,7 +108281,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -121757,8 +121805,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.871, y: -59.17086}
-  m_SizeDelta: {x: 1366.2075, y: 235.9803}
+  m_AnchoredPosition: {x: -3.8724, y: -59.17086}
+  m_SizeDelta: {x: 1366.2, y: 235.9803}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1168582317
 MonoBehaviour:
@@ -121814,7 +121862,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -136786,6 +136834,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed3e3884179085f48bd8acd6b153650a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneManager
+  isPersianLanguage: 1
+  englishNameFont: {fileID: 0}
+  englishDialogueFont: {fileID: 0}
+  persianNameFont: {fileID: 11400000, guid: e298e8f5519e78547a639243fa8540ec, type: 2}
+  persianDialogueFont: {fileID: 11400000, guid: e298e8f5519e78547a639243fa8540ec,
+    type: 2}
   dialoguePanel: {fileID: 1959308780}
   nameText: {fileID: 697376519}
   dialogueText: {fileID: 1168582317}
@@ -149232,7 +149286,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -646.67, y: 127.16}
+  m_AnchoredPosition: {x: -636.97, y: 116}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1791130895
@@ -161184,7 +161238,7 @@ PrefabInstance:
     - target: {fileID: 603324945585317451, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: orthographic size
-      value: 3
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1193592535867855394, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
@@ -161264,17 +161318,12 @@ PrefabInstance:
     - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.3
+      value: 13.24
       objectReference: {fileID: 0}
     - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 28.14
-      objectReference: {fileID: 0}
-    - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
+      value: 28.56
       objectReference: {fileID: 0}
     - target: {fileID: 2937694664863513865, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
@@ -161286,11 +161335,6 @@ PrefabInstance:
       propertyPath: Targets.Array.data[1].Object
       value: 
       objectReference: {fileID: 5342869916945734337}
-    - target: {fileID: 4110047994285326515, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: Target.TrackingTarget
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 6320821455826807556, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: Target.TrackingTarget
@@ -161304,22 +161348,7 @@ PrefabInstance:
     - target: {fileID: 7053260050093652506, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: orthographic size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 28.14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -163387,6 +163416,7 @@ SceneRoots:
   - {fileID: 1622312051}
   - {fileID: 805558779}
   - {fileID: 6735859884826527731}
+  - {fileID: 214475231}
   - {fileID: 1227069372}
   - {fileID: 1169807290}
   - {fileID: 618717511}
@@ -163400,4 +163430,3 @@ SceneRoots:
   - {fileID: 1800100690}
   - {fileID: 646726912}
   - {fileID: 1417065132}
-  - {fileID: 461799282}

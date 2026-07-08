@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using TMPro;
 
 public enum CutsceneEventType
 {
@@ -12,11 +13,21 @@ public class CutsceneEvent
 {
     public CutsceneEventType eventType;
 
-    [Header("Dialogue Settings")]
-    public string speakerName;
+    [Header("Bilingual Dialogue Settings")]
+    public string speakerNameEnglish;
+    public string speakerNamePersian;
+
     [TextArea(2, 5)]
-    public string dialogueText;
+    public string englishText;
+
+    [TextArea(2, 5)]
+    public string persianText;
+
     public Sprite speakerPortrait;
+
+    [Header("Typography Overrides")]
+    public float nameFontSize = 50f;
+    public float dialogueFontSize = 45f;
 
     [Header("Movement Settings")]
     public Transform characterToMove;

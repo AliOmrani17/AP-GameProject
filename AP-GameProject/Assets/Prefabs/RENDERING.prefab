@@ -686,7 +686,7 @@ MonoBehaviour:
   splitDistance: 9
   splitSpeed: 2
   normalOrthoSize: 7
-  verticalSplitOrthoSize: 4
+  cutsceneZoomSize: 3
   camKnight: {fileID: 7053260050093652506}
   camArcher: {fileID: 603324945585317451}
   cmShared: {fileID: 4252293838964313272}

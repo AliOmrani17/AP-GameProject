@@ -48,21 +48,63 @@ public class DynamicSplitScreen : MonoBehaviour
             return;
         }
         Instance = this;
+
+        if (knight != null && archer != null)
+        {
+            Vector3 diff = archer.position - knight.position;
+            float distance = diff.magnitude;
+
+            isSplit = distance > splitDistance;
+
+            if (isSplit)
+            {
+                currentSplit = 1f;
+                splitIsHorizontal = Mathf.Abs(diff.x) > Mathf.Abs(diff.y);
+
+                if (splitIsHorizontal) knightIsFirst = diff.x > 0;
+                else knightIsFirst = diff.y > 0;
+
+                if (cmShared) cmShared.Priority = 0;
+                if (cmKnight) cmKnight.Priority = 10;
+                if (cmArcher) cmArcher.Priority = 10;
+
+                float initialOrtho = splitIsHorizontal ? normalOrthoSize : verticalSplitOrthoSize;
+                SetOrthoSize(cmKnight, initialOrtho);
+                SetOrthoSize(cmArcher, initialOrtho);
+
+                cmKnight.transform.position = new Vector3(knight.position.x, knight.position.y, cmKnight.transform.position.z);
+                cmArcher.transform.position = new Vector3(archer.position.x, archer.position.y, cmArcher.transform.position.z);
+
+                cmKnight.PreviousStateIsValid = false;
+                cmArcher.PreviousStateIsValid = false;
+            }
+            else
+            {
+                currentSplit = 0f;
+
+                if (cmShared) cmShared.Priority = 10;
+                if (cmKnight) cmKnight.Priority = 0;
+                if (cmArcher) cmArcher.Priority = 0;
+
+                SetOrthoSize(cmKnight, normalOrthoSize);
+                SetOrthoSize(cmArcher, normalOrthoSize);
+
+                if (cmShared) cmShared.PreviousStateIsValid = false;
+            }
+        }
     }
 
     void Start()
     {
         if (camKnight != null) camKnight.rect = new Rect(0, 0, 1, 1);
-        if (camArcher != null) camArcher.enabled = false;
+        if (camArcher != null) camArcher.enabled = isSplit;
 
-        if (cmShared) cmShared.Priority = 10;
-        if (cmKnight) cmKnight.Priority = 0;
-        if (cmArcher) cmArcher.Priority = 0;
+        if (dividerCanvasGroup)
+        {
+            dividerCanvasGroup.alpha = isSplit ? 1f : 0f;
+        }
 
-        if (dividerCanvasGroup) dividerCanvasGroup.alpha = 0;
-
-        SetOrthoSize(cmKnight, normalOrthoSize);
-        SetOrthoSize(cmArcher, normalOrthoSize);
+        UpdateScreen(currentSplit);
     }
 
     void Update()

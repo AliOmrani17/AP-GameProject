@@ -10,29 +10,40 @@ public enum CutsceneEventType
     WideCameraShot
 }
 
+public enum SpeakerType
+{
+    Custom,
+    Knight,
+    Archer
+}
+
 [System.Serializable]
 public class CutsceneEvent
 {
     public CutsceneEventType eventType;
 
-    [Header("Bilingual Dialogue Settings")]
+    [Header("Speaker Selection")]
+    public SpeakerType speakerType = SpeakerType.Custom;
+
+    [Header("Custom Speaker Settings (If Custom Selected)")]
     public string speakerNameEnglish;
     public string speakerNamePersian;
+    public Sprite speakerPortrait;
 
+    [Header("Dialogue Content")]
     [TextArea(2, 5)]
     public string englishText;
 
     [TextArea(2, 5)]
     public string persianText;
 
-    public Sprite speakerPortrait;
     public bool portraitOnRight = false;
 
     [Header("Typography Overrides")]
+    public bool overrideTypography = false;
     public float nameFontSize = 40f;
     public float dialogueFontSize = 36f;
-
-    public Color nameColor = Color.black;
+    public Color nameColor = new Color(0.85f, 0.85f, 0.85f, 1f);
     public Color dialogueColor = Color.black;
 
     [Header("Movement Settings")]

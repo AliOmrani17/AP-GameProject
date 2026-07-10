@@ -5,6 +5,14 @@ using Unity.Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class CharacterProfile
+{
+    public string nameEnglish;
+    public string namePersian;
+    public Sprite portrait;
+}
+
 public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance { get; private set; }
@@ -12,11 +20,21 @@ public class CutsceneManager : MonoBehaviour
     [Header("Global Settings")]
     public bool isPersianLanguage = true;
 
-    [Header("Global Typography (English)")]
+    [Header("Character Profiles System")]
+    public CharacterProfile knightProfile;
+    public CharacterProfile archerProfile;
+
+    [Header("Global Typography Settings")]
+    public float defaultNameFontSize = 40f;
+    public float defaultDialogueFontSize = 36f;
+    public Color defaultNameColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+    public Color defaultDialogueColor = Color.black;
+
+    [Header("Global Fonts (English)")]
     public TMP_FontAsset englishNameFont;
     public TMP_FontAsset englishDialogueFont;
 
-    [Header("Global Typography (Persian)")]
+    [Header("Global Fonts (Persian)")]
     public TMP_FontAsset persianNameFont;
     public TMP_FontAsset persianDialogueFont;
 
@@ -137,15 +155,38 @@ public class CutsceneManager : MonoBehaviour
     {
         dialoguePanel.SetActive(true);
 
-        string currentName = isPersianLanguage ? evt.speakerNamePersian : evt.speakerNameEnglish;
+        string currentName = "";
+        Sprite currentPortrait = null;
+
+        if (evt.speakerType == SpeakerType.Knight)
+        {
+            currentName = isPersianLanguage ? knightProfile.namePersian : knightProfile.nameEnglish;
+            currentPortrait = knightProfile.portrait;
+        }
+        else if (evt.speakerType == SpeakerType.Archer)
+        {
+            currentName = isPersianLanguage ? archerProfile.namePersian : archerProfile.nameEnglish;
+            currentPortrait = archerProfile.portrait;
+        }
+        else
+        {
+            currentName = isPersianLanguage ? evt.speakerNamePersian : evt.speakerNameEnglish;
+            currentPortrait = evt.speakerPortrait;
+        }
+
         string currentText = isPersianLanguage ? evt.persianText : evt.englishText;
         TMP_FontAsset currentNameFont = isPersianLanguage ? persianNameFont : englishNameFont;
         TMP_FontAsset currentDialogueFont = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
 
+        float finalNameSize = evt.overrideTypography ? evt.nameFontSize : defaultNameFontSize;
+        float finalDialogueSize = evt.overrideTypography ? evt.dialogueFontSize : defaultDialogueFontSize;
+        Color finalNameColor = evt.overrideTypography ? evt.nameColor : defaultNameColor;
+        Color finalDialogueColor = evt.overrideTypography ? evt.dialogueColor : defaultDialogueColor;
+
         dialogueText.font = currentDialogueFont;
-        dialogueText.fontSize = evt.dialogueFontSize;
-        dialogueText.color = evt.dialogueColor;
-        dialogueText.alignment = isPersianLanguage ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+        dialogueText.fontSize = finalDialogueSize;
+        dialogueText.color = finalDialogueColor;
+        dialogueText.alignment = isPersianLanguage ? TextAlignmentOptions.TopRight : TextAlignmentOptions.TopLeft;
 
         leftPortraitImage.gameObject.SetActive(false);
         leftNameText.gameObject.SetActive(false);
@@ -158,14 +199,14 @@ public class CutsceneManager : MonoBehaviour
         activeNameText.gameObject.SetActive(true);
         activeNameText.text = currentName;
         activeNameText.font = currentNameFont;
-        activeNameText.fontSize = evt.nameFontSize;
-        activeNameText.color = evt.nameColor;
-        activeNameText.alignment = isPersianLanguage ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
+        activeNameText.fontSize = finalNameSize;
+        activeNameText.color = finalNameColor;
+        activeNameText.alignment = TextAlignmentOptions.Center;
 
-        if (evt.speakerPortrait != null)
+        if (currentPortrait != null)
         {
             activePortraitImage.gameObject.SetActive(true);
-            activePortraitImage.sprite = evt.speakerPortrait;
+            activePortraitImage.sprite = currentPortrait;
         }
 
         StartCoroutine(TypeText(currentText));

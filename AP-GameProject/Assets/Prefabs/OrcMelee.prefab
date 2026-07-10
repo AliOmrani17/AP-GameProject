@@ -216,7 +216,7 @@ MonoBehaviour:
   currentHealth: 0
   isDead: 0
   currentFloor: 1
-  meleeDamage: 10
+  meleeDamage: 15
   attackDuration: 0.75
   audioSource: {fileID: 9097248403237440576}
   enemySwordSound: {fileID: 8300000, guid: 5802f53e724c4df4ca90db61b07a2c1f, type: 3}

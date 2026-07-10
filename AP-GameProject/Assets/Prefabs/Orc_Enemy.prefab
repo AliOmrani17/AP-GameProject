@@ -274,7 +274,7 @@ Transform:
   m_GameObject: {fileID: 4444353916123754598}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.17331, y: -4.02135, z: 0}
+  m_LocalPosition: {x: -0.35, y: 4.63, z: 0}
   m_LocalScale: {x: 2.2296913, y: 2.2296913, z: 2.2296913}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -305,7 +305,7 @@ Transform:
   m_GameObject: {fileID: 4863026026195244910}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.49267244, y: -1.46135, z: 0}
+  m_LocalPosition: {x: -9.31, y: 5.57, z: 0}
   m_LocalScale: {x: 2.2296913, y: 2.2296913, z: 2.2296913}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -343,7 +343,7 @@ Transform:
   m_GameObject: {fileID: 8003820893827073298}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.01, y: 1.59, z: 0}
+  m_LocalPosition: {x: -9.11, y: 5.07, z: 0}
   m_LocalScale: {x: 2.2296913, y: 2.2296913, z: 2.2296913}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -436,7 +436,7 @@ MonoBehaviour:
   currentHealth: 0
   isDead: 0
   currentFloor: 1
-  rangedDamage: 5
+  rangedDamage: 15
   attackDuration: 1
   arrowPrefab: {fileID: 2012553055087317321, guid: 4d1e7345bde262847b224755a926cd43,
     type: 3}

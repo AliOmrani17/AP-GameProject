@@ -101196,6 +101196,54 @@ MonoBehaviour:
     characterToAnimate: {fileID: 0}
     animationStateName: 
     waitTimeAfterAnimation: 1
+  - eventType: 1
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: salam aziz
+    persianText: "q\xC4q\xF8 \xB3\xB0w\r\ntn\xBC\xF5a S\xB2Ie"
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 40
+    dialogueFontSize: 36
+    nameColor: {r: 0, g: 0, b: 0, a: 1}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 1}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 3
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 'Chetori?
+
+      khubi?'
+    persianText: "q\xC4q\xF8 \xB3\xB0w\r\ntn\xBC\xF5a S\xB2Ie"
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 40
+    dialogueFontSize: 36
+    nameColor: {r: 0, g: 0, b: 0, a: 1}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 1}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 3
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 12
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 1
 --- !u!1001 &467977798
 PrefabInstance:
   m_ObjectHideFlags: 0

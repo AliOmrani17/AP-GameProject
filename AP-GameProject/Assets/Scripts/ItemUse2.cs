@@ -1,7 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ItemUse2 : MonoBehaviour
 {
+    private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
     
     void Update()
@@ -19,6 +20,31 @@ public class ItemUse2 : MonoBehaviour
             collectibleManager.SelectSlot(3);
 
         if (Input.GetKeyDown(KeyCode.K))
-            collectibleManager.UseSelectedItem();
+        {
+            if (currentInteractable != null)
+            {
+                currentInteractable.Interact(collectibleManager);
+            }
+            else
+            {
+                ItemData item = collectibleManager.GetSelectedItem();
+
+                if (item == null)
+                    return;
+
+                switch (item.itemType)
+                {
+                    case ItemType.HealthPotion:
+                    case ItemType.EnergyPotion:
+                        collectibleManager.UseSelectedItem();
+                        break;
+
+                    default:
+                        Debug.Log("Can't use this item here.");
+                        break;
+                }
+            }
+        }
+
     }
 }

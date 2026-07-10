@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
-public class Door : MonoBehaviour
+public class Door : MonoBehaviour, Interactable
 {
     public ItemType requiredKey;
 
-    public void TryOpen(CollectibleManager manager)
+    public void Interact(CollectibleManager manager)
     {
         ItemData item = manager.GetSelectedItem();
 
@@ -13,11 +13,9 @@ public class Door : MonoBehaviour
 
         if (item.itemType == requiredKey)
         {
-            Debug.Log("Door Opened");
+            Debug.Log("Door Open");
 
             manager.RemoveItem(item);
-
-            // باز شدن در
         }
     }
 }

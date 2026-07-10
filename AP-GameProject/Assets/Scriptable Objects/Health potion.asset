@@ -14,3 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Health Potion
   icon: {fileID: -5278734259511242463, guid: ca38a604fb844eb49bc75150bf2c6e85, type: 3}
+  itemType: 3
+  stackable: 1
+  maxStack: 99

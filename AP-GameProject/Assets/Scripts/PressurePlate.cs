@@ -1,18 +1,30 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PressurePlate : MonoBehaviour
 {
-    public WallController targetWall;
+    public UnityEvent onPressed;
+    public UnityEvent onReleased;
+
+    private int objectsOnPlate = 0;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player") || other.CompareTag("box"))
-            targetWall.Open();
+        {
+            objectsOnPlate++;
+            if (objectsOnPlate == 1)
+                onPressed.Invoke();
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player") || other.CompareTag("box"))
-            targetWall.Close();
+        {
+            objectsOnPlate--;
+            if (objectsOnPlate == 0)
+                onReleased.Invoke();
+        }
     }
 }

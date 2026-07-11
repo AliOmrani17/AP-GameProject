@@ -109,8 +109,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 457.14, y: -157.4}
-  m_SizeDelta: {x: 50.3481, y: 50.3481}
+  m_AnchoredPosition: {x: 513.4773, y: -105.82248}
+  m_SizeDelta: {x: 36.8402, y: 36.8402}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1932079508579888985
 CanvasRenderer:
@@ -160,7 +160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6312006258893147375}
-  - component: {fileID: 2591109973941495885}
+  - component: {fileID: 7347279636978252773}
   m_Layer: 5
   m_Name: HealthBar_Knight
   m_TagString: Untagged
@@ -191,7 +191,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2591109973941495885
+--- !u!114 &7347279636978252773
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -200,7 +200,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 280399323179026873}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54782a0cb66d5114d9ba3dc4ff47c89f, type: 3}
+  m_Script: {fileID: 11500000, guid: 276bc425881539045a71f27cfc7362cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   player: {fileID: 0}
@@ -730,8 +730,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 302.3, y: -45.2}
-  m_SizeDelta: {x: 360.0298, y: 47.2724}
+  m_AnchoredPosition: {x: 400.17926, y: -23.724598}
+  m_SizeDelta: {x: 263.4376, y: 34.5897}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7936098396128457534
 CanvasRenderer:
@@ -882,8 +882,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 335, y: -50.4}
-  m_SizeDelta: {x: 360.0298, y: 47.2724}
+  m_AnchoredPosition: {x: 225.2793, y: -24.3949}
+  m_SizeDelta: {x: 253.4497, y: 33.2783}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2534881107101850856
 CanvasRenderer:
@@ -958,8 +958,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 315.74387, y: -53.00006}
-  m_SizeDelta: {x: 702.7661, y: 175.6915}
+  m_AnchoredPosition: {x: 410.0162, y: -29.432007}
+  m_SizeDelta: {x: 514.2214, y: 128.5553}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3340334691480944444
 CanvasRenderer:
@@ -1034,8 +1034,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 315.74387, y: -50.4}
-  m_SizeDelta: {x: 702.7661, y: 175.6915}
+  m_AnchoredPosition: {x: 211.7235, y: -24.3949}
+  m_SizeDelta: {x: 494.7255, y: 123.6813}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3803393880383163000
 CanvasRenderer:
@@ -2901,8 +2901,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 335, y: -50.4}
-  m_SizeDelta: {x: 360.0298, y: 47.2724}
+  m_AnchoredPosition: {x: 225.2793, y: -24.3949}
+  m_SizeDelta: {x: 253.4497, y: 33.2783}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7900531144207001068
 CanvasRenderer:
@@ -3128,8 +3128,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 180.16, y: -157.4}
-  m_SizeDelta: {x: 50.3481, y: 50.3481}
+  m_AnchoredPosition: {x: 116.27672, y: -99.719574}
+  m_SizeDelta: {x: 35.4435, y: 35.4435}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &238690815306675913
 CanvasRenderer:
@@ -3510,8 +3510,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 298.76965, y: -45.2}
-  m_SizeDelta: {x: 337.4552, y: 47.2724}
+  m_AnchoredPosition: {x: 397.59607, y: -23.724598}
+  m_SizeDelta: {x: 246.9196, y: 34.5897}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2559197731434585330
 CanvasRenderer:
@@ -4177,7 +4177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4388196935245128417}
-  - component: {fileID: 2841349612098117023}
+  - component: {fileID: 1965029621571367905}
   m_Layer: 5
   m_Name: HealthBar_Archer
   m_TagString: Untagged
@@ -4208,7 +4208,7 @@ RectTransform:
   m_AnchoredPosition: {x: -637.92, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2841349612098117023
+--- !u!114 &1965029621571367905
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4217,7 +4217,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7931966341216551491}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54782a0cb66d5114d9ba3dc4ff47c89f, type: 3}
+  m_Script: {fileID: 11500000, guid: 276bc425881539045a71f27cfc7362cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   player: {fileID: 0}

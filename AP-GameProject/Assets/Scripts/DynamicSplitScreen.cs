@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Unity.Cinemachine;
 
+
 public class DynamicSplitScreen : MonoBehaviour
 {
     public static DynamicSplitScreen Instance { get; private set; }
@@ -243,5 +244,31 @@ public class DynamicSplitScreen : MonoBehaviour
         dividerLine.anchorMax = new Vector2(seamPosition, 1);
         dividerLine.offsetMin = new Vector2(-2, 0);
         dividerLine.offsetMax = new Vector2(2, 0);
+    }
+
+    public void ShakeCameraForPlayer(PlayerStateMachine.PlayerType type)
+    {
+        // اگر صفحه اسپلیت اسکرین بود، فقط دوربین همان بازیکن می‌لرزد
+        if (isSplit)
+        {
+            if (type == PlayerStateMachine.PlayerType.Knight && cmKnight != null)
+            {
+                var impulse = cmKnight.GetComponent<CinemachineImpulseSource>();
+                impulse?.GenerateImpulse();
+            }
+            else if (type == PlayerStateMachine.PlayerType.Archer && cmArcher != null)
+            {
+                var impulse = cmArcher.GetComponent<CinemachineImpulseSource>();
+                impulse?.GenerateImpulse();
+            }
+        }
+        else // اگر صفحه یکی بود (Shared)، کل صفحه تکان می‌خورد
+        {
+            if (cmShared != null)
+            {
+                var impulse = cmShared.GetComponent<CinemachineImpulseSource>();
+                impulse?.GenerateImpulse();
+            }
+        }
     }
 }

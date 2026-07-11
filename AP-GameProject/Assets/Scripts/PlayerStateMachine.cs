@@ -152,6 +152,13 @@ public class PlayerStateMachine : MonoBehaviour
         currentHealth -= damageAmount;
         TriggerFlashEffect();
 
+        // --- کد جدید برای لرزش دوربین ---
+        if (DynamicSplitScreen.Instance != null)
+        {
+            DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
+        }
+        // ---------------------------------
+
         if (currentHealth <= 0)
         {
             isDead = true;

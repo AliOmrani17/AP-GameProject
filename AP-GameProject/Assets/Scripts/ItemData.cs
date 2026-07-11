@@ -12,8 +12,6 @@ public class ItemData : ScriptableObject
     public bool stackable;
 
     public int maxStack = 99;
-
-    public int healAmount;
 }
 public enum ItemType
 {

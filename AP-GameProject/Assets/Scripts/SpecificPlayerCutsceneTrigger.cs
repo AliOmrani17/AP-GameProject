@@ -4,7 +4,6 @@ using System.Collections.Generic;
 public class DistanceCutsceneTrigger : MonoBehaviour
 {
     [Header("Distance Settings")]
-    [Tooltip("شعاع دایره رو اینجا تنظیم کن")]
     public float triggerRadius = 3f;
 
     [Header("Player Settings")]

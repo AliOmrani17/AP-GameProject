@@ -2,6 +2,7 @@
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
+    public PlayerStateMachine player;
     private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
     void Update()
@@ -34,7 +35,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 switch (item.itemType)
                 {
                     case ItemType.HealthPotion:
+                        player.Heal(item.healAmount);
+                        collectibleManager.UseSelectedItem();
+                        break;
                     case ItemType.EnergyPotion:
+                        player.IncreaseDamageTemporarily(15, 20f);
                         collectibleManager.UseSelectedItem();
                         break;
 

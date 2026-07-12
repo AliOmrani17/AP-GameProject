@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -29,13 +29,9 @@ public class CollectibleUI : MonoBehaviour
                 icons[i].sprite = slot.item.icon;
 
                 if (slot.item.stackable && slot.amount > 1)
-                {
                     amountTexts[i].text = slot.amount.ToString();
-                }
                 else
-                {
                     amountTexts[i].text = "";
-                }
             }
             else
             {
@@ -43,17 +39,21 @@ public class CollectibleUI : MonoBehaviour
                 amountTexts[i].text = "";
             }
         }
+
+        UpdateSelection(manager.selectedSlot);
     }
     public void UpdateSelection(int selected)
     {
-        for (int i = 0; i < slotBackgrounds.Length; i++)
+        for (int i = 0; i < icons.Length; i++)
         {
-            slotBackgrounds[i].color = Color.white;
-        }
+            Color c = icons[i].color;
 
-        if (selected >= 0 && selected < slotBackgrounds.Length)
-        {
-            slotBackgrounds[selected].color = Color.yellow;
+            if (i == selected)
+                c.a = 1f;
+            else
+                c.a = 0.25f;
+
+            icons[i].color = c;
         }
     }
 }

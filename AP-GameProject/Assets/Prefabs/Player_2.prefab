@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2810274788699421231}
   - component: {fileID: 943930842280304104}
   - component: {fileID: 1134322129416577328}
+  - component: {fileID: 5097430689108705808}
   - component: {fileID: 7852692619403043063}
   m_Layer: 3
   m_Name: Player_2
@@ -117,7 +118,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   isDead: 0
-  baseAttackDamage: 25
+  baseAttackDamage: 20
   attackRadius: 0.85
   attackDuration: 1.4
   attackOffset: 0.55
@@ -240,6 +241,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2422caa9cd329c14bb04464bef090649, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPickup
+  collectibleManager: {fileID: 0}
+--- !u!114 &5097430689108705808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450588526097324032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3291fac03243684795324017910624d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemUse2
+  collectibleManager: {fileID: 0}
 --- !u!82 &7852692619403043063
 AudioSource:
   m_ObjectHideFlags: 0

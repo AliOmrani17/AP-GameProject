@@ -2,10 +2,10 @@
 
 public class ItemUse2 : MonoBehaviour
 {
-    public PlayerStateMachine player;
     private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
-    
+    public PlayerStateMachine player;
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha7))

@@ -2,9 +2,9 @@
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
-    public PlayerStateMachine player;
     private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
+    public PlayerStateMachine player;
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Energy potion
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Energy Potion
-  icon: {fileID: -630937788449126273, guid: ca739db3579f9a543a44cce4d94b77ef, type: 3}
+  icon: {fileID: -916189906659339212, guid: 8a16713f0759ef748aa49ff941ee2e70, type: 3}
   itemType: 4
   stackable: 1
   maxStack: 99

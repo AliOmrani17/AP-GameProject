@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Health potion
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Health Potion
-  icon: {fileID: -5278734259511242463, guid: ca38a604fb844eb49bc75150bf2c6e85, type: 3}
+  icon: {fileID: 8847536239149733976, guid: 8a16713f0759ef748aa49ff941ee2e70, type: 3}
   itemType: 3
   stackable: 1
   maxStack: 99

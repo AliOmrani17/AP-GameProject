@@ -13,4 +13,7 @@ MonoBehaviour:
   m_Name: key1
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Key1
-  icon: {fileID: -2984336642240525326, guid: c8a94073c1fa1e64b8bac38c71f066c8, type: 3}
+  icon: {fileID: 8108552852062504643, guid: 8a16713f0759ef748aa49ff941ee2e70, type: 3}
+  itemType: 0
+  stackable: 0
+  maxStack: 99

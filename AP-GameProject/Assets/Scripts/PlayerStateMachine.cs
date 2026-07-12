@@ -72,9 +72,8 @@ public class PlayerStateMachine : MonoBehaviour
     private GameInputControls inputActions;
     private GameInputControls.KnightActions knightInput;
     private GameInputControls.ArcherActions archerInput;
-    private int originalDamage;
     private Coroutine damageBoostCoroutine;
-
+    private int originalDamage;
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
@@ -121,8 +120,8 @@ public class PlayerStateMachine : MonoBehaviour
 
     void Start()
     {
-        originalDamage = AttackDamage;
         currentHealth = maxHealth;
+        originalDamage = AttackDamage;
         SwitchState(IdleState);
     }
 
@@ -154,6 +153,13 @@ public class PlayerStateMachine : MonoBehaviour
 
         currentHealth -= damageAmount;
         TriggerFlashEffect();
+
+        // --- کد جدید برای لرزش دوربین ---
+        if (DynamicSplitScreen.Instance != null)
+        {
+            DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
+        }
+        // ---------------------------------
 
         if (currentHealth <= 0)
         {

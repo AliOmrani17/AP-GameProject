@@ -4,7 +4,8 @@ public class ItemUse2 : MonoBehaviour
 {
     private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
-    
+    public PlayerStateMachine player;
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha7))
@@ -35,7 +36,11 @@ public class ItemUse2 : MonoBehaviour
                 switch (item.itemType)
                 {
                     case ItemType.HealthPotion:
+                        player.Heal(item.healAmount);
+                        collectibleManager.UseSelectedItem();
+                        break;
                     case ItemType.EnergyPotion:
+                        player.IncreaseDamageTemporarily(15, 20f);
                         collectibleManager.UseSelectedItem();
                         break;
 

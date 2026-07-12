@@ -110874,6 +110874,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3930487820858925108, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2128889393}
+    - target: {fileID: 3930487820858925108, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
       propertyPath: collectibleManager
       value: 
       objectReference: {fileID: 823843994}
@@ -141232,6 +141237,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25
@@ -160922,6 +160930,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 28.14
       objectReference: {fileID: 0}
+    - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10
+      objectReference: {fileID: 0}
     - target: {fileID: 2937694664863513865, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: Targets.Array.data[0].Object
@@ -160966,6 +160979,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalPosition.y
       value: 28.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -162470,6 +162488,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5097430689108705808, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 5342869916945734351}
     - target: {fileID: 5097430689108705808, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: collectibleManager

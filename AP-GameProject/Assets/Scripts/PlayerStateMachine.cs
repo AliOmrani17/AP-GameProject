@@ -72,7 +72,8 @@ public class PlayerStateMachine : MonoBehaviour
     private GameInputControls inputActions;
     private GameInputControls.KnightActions knightInput;
     private GameInputControls.ArcherActions archerInput;
-
+    private Coroutine damageBoostCoroutine;
+    private int originalDamage;
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
@@ -120,6 +121,7 @@ public class PlayerStateMachine : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
+        originalDamage = AttackDamage;
         SwitchState(IdleState);
     }
 
@@ -171,6 +173,16 @@ public class PlayerStateMachine : MonoBehaviour
             }
             FindObjectOfType<GameOverManager>()?.ShowGameOverMenu();
         }
+    }
+    public void Heal(int amount)
+    {
+        if (isDead)
+            return;
+
+        currentHealth += amount;
+
+        if (currentHealth > maxHealth)
+            currentHealth = maxHealth;
     }
 
     private void TriggerFlashEffect()
@@ -254,5 +266,25 @@ public class PlayerStateMachine : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(attackPosition, attackRadius);
         }
+    }
+    public void IncreaseDamageTemporarily(int bonusDamage, float duration)
+    {
+        if (damageBoostCoroutine != null)
+        {
+            StopCoroutine(damageBoostCoroutine);
+        }
+
+        AttackDamage = originalDamage + bonusDamage;
+
+        damageBoostCoroutine = StartCoroutine(DamageBoostRoutine(duration));
+    }
+
+    private IEnumerator DamageBoostRoutine(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+
+        AttackDamage = originalDamage;
+
+        damageBoostCoroutine = null;
     }
 }

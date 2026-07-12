@@ -116202,6 +116202,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6670250677894797788, guid: 577e231c31ef3004d9ee7eb61145a144,
         type: 3}
+      propertyPath: cutsceneEvents.Array.data[10].dialogueColor.b
+      value: 0.8313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670250677894797788, guid: 577e231c31ef3004d9ee7eb61145a144,
+        type: 3}
+      propertyPath: cutsceneEvents.Array.data[10].dialogueColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670250677894797788, guid: 577e231c31ef3004d9ee7eb61145a144,
+        type: 3}
+      propertyPath: cutsceneEvents.Array.data[10].dialogueColor.r
+      value: 0.4980392
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670250677894797788, guid: 577e231c31ef3004d9ee7eb61145a144,
+        type: 3}
       propertyPath: cutsceneEvents.Array.data[10].portraitOnRight
       value: 1
       objectReference: {fileID: 0}
@@ -141237,9 +141252,6 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
-  - serializedVersion: 2
-    m_RefCount: 0
-    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25

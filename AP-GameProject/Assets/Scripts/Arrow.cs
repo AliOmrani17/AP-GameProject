@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 
 public class Arrow : MonoBehaviour
 {
@@ -8,11 +8,11 @@ public class Arrow : MonoBehaviour
     public float lifeTime = 5f;
 
     [Header("Bush Radar Settings")]
-    public float revealRadius = 3f;       
-    public float fadeDuration = 0.25f;    
-    public float revealDuration = 1f;     
+    public float revealRadius = 3f;
+    public float fadeDuration = 0.25f;
+    public float revealDuration = 1f;
     [Range(0f, 1f)]
-    public float targetAlpha = 0.3f;      
+    public float targetAlpha = 0.3f;
 
     private int damage;
     private int arrowFloor;
@@ -104,6 +104,18 @@ public class Arrow : MonoBehaviour
 
                 Vector2 shooterPos = shooter != null ? (Vector2)shooter.transform.position : (Vector2)transform.position;
                 enemy.TakeDamage(damage, shooterPos);
+
+                Destroy(gameObject);
+                return;
+            }
+        }
+        else
+        {
+            IDamageable damageable = collision.GetComponent<IDamageable>();
+
+            if (damageable != null)
+            {
+                damageable.TakeDamage(damage);
 
                 Destroy(gameObject);
                 return;

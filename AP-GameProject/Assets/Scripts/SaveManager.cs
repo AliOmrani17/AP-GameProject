@@ -1,0 +1,207 @@
+﻿using UnityEngine;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine.SceneManagement; // این خط برای ریلود کردن صحنه اضافه شد
+
+public class SaveManager : MonoBehaviour
+{
+    public static SaveManager Instance;
+
+    public bool loadOnStart = true;
+
+    [Header("UI Panel")]
+    public CanvasGroup saveNotificationPanel;
+    public float fadeDuration = 0.5f;
+    public float displayDuration = 1.5f;
+
+    [Header("Inventory References")]
+    public CollectibleManager knightInventory;
+    public CollectibleManager archerInventory;
+    public List<ItemData> allItemsDatabase;
+
+    public List<string> runtimeDestroyedItems = new List<string>();
+
+    private string saveFilePath;
+
+    private void Awake()
+    {
+        Instance = this;
+        saveFilePath = Application.persistentDataPath + "/gamesave.json";
+
+        if (saveNotificationPanel != null)
+        {
+            saveNotificationPanel.alpha = 0f;
+            saveNotificationPanel.gameObject.SetActive(false);
+        }
+    }
+
+    private void Start()
+    {
+        if (loadOnStart)
+        {
+            StartCoroutine(DelayedLoadRoutine());
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            DeleteSaveAndReset();
+        }
+    }
+
+    private IEnumerator DelayedLoadRoutine()
+    {
+        yield return null;
+        LoadGame();
+    }
+
+    public void SaveGame()
+    {
+        GameSaveData data = new GameSaveData();
+
+        foreach (var player in PlayerStateMachine.ActivePlayers)
+        {
+            if (player.playerType == PlayerStateMachine.PlayerType.Knight)
+            {
+                data.knightPosition = player.transform.position;
+                data.knightHealth = player.currentHealth;
+                data.knightWeaponUnlocked = player.isWeaponUnlocked;
+            }
+            else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
+            {
+                data.archerPosition = player.transform.position;
+                data.archerHealth = player.currentHealth;
+                data.archerWeaponUnlocked = player.isWeaponUnlocked;
+            }
+        }
+
+        if (knightInventory != null)
+        {
+            foreach (var slot in knightInventory.collectedItems)
+            {
+                data.knightItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+            }
+        }
+
+        if (archerInventory != null)
+        {
+            foreach (var slot in archerInventory.collectedItems)
+            {
+                data.archerItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+            }
+        }
+
+        data.destroyedItems = new List<string>(runtimeDestroyedItems);
+
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(saveFilePath, json);
+
+        if (saveNotificationPanel != null)
+        {
+            StopAllCoroutines();
+            StartCoroutine(ShowNotificationRoutine());
+        }
+    }
+
+    public void LoadGame()
+    {
+        if (File.Exists(saveFilePath))
+        {
+            string json = File.ReadAllText(saveFilePath);
+            GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
+
+            foreach (var player in PlayerStateMachine.ActivePlayers)
+            {
+                if (player.playerType == PlayerStateMachine.PlayerType.Knight)
+                {
+                    player.transform.position = data.knightPosition;
+                    player.currentHealth = data.knightHealth;
+                    if (data.knightWeaponUnlocked) player.UnlockWeaponAndSkin();
+                }
+                else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
+                {
+                    player.transform.position = data.archerPosition;
+                    player.currentHealth = data.archerHealth;
+                    if (data.archerWeaponUnlocked) player.UnlockWeaponAndSkin();
+                }
+            }
+
+            RestoreInventory(knightInventory, data.knightItems);
+            RestoreInventory(archerInventory, data.archerItems);
+
+            runtimeDestroyedItems = data.destroyedItems;
+
+            Collectible[] allCollectiblesInScene = FindObjectsOfType<Collectible>();
+            foreach (var col in allCollectiblesInScene)
+            {
+                if (runtimeDestroyedItems.Contains(col.GetItemID()))
+                {
+                    Destroy(col.gameObject);
+                }
+            }
+        }
+    }
+
+    private void RestoreInventory(CollectibleManager inventory, List<SavedItem> savedItems)
+    {
+        if (inventory == null) return;
+
+        inventory.collectedItems.Clear();
+
+        foreach (var savedItem in savedItems)
+        {
+            ItemData foundItem = allItemsDatabase.Find(x => x.itemName == savedItem.itemName);
+
+            if (foundItem != null)
+            {
+                for (int i = 0; i < savedItem.amount; i++)
+                {
+                    inventory.AddItem(foundItem);
+                }
+            }
+        }
+
+        if (inventory.ui != null) inventory.ui.Refresh();
+    }
+
+    public void DeleteSaveAndReset()
+    {
+        if (File.Exists(saveFilePath))
+        {
+            File.Delete(saveFilePath);
+        }
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private IEnumerator ShowNotificationRoutine()
+    {
+        saveNotificationPanel.gameObject.SetActive(true);
+        saveNotificationPanel.alpha = 0f;
+
+        float t = 0;
+        while (t < fadeDuration)
+        {
+            t += Time.deltaTime;
+            saveNotificationPanel.alpha = Mathf.Lerp(0f, 1f, t / fadeDuration);
+            yield return null;
+        }
+        saveNotificationPanel.alpha = 1f;
+
+        yield return new WaitForSeconds(displayDuration);
+
+        t = 0;
+        while (t < fadeDuration)
+        {
+            t += Time.deltaTime;
+            saveNotificationPanel.alpha = Mathf.Lerp(1f, 0f, t / fadeDuration);
+            yield return null;
+        }
+        saveNotificationPanel.alpha = 0f;
+        saveNotificationPanel.gameObject.SetActive(false);
+    }
+}

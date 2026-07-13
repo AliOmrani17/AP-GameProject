@@ -28,6 +28,10 @@ public class PlayerPickup : MonoBehaviour
         bool picked = collectibleManager.AddItem(collectible.item);
         if (picked)
         {
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.runtimeDestroyedItems.Add(collectible.GetItemID());
+            }
             Destroy(other.gameObject);
         }
     }

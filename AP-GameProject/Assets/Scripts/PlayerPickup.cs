@@ -1,35 +1,46 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerPickup : MonoBehaviour
 {
     public CollectibleManager collectibleManager;
-    private Interactable currentInteractable;
+    public ItemUseController itemUseController;
+    public PlayerStateMachine player;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         Interactable interactable = other.GetComponent<Interactable>();
-        if (interactable != null)
+        if (interactable != null && itemUseController != null)
         {
-            currentInteractable = interactable;
+            itemUseController.currentInteractable = interactable;
         }
-        Collectible collectible = other.GetComponent<Collectible>();
 
-        if (collectible == null)
+        Collectible collectible = other.GetComponent<Collectible>();
+        if (collectible == null) return;
+
+        string itemName = collectible.item.itemName;
+
+        if (itemName == "Key1" && player.playerType != PlayerStateMachine.PlayerType.Knight)
+            return;
+
+        if (itemName == "Key2" && player.playerType != PlayerStateMachine.PlayerType.Archer)
             return;
 
         bool picked = collectibleManager.AddItem(collectible.item);
-
         if (picked)
         {
             Destroy(other.gameObject);
         }
     }
+
     private void OnTriggerExit2D(Collider2D other)
     {
         Interactable interactable = other.GetComponent<Interactable>();
-
-        if (interactable == currentInteractable)
+        if (interactable != null && itemUseController != null)
         {
-            currentInteractable = null;
+            if (itemUseController.currentInteractable == interactable)
+            {
+                itemUseController.currentInteractable = null;
+            }
         }
     }
 }

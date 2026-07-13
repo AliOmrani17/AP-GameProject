@@ -1,24 +1,31 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
-public class Chest : MonoBehaviour, Interactable
+public class ChestInteract : MonoBehaviour, Interactable
 {
-    public ItemType requiredKey;
+    [Header("Chest Settings")]
+    public string requiredKeyName = "Key1";
 
-    public void Interact(CollectibleManager manager)
+    [Header("Events")]
+    public List<CutsceneEvent> eventsToPlay;
+
+    private bool isOpened = false;
+
+    public bool Interact(ItemData item)
     {
-        ItemData item = manager.GetSelectedItem();
+        if (isOpened) return false;
 
-        if (item == null)
-            return;
-        Debug.Log("Selected Item: " + item.itemType);
-        Debug.Log("Required Key: " + requiredKey);
-        if (item.itemType == requiredKey)
+        if (item != null && item.itemName == requiredKeyName)
         {
-            Debug.Log("Chest Open");
+            isOpened = true;
 
-            manager.RemoveItem(item);
+            if (CutsceneManager.Instance != null && eventsToPlay.Count > 0)
+            {
+                CutsceneManager.Instance.StartCutscene(eventsToPlay);
+            }
 
-            // انیمیشن باز شدن
+            return true;
         }
+        return false;
     }
 }

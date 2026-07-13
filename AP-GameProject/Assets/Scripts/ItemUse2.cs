@@ -2,10 +2,9 @@
 
 public class ItemUse2 : MonoBehaviour
 {
-    private Interactable currentInteractable;
     public CollectibleManager collectibleManager;
     public PlayerStateMachine player;
-
+    private Chest currentChest;
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha7))
@@ -22,34 +21,45 @@ public class ItemUse2 : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.K))
         {
-            if (currentInteractable != null)
+            ItemData item = collectibleManager.GetSelectedItem();
+
+            if (item == null)
+                return;
+
+            switch (item.itemType)
             {
-                currentInteractable.Interact(collectibleManager);
-            }
-            else
-            {
-                ItemData item = collectibleManager.GetSelectedItem();
-
-                if (item == null)
-                    return;
-
-                switch (item.itemType)
-                {
-                    case ItemType.HealthPotion:
-                        player.Heal(item.healAmount);
-                        collectibleManager.UseSelectedItem();
-                        break;
-                    case ItemType.EnergyPotion:
-                        player.IncreaseDamageTemporarily(15, 20f);
-                        collectibleManager.UseSelectedItem();
-                        break;
-
-                    default:
-                        Debug.Log("Can't use this item here.");
-                        break;
-                }
+                case ItemType.HealthPotion:
+                    player.Heal(item.healAmount);
+                    collectibleManager.UseSelectedItem();
+                    break;
+                case ItemType.EnergyPotion:
+                    player.IncreaseDamageTemporarily(15, 20f);
+                    collectibleManager.UseSelectedItem();
+                    break;
+                case ItemType.ChestKey2:
+                    if (currentChest != null)
+                    {
+                        currentChest.Interact(collectibleManager);
+                    }
+                    break;
+                default:
+                    Debug.Log("Can't use this item here.");
+                    break;
             }
         }
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        Chest chest = other.GetComponent<Chest>();
 
+        if (chest != null)
+            currentChest = chest;
+    }
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        Chest chest = other.GetComponent<Chest>();
+
+        if (chest == currentChest)
+            currentChest = null;
     }
 }

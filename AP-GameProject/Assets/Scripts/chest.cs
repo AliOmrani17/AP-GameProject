@@ -1,24 +1,28 @@
 ﻿using UnityEngine;
 
-public class Chest : MonoBehaviour, Interactable
+public class Chest : MonoBehaviour
 {
     public ItemType requiredKey;
+    public GameObject objectToSpawn;
+    public float interactDistance = 2f;
 
     public void Interact(CollectibleManager manager)
     {
+        if (Vector2.Distance(manager.transform.position, transform.position) > interactDistance)
+            return;
+
         ItemData item = manager.GetSelectedItem();
 
         if (item == null)
             return;
-        Debug.Log("Selected Item: " + item.itemType);
-        Debug.Log("Required Key: " + requiredKey);
+
         if (item.itemType == requiredKey)
         {
-            Debug.Log("Chest Open");
-
             manager.RemoveItem(item);
 
-            // انیمیشن باز شدن
+            Instantiate(objectToSpawn, transform.position, transform.rotation);
+
+            Destroy(gameObject);
         }
     }
 }

@@ -118725,7 +118725,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1026578897
 Transform:
   m_ObjectHideFlags: 0
@@ -118735,8 +118735,8 @@ Transform:
   m_GameObject: {fileID: 1026578896}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.17, z: 0}
-  m_LocalScale: {x: 3.5, y: 3.5, z: 2.625}
+  m_LocalPosition: {x: -0.02, y: 1.9, z: 0}
+  m_LocalScale: {x: 4, y: 4, z: 3.0000002}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2055102312608433163}
@@ -141091,7 +141091,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4
+      m_TileSpriteIndex: 4294967295
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -141131,7 +141131,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4
+      m_TileSpriteIndex: 4294967295
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -141243,9 +141243,6 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
-  - serializedVersion: 2
-    m_RefCount: 2
-    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25
@@ -145200,7 +145197,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79d87a01e920b1428ada1daff644463, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  requiredKey: 2
 --- !u!1 &1625350225
 GameObject:
   m_ObjectHideFlags: 0

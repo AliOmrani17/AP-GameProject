@@ -59,7 +59,15 @@ public class PlayerAttackState : PlayerBaseState
             if (damageable != null && collider.gameObject != player.gameObject)
             {
                 EnemyBase enemy = collider.GetComponent<EnemyBase>();
-                if (enemy != null && enemy.currentFloor == player.currentFloor)
+
+                if (enemy != null)
+                {
+                    if (enemy.currentFloor == player.currentFloor)
+                    {
+                        damageable.TakeDamage(player.AttackDamage);
+                    }
+                }
+                else
                 {
                     damageable.TakeDamage(player.AttackDamage);
                 }

@@ -11,6 +11,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     [Header("Character Class Settings")]
     public PlayerType playerType;
 
+    [Header("Skin & Progression")]
+    public RuntimeAnimatorController baseAnimator;
+    public AnimatorOverrideController overrideAnimator;
+    public bool isWeaponUnlocked = false;
+
     [Header("Player Settings")]
     public int playerID;
     public float moveSpeed;
@@ -74,6 +79,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     private GameInputControls.ArcherActions archerInput;
     private Coroutine damageBoostCoroutine;
     private int originalDamage;
+
     void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
@@ -122,6 +128,17 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     {
         currentHealth = maxHealth;
         originalDamage = AttackDamage;
+        isWeaponUnlocked = false;
+
+        if (playerType == PlayerType.Knight)
+        {
+            if (overrideAnimator != null) Anim.runtimeAnimatorController = overrideAnimator;
+        }
+        else if (playerType == PlayerType.Archer)
+        {
+            if (baseAnimator != null) Anim.runtimeAnimatorController = baseAnimator;
+        }
+
         SwitchState(IdleState);
     }
 
@@ -154,12 +171,10 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         currentHealth -= damageAmount;
         TriggerFlashEffect();
 
-        // --- کد جدید برای لرزش دوربین ---
         if (DynamicSplitScreen.Instance != null)
         {
             DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
         }
-        // ---------------------------------
 
         if (currentHealth <= 0)
         {
@@ -174,10 +189,10 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             FindObjectOfType<GameOverManager>()?.ShowGameOverMenu();
         }
     }
+
     public void Heal(int amount)
     {
-        if (isDead)
-            return;
+        if (isDead) return;
 
         currentHealth += amount;
 
@@ -212,12 +227,12 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (playerType == PlayerType.Knight)
         {
             MoveInput = knightInput.Move.ReadValue<Vector2>();
-            AttackInput = knightInput.Attack.WasPressedThisFrame();
+            AttackInput = isWeaponUnlocked && knightInput.Attack.WasPressedThisFrame();
         }
         else if (playerType == PlayerType.Archer)
         {
             MoveInput = archerInput.Move.ReadValue<Vector2>();
-            AttackInput = archerInput.Attack.WasPressedThisFrame();
+            AttackInput = isWeaponUnlocked && archerInput.Attack.WasPressedThisFrame();
         }
 
         if (MoveInput != Vector2.zero)
@@ -236,9 +251,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             SwitchState(CutsceneState);
         }
         else
-        {
             SwitchState(IdleState);
-        }
     }
 
     private void OnEnable()
@@ -267,6 +280,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             Gizmos.DrawWireSphere(attackPosition, attackRadius);
         }
     }
+
     public void IncreaseDamageTemporarily(int bonusDamage, float duration)
     {
         if (damageBoostCoroutine != null)
@@ -282,9 +296,21 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     private IEnumerator DamageBoostRoutine(float duration)
     {
         yield return new WaitForSeconds(duration);
-
         AttackDamage = originalDamage;
-
         damageBoostCoroutine = null;
+    }
+
+    public void UnlockWeaponAndSkin()
+    {
+        isWeaponUnlocked = true;
+
+        if (playerType == PlayerType.Knight)
+        {
+            if (baseAnimator != null) Anim.runtimeAnimatorController = baseAnimator;
+        }
+        else if (playerType == PlayerType.Archer)
+        {
+            if (overrideAnimator != null) Anim.runtimeAnimatorController = overrideAnimator;
+        }
     }
 }

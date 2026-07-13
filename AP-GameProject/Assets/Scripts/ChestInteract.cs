@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Events;
 
 public class ChestInteract : MonoBehaviour, Interactable
 {
@@ -8,6 +9,7 @@ public class ChestInteract : MonoBehaviour, Interactable
 
     [Header("Events")]
     public List<CutsceneEvent> eventsToPlay;
+    public UnityEvent onChestOpened;
 
     private bool isOpened = false;
 
@@ -24,8 +26,11 @@ public class ChestInteract : MonoBehaviour, Interactable
                 CutsceneManager.Instance.StartCutscene(eventsToPlay);
             }
 
+            onChestOpened?.Invoke();
+
             return true;
         }
+
         return false;
     }
 }

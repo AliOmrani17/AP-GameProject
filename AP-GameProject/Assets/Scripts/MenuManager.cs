@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using System.IO;
 
 public class MenuManager : MonoBehaviour
 {
@@ -8,17 +10,63 @@ public class MenuManager : MonoBehaviour
     public GameObject graphicsMenu;
     public GameObject languageMenu;
 
+    public Button continueButton;
+
+    private string saveFilePath;
+
     void Start()
     {
+        saveFilePath = Application.persistentDataPath + "/gamesave.json";
+
         mainMenu.SetActive(true);
         optionsMenu.SetActive(false);
         graphicsMenu.SetActive(false);
         languageMenu.SetActive(false);
+
+        if (continueButton != null)
+        {
+            continueButton.interactable = File.Exists(saveFilePath);
+        }
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            DeleteSaveData();
+        }
+    }
+
+    public void StartNewGame()
+    {
+        DeleteSaveData();
+        SceneManager.LoadScene("Level 1");
+    }
+
+    public void ContinueGame()
+    {
+        if (File.Exists(saveFilePath))
+        {
+            SceneManager.LoadScene("Level 1");
+        }
     }
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Level 1");
+        StartNewGame();
+    }
+
+    private void DeleteSaveData()
+    {
+        if (File.Exists(saveFilePath))
+        {
+            File.Delete(saveFilePath);
+        }
+
+        if (continueButton != null)
+        {
+            continueButton.interactable = false;
+        }
     }
 
     public void QuitGame()

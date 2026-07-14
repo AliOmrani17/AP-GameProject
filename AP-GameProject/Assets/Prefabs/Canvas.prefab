@@ -1785,6 +1785,7 @@ GameObject:
   - component: {fileID: 4206449514384199095}
   - component: {fileID: 2393744925725093059}
   - component: {fileID: 8401745244009743449}
+  - component: {fileID: 6657218012087719671}
   m_Layer: 5
   m_Name: collectibles1
   m_TagString: Untagged
@@ -1812,7 +1813,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1127.73, y: -650.61}
+  m_AnchoredPosition: {x: 738.57, y: -650.61}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4206449514384199095
@@ -1877,6 +1878,18 @@ MonoBehaviour:
   - {fileID: 3950433070988497737}
   - {fileID: 886820603516505139}
   - {fileID: 6524888983907227354}
+--- !u!225 &6657218012087719671
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2768604427754890749}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2922975470006264317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2101,6 +2114,7 @@ GameObject:
   - component: {fileID: 92143588268968492}
   - component: {fileID: 3334982278715882392}
   - component: {fileID: 4362018730312807995}
+  - component: {fileID: 378949562857684259}
   m_Layer: 5
   m_Name: collectibles2
   m_TagString: Untagged
@@ -2128,7 +2142,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1119.7, y: -650.61}
+  m_AnchoredPosition: {x: -734, y: -650.61}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &92143588268968492
@@ -2193,6 +2207,18 @@ MonoBehaviour:
   - {fileID: 4043991130117982200}
   - {fileID: 5732386524687376083}
   - {fileID: 5033449311129020744}
+--- !u!225 &378949562857684259
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3004001560285210083}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &3273635817169765820
 GameObject:
   m_ObjectHideFlags: 0
@@ -2713,7 +2739,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6652836383260656949
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3195,7 +3221,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 8.719971}
   m_SizeDelta: {x: 1154.0242, y: 354.3224}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &5500379732066132692

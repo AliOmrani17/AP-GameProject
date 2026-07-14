@@ -50,6 +50,11 @@ public class CutsceneManager : MonoBehaviour
     public Image rightPortraitImage;
     public TextMeshProUGUI rightNameText;
 
+    [Header("UI References - Inventory Panels")]
+    public CanvasGroup leftInventoryPanel;
+    public CanvasGroup rightInventoryPanel;
+    public float panelFadeDuration = 0.5f;
+
     [Header("Camera Reference")]
     public CinemachineCamera cmCutscene;
 
@@ -59,6 +64,7 @@ public class CutsceneManager : MonoBehaviour
     private bool isAnimatingText = false;
     private bool isWaitingForMovement = false;
     private bool isSplitCutscene = false;
+    private Coroutine panelFadeCoroutine;
 
     private void Awake()
     {
@@ -105,6 +111,9 @@ public class CutsceneManager : MonoBehaviour
         currentEventIndex = -1;
         isPlaying = true;
 
+        if (panelFadeCoroutine != null) StopCoroutine(panelFadeCoroutine);
+        panelFadeCoroutine = StartCoroutine(FadeInventoryPanels(0f));
+
         if (DynamicSplitScreen.Instance != null)
         {
             isSplitCutscene = DynamicSplitScreen.Instance.IsCurrentlySplit;
@@ -117,6 +126,30 @@ public class CutsceneManager : MonoBehaviour
         }
 
         NextEvent();
+    }
+
+    private IEnumerator FadeInventoryPanels(float targetAlpha)
+    {
+        float startAlphaLeft = leftInventoryPanel != null ? leftInventoryPanel.alpha : targetAlpha;
+        float startAlphaRight = rightInventoryPanel != null ? rightInventoryPanel.alpha : targetAlpha;
+
+        float t = 0f;
+        while (t < panelFadeDuration)
+        {
+            t += Time.deltaTime;
+            float normalizedTime = t / panelFadeDuration;
+
+            if (leftInventoryPanel != null)
+                leftInventoryPanel.alpha = Mathf.Lerp(startAlphaLeft, targetAlpha, normalizedTime);
+
+            if (rightInventoryPanel != null)
+                rightInventoryPanel.alpha = Mathf.Lerp(startAlphaRight, targetAlpha, normalizedTime);
+
+            yield return null;
+        }
+
+        if (leftInventoryPanel != null) leftInventoryPanel.alpha = targetAlpha;
+        if (rightInventoryPanel != null) rightInventoryPanel.alpha = targetAlpha;
     }
 
     private void NextEvent()
@@ -394,6 +427,9 @@ public class CutsceneManager : MonoBehaviour
     {
         isPlaying = false;
         dialoguePanel.SetActive(false);
+
+        if (panelFadeCoroutine != null) StopCoroutine(panelFadeCoroutine);
+        panelFadeCoroutine = StartCoroutine(FadeInventoryPanels(1f));
 
         if (cmCutscene != null)
         {

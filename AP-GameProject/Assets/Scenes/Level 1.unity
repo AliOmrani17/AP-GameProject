@@ -158709,6 +158709,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1564500168366286051, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2128889393}
+    - target: {fileID: 1564500168366286051, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
       propertyPath: collectibleManager
       value: 
       objectReference: {fileID: 823843994}
@@ -201879,6 +201884,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1134322129416577328, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 5342869916945734351}
     - target: {fileID: 1134322129416577328, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: collectibleManager

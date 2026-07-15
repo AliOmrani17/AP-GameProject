@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2740596868529454813}
   - component: {fileID: 7327280919887840349}
+  - component: {fileID: 9207060536251020957}
   - component: {fileID: 6885945721170686624}
   - component: {fileID: 2865899791664909156}
   - component: {fileID: 509374835789982977}
@@ -128,6 +129,34 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &9207060536251020957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2978348982219347723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e07f9eb2cbb7a3c499cfdb0283044eac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossStateMachine
+  currentPhase: 0
+  maxHealth: 100
+  currentHealth: 0
+  attackDamage: 1
+  dashCount: 0
+  walkSpeed: 3
+  dashSpeed: 12
+  attackRadius: 1.5
+  teleportRadius: 4
+  arenaCenter: {fileID: 8376556142186761674}
+  attackCooldown: 1.5
+  phase2WaitTime: 3
+  anim: {fileID: 0}
+  rb: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  targetPlayer: {fileID: 0}
 --- !u!114 &6885945721170686624
 MonoBehaviour:
   m_ObjectHideFlags: 0

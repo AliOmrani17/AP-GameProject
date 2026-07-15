@@ -5483,7 +5483,7 @@ GameObject:
   - component: {fileID: 5763151447653393989}
   - component: {fileID: 858846342563635962}
   m_Layer: 5
-  m_Name: "\u064EUIAnim"
+  m_Name: UIAnim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

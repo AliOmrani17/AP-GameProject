@@ -2,6 +2,10 @@
 using System.Collections;
 using System.Collections.Generic;
 
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+
 public class BossStateMachine : MonoBehaviour, IDamageable
 {
     [Header("Boss Settings")]
@@ -309,19 +313,16 @@ public class WaitState : BaseState
 
     public override void Tick()
     {
-        if (!machine.targetPlayer) return;
-
-        machine.LookAtTarget();
-
-        if (machine.sitTimer <= 0 && machine.projectilePrefab != null)
+        timer -= Time.deltaTime;
+        if (timer <= 0 && machine.targetPlayer)
         {
-            machine.ChangeState(machine.sitState);
-            return;
-        }
+            if (machine.sitTimer <= 0 && machine.projectilePrefab != null)
+            {
+                machine.ChangeState(machine.sitState);
+                return;
+            }
 
-        if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius)
-        {
-            machine.ChangeState(machine.attackState);
+            machine.ChangeState(machine.chaseState);
         }
     }
     public override void FixedTick() { }
@@ -374,12 +375,14 @@ public class AggroDashState : BaseState
     private Vector2 dashDirection;
     private float phaseTimer;
     private int currentDashPhase;
+    private bool hasHit;
 
     public AggroDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
+        hasHit = false;
         currentDashPhase = 1;
 
         dashDirection = Random.insideUnitCircle.normalized;
@@ -390,9 +393,24 @@ public class AggroDashState : BaseState
     {
         phaseTimer -= Time.deltaTime;
 
+        if (!hasHit)
+        {
+            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
+            foreach (Collider2D col in cols)
+            {
+                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
+                if (p != null && !p.isDead)
+                {
+                    p.TakeDamage(machine.attackDamage);
+                    hasHit = true;
+                }
+            }
+        }
+
         if (currentDashPhase == 1 && phaseTimer <= 0)
         {
             currentDashPhase = 2;
+            hasHit = false;
             phaseTimer = 0.5f;
         }
 
@@ -402,7 +420,7 @@ public class AggroDashState : BaseState
             {
                 float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
 
-                if (currentDistance <= 2.0f || phaseTimer <= 0)
+                if (currentDistance <= 1.0f || phaseTimer <= 0)
                 {
                     machine.ChangeState(machine.chaseState);
                 }
@@ -422,84 +440,8 @@ public class AggroDashState : BaseState
         }
         else if (currentDashPhase == 2 && machine.targetPlayer != null)
         {
-            float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
-
-            if (currentDistance > 2.0f)
-            {
-                Vector2 targetDir = (machine.targetPlayer.position - machine.transform.position).normalized;
-                machine.rb.linearVelocity = targetDir * machine.dashSpeed;
-            }
-            else
-            {
-                machine.rb.linearVelocity = Vector2.zero;
-            }
-        }
-    }
-
-    public override void OnExit()
-    {
-        machine.rb.linearVelocity = Vector2.zero;
-    }
-}
-
-public class P2ShortDashState : BaseState
-{
-    private Vector2 direction;
-    private float duration;
-
-    public P2ShortDashState(BossStateMachine m) : base(m) { }
-
-    public override void OnEnter()
-    {
-        machine.anim.Play("Walk");
-
-        if (machine.targetPlayer)
-        {
-            direction = (machine.targetPlayer.position - machine.transform.position).normalized;
-        }
-        else
-        {
-            direction = Random.insideUnitCircle.normalized;
-        }
-
-        duration = 0.25f;
-    }
-
-    public override void Tick()
-    {
-        duration -= Time.deltaTime;
-
-        if (machine.targetPlayer != null)
-        {
-            float dist = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
-            if (dist <= 2.0f || duration <= 0)
-            {
-                machine.ChangeState(machine.chaseState);
-            }
-        }
-        else if (duration <= 0)
-        {
-            machine.ChangeState(machine.chaseState);
-        }
-    }
-
-    public override void FixedTick()
-    {
-        if (machine.targetPlayer != null)
-        {
-            float dist = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
-            if (dist > 2.0f)
-            {
-                machine.rb.linearVelocity = direction * (machine.walkSpeed * 2.5f);
-            }
-            else
-            {
-                machine.rb.linearVelocity = Vector2.zero;
-            }
-        }
-        else
-        {
-            machine.rb.linearVelocity = direction * (machine.walkSpeed * 2.5f);
+            Vector2 targetDir = (machine.targetPlayer.position - machine.transform.position).normalized;
+            machine.rb.linearVelocity = targetDir * machine.dashSpeed;
         }
     }
 

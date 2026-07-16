@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class PlayerAttackState : PlayerBaseState
 {
@@ -52,11 +53,14 @@ public class PlayerAttackState : PlayerBaseState
         Vector2 attackPosition = (Vector2)player.transform.position + player.LastMovedDirection * player.attackOffset;
         Collider2D[] hitColliders = Physics2D.OverlapCircleAll(attackPosition, player.attackRadius);
 
+        // یک لیست می‌سازیم تا هدف‌هایی که تو این ضربه دمیج خوردن رو نگه داریم
+        List<IDamageable> alreadyHitTargets = new List<IDamageable>();
+
         foreach (Collider2D collider in hitColliders)
         {
             IDamageable damageable = collider.GetComponent<IDamageable>();
 
-            if (damageable != null && collider.gameObject != player.gameObject)
+            if (damageable != null && collider.gameObject != player.gameObject && !alreadyHitTargets.Contains(damageable))
             {
                 EnemyBase enemy = collider.GetComponent<EnemyBase>();
 
@@ -65,11 +69,13 @@ public class PlayerAttackState : PlayerBaseState
                     if (enemy.currentFloor == player.currentFloor)
                     {
                         damageable.TakeDamage(player.AttackDamage);
+                        alreadyHitTargets.Add(damageable);
                     }
                 }
                 else
                 {
                     damageable.TakeDamage(player.AttackDamage);
+                    alreadyHitTargets.Add(damageable);
                 }
             }
         }

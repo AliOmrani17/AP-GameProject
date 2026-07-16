@@ -4,20 +4,34 @@ using System.Collections.Generic;
 
 public class BossFightStarter : MonoBehaviour
 {
+    public enum AllowedPlayer { AnyPlayer, OnlyKnight, OnlyArcher }
+
+    [Header("Trigger Settings")]
+    public AllowedPlayer allowedPlayer = AllowedPlayer.AnyPlayer;
+    public bool playOnlyOnce = true;
+    private bool hasPlayed = false;
+
     [Header("Boss Fight Setup")]
+    public GameObject bossParent;
     public BossStateMachine boss;
     public GameObject bossHealthUI;
     public Collider2D doorBlocker;
 
     [Header("Cutscene Settings")]
-    public bool playOnlyOnce = true;
-    private bool hasPlayed = false;
-
     public List<CutsceneEvent> cutsceneEvents = new List<CutsceneEvent>();
 
     private void Start()
     {
-        if (boss != null) boss.gameObject.SetActive(false);
+
+        if (bossParent != null)
+        {
+            bossParent.SetActive(false);
+        }
+        else if (boss != null)
+        {
+            boss.gameObject.SetActive(false);
+        }
+
         if (bossHealthUI != null) bossHealthUI.SetActive(false);
         if (doorBlocker != null) doorBlocker.isTrigger = true;
     }
@@ -27,6 +41,21 @@ public class BossFightStarter : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if (playOnlyOnce && hasPlayed) return;
+
+            PlayerStateMachine player = other.GetComponent<PlayerStateMachine>();
+            if (player != null)
+            {
+                if (allowedPlayer == AllowedPlayer.OnlyKnight && player.playerType != PlayerStateMachine.PlayerType.Knight)
+                {
+                    return;
+                }
+
+                if (allowedPlayer == AllowedPlayer.OnlyArcher && player.playerType != PlayerStateMachine.PlayerType.Archer)
+                {
+                    return;
+                }
+            }
+
             StartCoroutine(StartBossSequence());
         }
     }
@@ -39,10 +68,18 @@ public class BossFightStarter : MonoBehaviour
 
         if (bossHealthUI != null) bossHealthUI.SetActive(true);
 
-        if (boss != null)
+        if (bossParent != null)
+        {
+            bossParent.SetActive(true);
+        }
+        else if (boss != null)
         {
             boss.gameObject.SetActive(true);
-            yield return null;
+        }
+
+        if (boss != null)
+        {
+            yield return null; 
             boss.SetCutsceneMode(true);
         }
 

@@ -115,6 +115,18 @@ public class SaveManager : MonoBehaviour
             data.isBossDead = boss.currentHealth <= 0;
         }
 
+        EnemyBase[] allEnemies = FindObjectsOfType<EnemyBase>(true);
+        foreach (var enemy in allEnemies)
+        {
+            SavedEnemy eData = new SavedEnemy();
+            eData.enemyID = enemy.gameObject.name;
+            eData.position = enemy.transform.position;
+            eData.health = enemy.currentHealth;
+            eData.isDead = enemy.isDead;
+
+            data.savedEnemies.Add(eData);
+        }
+
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
 
@@ -195,6 +207,30 @@ public class SaveManager : MonoBehaviour
                     boss.transform.position = data.bossPosition;
                     boss.currentHealth = data.bossHealth;
                     boss.isEnraged = data.bossEnraged;
+                }
+            }
+
+            EnemyBase[] sceneEnemies = FindObjectsOfType<EnemyBase>(true);
+            foreach (var enemy in sceneEnemies)
+            {
+                SavedEnemy savedEnemyData = data.savedEnemies.Find(e => e.enemyID == enemy.gameObject.name);
+
+                if (savedEnemyData != null)
+                {
+                    if (savedEnemyData.isDead)
+                    {
+                        enemy.gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        enemy.transform.position = savedEnemyData.position;
+                        enemy.currentHealth = savedEnemyData.health;
+                        enemy.isDead = false;
+                    }
+                }
+                else
+                {
+                    enemy.gameObject.SetActive(false);
                 }
             }
         }

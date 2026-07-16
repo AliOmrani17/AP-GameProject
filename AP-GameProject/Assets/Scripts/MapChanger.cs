@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections;
 
 public class MapChanger : MonoBehaviour
 {
     public Animator fadeAnimator;
-    public string fadeAnimationName = "FadeToBlack";
+    public string fadeAnimationName;
 
     public Transform knightSpawnPoint;
     public Transform archerSpawnPoint;
@@ -56,6 +56,8 @@ public class MapChanger : MonoBehaviour
             {
                 sr.sortingLayerName = "Layer 2";
             }
+
+            player.gameObject.layer = LayerMask.NameToLayer("Player");
         }
 
         for (int i = 0; i < objectsToDeactivate.Length; i++)

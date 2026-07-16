@@ -9,6 +9,15 @@ public class SavedItem
 }
 
 [System.Serializable]
+public class SavedEnemy
+{
+    public string enemyID;
+    public Vector3 position;
+    public int health;
+    public bool isDead;
+}
+
+[System.Serializable]
 public class GameSaveData
 {
     public Vector3 knightPosition;
@@ -30,4 +39,6 @@ public class GameSaveData
     public int bossPhase;
     public bool bossEnraged;
     public bool isBossDead;
+
+    public List<SavedEnemy> savedEnemies = new List<SavedEnemy>();
 }

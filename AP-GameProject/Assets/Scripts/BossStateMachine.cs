@@ -2,10 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 
-using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-
 public class BossStateMachine : MonoBehaviour, IDamageable
 {
     [Header("Boss Settings")]
@@ -155,8 +151,6 @@ public class BossStateMachine : MonoBehaviour, IDamageable
             targetPlayer = attacker;
             aggroSwitchTimer = Random.Range(4f, 8f);
         }
-
-        cannotAttackTimer = 0.5f;
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashEffect());
@@ -314,7 +308,7 @@ public class WaitState : BaseState
     public override void Tick()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0 && machine.targetPlayer)
+        if (timer <= 0 && machine.targetPlayer != null)
         {
             if (machine.sitTimer <= 0 && machine.projectilePrefab != null)
             {
@@ -340,7 +334,7 @@ public class ChaseState : BaseState
 
     public override void Tick()
     {
-        if (!machine.targetPlayer) return;
+        if (machine.targetPlayer == null) return;
 
         machine.LookAtTarget();
 
@@ -352,16 +346,13 @@ public class ChaseState : BaseState
 
         if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius)
         {
-            if (machine.cannotAttackTimer <= 0)
-            {
-                machine.ChangeState(machine.attackState);
-            }
+            machine.ChangeState(machine.attackState);
         }
     }
 
     public override void FixedTick()
     {
-        if (machine.targetPlayer)
+        if (machine.targetPlayer != null)
         {
             Vector2 path = machine.targetPlayer.position;
             machine.rb.MovePosition(Vector2.MoveTowards(machine.rb.position, path, machine.walkSpeed * Time.fixedDeltaTime));
@@ -375,17 +366,23 @@ public class AggroDashState : BaseState
     private Vector2 dashDirection;
     private float phaseTimer;
     private int currentDashPhase;
-    private bool hasHit;
 
     public AggroDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
-        hasHit = false;
         currentDashPhase = 1;
 
-        dashDirection = Random.insideUnitCircle.normalized;
+        if (machine.targetPlayer != null)
+        {
+            dashDirection = (machine.targetPlayer.position - machine.transform.position).normalized;
+        }
+        else
+        {
+            dashDirection = Random.insideUnitCircle.normalized;
+        }
+
         phaseTimer = 0.2f;
     }
 
@@ -393,24 +390,9 @@ public class AggroDashState : BaseState
     {
         phaseTimer -= Time.deltaTime;
 
-        if (!hasHit)
-        {
-            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
-            foreach (Collider2D col in cols)
-            {
-                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
-                if (p != null && !p.isDead)
-                {
-                    p.TakeDamage(machine.attackDamage);
-                    hasHit = true;
-                }
-            }
-        }
-
         if (currentDashPhase == 1 && phaseTimer <= 0)
         {
             currentDashPhase = 2;
-            hasHit = false;
             phaseTimer = 0.5f;
         }
 
@@ -420,7 +402,7 @@ public class AggroDashState : BaseState
             {
                 float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
 
-                if (currentDistance <= 1.0f || phaseTimer <= 0)
+                if (currentDistance <= 2.0f || phaseTimer <= 0)
                 {
                     machine.ChangeState(machine.chaseState);
                 }
@@ -440,8 +422,17 @@ public class AggroDashState : BaseState
         }
         else if (currentDashPhase == 2 && machine.targetPlayer != null)
         {
-            Vector2 targetDir = (machine.targetPlayer.position - machine.transform.position).normalized;
-            machine.rb.linearVelocity = targetDir * machine.dashSpeed;
+            float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+
+            if (currentDistance > 2.0f)
+            {
+                Vector2 targetDir = (machine.targetPlayer.position - machine.transform.position).normalized;
+                machine.rb.linearVelocity = targetDir * machine.dashSpeed;
+            }
+            else
+            {
+                machine.rb.linearVelocity = Vector2.zero;
+            }
         }
     }
 

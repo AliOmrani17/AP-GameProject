@@ -3,23 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
+    [Header("UI Panel")]
     public GameObject gameOverPanel;
 
     private bool isGameOver = false;
-    private static GameOverManager instance;
-
-    private void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
 
     void Start()
     {
@@ -31,10 +18,7 @@ public class GameOverManager : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver && Input.GetKeyDown(KeyCode.R))
-        {
-            RestartGame();
-        }
+
     }
 
     public void ShowGameOverMenu()

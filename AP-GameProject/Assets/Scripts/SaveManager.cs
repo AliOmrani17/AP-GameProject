@@ -63,7 +63,7 @@ public class SaveManager : MonoBehaviour
 
     private IEnumerator DelayedLoadRoutine()
     {
-        yield return null;
+        yield return new WaitForSeconds(0.05f);
         LoadGame();
     }
 
@@ -71,7 +71,8 @@ public class SaveManager : MonoBehaviour
     {
         GameSaveData data = new GameSaveData();
 
-        foreach (var player in PlayerStateMachine.ActivePlayers)
+        PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
+        foreach (var player in players)
         {
             if (player.playerType == PlayerStateMachine.PlayerType.Knight)
             {
@@ -131,7 +132,8 @@ public class SaveManager : MonoBehaviour
             string json = File.ReadAllText(saveFilePath);
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
 
-            foreach (var player in PlayerStateMachine.ActivePlayers)
+            PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
+            foreach (var player in players)
             {
                 if (player.playerType == PlayerStateMachine.PlayerType.Knight)
                 {
@@ -150,14 +152,16 @@ public class SaveManager : MonoBehaviour
             RestoreInventory(knightInventory, data.knightItems);
             RestoreInventory(archerInventory, data.archerItems);
 
-            runtimeDestroyedItems = data.destroyedItems;
-
-            Collectible[] allCollectiblesInScene = FindObjectsOfType<Collectible>();
-            foreach (var col in allCollectiblesInScene)
+            if (data.destroyedItems != null)
             {
-                if (runtimeDestroyedItems.Contains(col.GetItemID()))
+                runtimeDestroyedItems = data.destroyedItems;
+                Collectible[] allCollectiblesInScene = FindObjectsOfType<Collectible>();
+                foreach (var col in allCollectiblesInScene)
                 {
-                    Destroy(col.gameObject);
+                    if (runtimeDestroyedItems.Contains(col.GetItemID()))
+                    {
+                        Destroy(col.gameObject);
+                    }
                 }
             }
 
@@ -191,7 +195,6 @@ public class SaveManager : MonoBehaviour
                     boss.transform.position = data.bossPosition;
                     boss.currentHealth = data.bossHealth;
                     boss.isEnraged = data.bossEnraged;
-
                 }
             }
         }
@@ -199,7 +202,7 @@ public class SaveManager : MonoBehaviour
 
     private void RestoreInventory(CollectibleManager inventory, List<SavedItem> savedItems)
     {
-        if (inventory == null) return;
+        if (inventory == null || savedItems == null) return;
 
         inventory.collectedItems.Clear();
 

@@ -327,6 +327,7 @@ GameObject:
   - component: {fileID: 8741594596253212474}
   - component: {fileID: 4579418623030578836}
   - component: {fileID: 8071788429417866476}
+  - component: {fileID: 4783757532279086766}
   m_Layer: 0
   m_Name: Orc
   m_TagString: Untagged
@@ -768,6 +769,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4783757532279086766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8003820893827073298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2335df2addc8d3c4484fb48b6ea97ed5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
+  dropChance: 15
+  yOffset: 1.5
+  potionPrefabs:
+  - {fileID: 6700491610023628134, guid: 87f870bb274930c47a10562a801c558a, type: 3}
+  - {fileID: 2665429569391958004, guid: 20d9dd9aed77cce419f20b3b71bab41f, type: 3}
 --- !u!1 &8479751692940127484
 GameObject:
   m_ObjectHideFlags: 0

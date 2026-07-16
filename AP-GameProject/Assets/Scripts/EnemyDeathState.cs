@@ -15,6 +15,18 @@ public class EnemyDeathState : EnemyState
             collider.enabled = false;
         }
 
+        SpriteRenderer sr = enemy.GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            sr.sortingOrder = 1;
+        }
+
+        EnemyDrop dropSystem = enemy.GetComponent<EnemyDrop>();
+        if (dropSystem != null)
+        {
+            dropSystem.TryDropItem();
+        }
+
         enemy.Anim.Play("Death");
 
         enemy.Anim.SetFloat("MoveX", enemy.LastLookDirection.x);

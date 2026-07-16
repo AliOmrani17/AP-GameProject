@@ -73,7 +73,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
             StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
     }
 
-    // 🌟 اضافه شدن این متد برای رفع ارور اینترفیس
     public virtual void TakeDamage(int damageAmount, Transform attacker)
     {
         TakeDamage(damageAmount);

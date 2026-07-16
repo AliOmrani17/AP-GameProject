@@ -371,12 +371,14 @@ public class AggroDashState : BaseState
 {
     private Vector2 direction;
     private float duration;
+    private bool hasHit;
 
     public AggroDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
+        hasHit = false;
 
         if (machine.targetPlayer)
         {
@@ -393,6 +395,21 @@ public class AggroDashState : BaseState
     public override void Tick()
     {
         duration -= Time.deltaTime;
+
+        if (!hasHit)
+        {
+            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
+            foreach (Collider2D col in cols)
+            {
+                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
+                if (p != null && !p.isDead)
+                {
+                    p.TakeDamage(machine.attackDamage);
+                    hasHit = true;
+                }
+            }
+        }
+
         if (duration <= 0)
         {
             machine.ChangeState(machine.chaseState);
@@ -414,12 +431,14 @@ public class P2ShortDashState : BaseState
 {
     private Vector2 direction;
     private float duration;
+    private bool hasHit;
 
     public P2ShortDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
+        hasHit = false;
 
         if (machine.targetPlayer)
         {
@@ -436,6 +455,21 @@ public class P2ShortDashState : BaseState
     public override void Tick()
     {
         duration -= Time.deltaTime;
+
+        if (!hasHit)
+        {
+            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
+            foreach (Collider2D col in cols)
+            {
+                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
+                if (p != null && !p.isDead)
+                {
+                    p.TakeDamage(machine.attackDamage);
+                    hasHit = true;
+                }
+            }
+        }
+
         if (duration <= 0)
         {
             machine.ChangeState(machine.chaseState);

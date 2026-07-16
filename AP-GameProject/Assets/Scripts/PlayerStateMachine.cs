@@ -251,7 +251,9 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             SwitchState(CutsceneState);
         }
         else
+        {
             SwitchState(IdleState);
+        }
     }
 
     private void OnEnable()
@@ -289,7 +291,6 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         }
 
         AttackDamage = originalDamage + bonusDamage;
-
         damageBoostCoroutine = StartCoroutine(DamageBoostRoutine(duration));
     }
 

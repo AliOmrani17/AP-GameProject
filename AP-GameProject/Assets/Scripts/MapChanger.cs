@@ -51,7 +51,11 @@ public class MapChanger : MonoBehaviour
                 }
             }
 
-            player.gameObject.layer = 2;
+            SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sortingLayerName = "Layer 2";
+            }
         }
 
         for (int i = 0; i < objectsToDeactivate.Length; i++)

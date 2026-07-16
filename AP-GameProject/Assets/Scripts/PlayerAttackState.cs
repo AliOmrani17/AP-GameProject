@@ -53,7 +53,6 @@ public class PlayerAttackState : PlayerBaseState
         Vector2 attackPosition = (Vector2)player.transform.position + player.LastMovedDirection * player.attackOffset;
         Collider2D[] hitColliders = Physics2D.OverlapCircleAll(attackPosition, player.attackRadius);
 
-        // یک لیست می‌سازیم تا هدف‌هایی که تو این ضربه دمیج خوردن رو نگه داریم
         List<IDamageable> alreadyHitTargets = new List<IDamageable>();
 
         foreach (Collider2D collider in hitColliders)

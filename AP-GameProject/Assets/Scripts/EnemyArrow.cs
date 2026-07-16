@@ -3,21 +3,29 @@
 public class EnemyArrow : MonoBehaviour
 {
     public float speed = 10f;
-    public float lifeTime = 3f;
+    public float lifeTime = 5f;
 
     private int damage;
     private int arrowFloor;
+    private float timer;
 
     public void Setup(int dmg, int floor)
     {
         this.damage = dmg;
         this.arrowFloor = floor;
-        Destroy(gameObject, lifeTime);
+        this.timer = lifeTime;
     }
 
     void Update()
     {
         transform.Translate(Vector2.right * speed * Time.deltaTime);
+
+        timer -= Time.deltaTime;
+
+        if (timer <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8376556142186761674
 Transform:
   m_ObjectHideFlags: 0
@@ -41,8 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2740596868529454813}
   - component: {fileID: 7327280919887840349}
-  - component: {fileID: 9207060536251020957}
-  - component: {fileID: 6885945721170686624}
+  - component: {fileID: 1983324900556089623}
   - component: {fileID: 2865899791664909156}
   - component: {fileID: 509374835789982977}
   - component: {fileID: 7656719034735186402}
@@ -68,6 +67,7 @@ Transform:
   m_Children:
   - {fileID: 4203669489608907847}
   - {fileID: 6353598276015838166}
+  - {fileID: 9200527938497709748}
   m_Father: {fileID: 3590271506459908441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7327280919887840349
@@ -115,8 +115,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1869315837
-  m_SortingLayer: 1
+  m_SortingLayerID: -44025399
+  m_SortingLayer: 2
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 108544879, guid: 14339969b1f2fdf438e8fc2ea747b770, type: 3}
@@ -129,7 +129,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &9207060536251020957
+--- !u!114 &1983324900556089623
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -142,49 +142,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossStateMachine
   currentPhase: 0
-  maxHealth: 100
-  currentHealth: 0
-  attackDamage: 1
-  dashCount: 0
-  walkSpeed: 3
-  dashSpeed: 12
+  maxHealth: 200
+  currentHealth: 200
+  attackDamage: 10
+  isEnraged: 0
+  walkSpeed: 3.5
+  dashSpeed: 15
   attackRadius: 1.5
   teleportRadius: 4
   arenaCenter: {fileID: 8376556142186761674}
   attackCooldown: 1.5
-  phase2WaitTime: 3
-  anim: {fileID: 0}
-  rb: {fileID: 0}
-  spriteRenderer: {fileID: 0}
+  projectilePrefab: {fileID: 2012553055087317321, guid: 4d1e7345bde262847b224755a926cd43,
+    type: 3}
+  projectileSpeed: 6
+  sitCooldown: 10
+  sitTimer: 0
+  movementCollider: {fileID: 509374835789982977}
+  hitboxCollider: {fileID: 5903888287135289805}
+  anim: {fileID: 7656719034735186402}
+  rb: {fileID: 2865899791664909156}
+  spriteRenderer: {fileID: 7327280919887840349}
   targetPlayer: {fileID: 0}
---- !u!114 &6885945721170686624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2978348982219347723}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e07f9eb2cbb7a3c499cfdb0283044eac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossStateMachine
-  currentPhase: 0
-  maxHealth: 100
-  currentHealth: 0
-  attackDamage: 1
-  dashCount: 0
-  walkSpeed: 3
-  dashSpeed: 12
-  attackRadius: 1.5
-  teleportRadius: 4
-  arenaCenter: {fileID: 8376556142186761674}
-  attackCooldown: 1.5
-  phase2WaitTime: 3
-  anim: {fileID: 0}
-  rb: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  targetPlayer: {fileID: 0}
+  aggroSwitchTimer: 0
+  p2VanishTimer: 0
 --- !u!50 &2865899791664909156
 Rigidbody2D:
   serializedVersion: 5
@@ -371,6 +351,98 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &6606033599837057767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9200527938497709748}
+  - component: {fileID: 5903888287135289805}
+  - component: {fileID: 9031201261403406218}
+  m_Layer: 0
+  m_Name: HitBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9200527938497709748
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6606033599837057767}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2740596868529454813}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &5903888287135289805
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6606033599837057767}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.02263923, y: 0.28365654}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.25157282, y: 0.5072633}
+  m_EdgeRadius: 0
+--- !u!114 &9031201261403406218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6606033599837057767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1cb79b750423844aa04d6fc610e47d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHitbox
+  boss: {fileID: 1983324900556089623}
 --- !u!1 &7139305364734556966
 GameObject:
   m_ObjectHideFlags: 0

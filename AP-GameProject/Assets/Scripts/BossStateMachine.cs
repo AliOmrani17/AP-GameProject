@@ -4,24 +4,20 @@ using System.Collections.Generic;
 
 public class BossStateMachine : MonoBehaviour, IDamageable
 {
-    public enum BossPhase { Phase1, Phase2, Phase3 }
-
     [Header("Boss Settings")]
-    public BossPhase currentPhase = BossPhase.Phase1;
     public int maxHealth = 500;
     public int currentHealth = 500;
     public int attackDamage = 40;
     [HideInInspector] public bool isEnraged = false;
 
     [Header("Movement & Physics")]
-    public float walkSpeed = 3.5f;
+    public float walkSpeed = 1.5f;
     public float dashSpeed = 12f;
     public float attackRadius = 1.5f;
-    public float teleportRadius = 5f;
-    public Transform arenaCenter;
 
     [Header("Timers & Cooldowns")]
     public float attackCooldown = 1.5f;
+    [HideInInspector] public float cannotAttackTimer;
 
     [Header("Ranged/Sit Ability")]
     public GameObject projectilePrefab;
@@ -42,18 +38,15 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     public WaitState waitState { get; private set; }
     public ChaseState chaseState { get; private set; }
     public AttackState attackState { get; private set; }
-    public VanishState vanishState { get; private set; }
-    public AppearState appearState { get; private set; }
     public AggroDashState aggroDashState { get; private set; }
-    public P2ShortDashState p2ShortDashState { get; private set; }
     public StunState stunState { get; private set; }
     public SitState sitState { get; private set; }
 
     [HideInInspector] public Transform targetPlayer;
     [HideInInspector] public float aggroSwitchTimer;
-    [HideInInspector] public float p2VanishTimer;
     private bool isDead = false;
     private Coroutine flashRoutine;
+    private Color currentColor;
 
     private void Awake()
     {
@@ -65,10 +58,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         waitState = new WaitState(this);
         chaseState = new ChaseState(this);
         attackState = new AttackState(this);
-        vanishState = new VanishState(this);
-        appearState = new AppearState(this);
         aggroDashState = new AggroDashState(this);
-        p2ShortDashState = new P2ShortDashState(this);
         stunState = new StunState(this);
         sitState = new SitState(this);
     }
@@ -77,8 +67,9 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     {
         currentHealth = maxHealth;
         sitTimer = sitCooldown;
-        aggroSwitchTimer = Random.Range(7f, 18f);
-        p2VanishTimer = Random.Range(7f, 8f);
+        aggroSwitchTimer = Random.Range(4f, 8f);
+
+        currentColor = GetPhaseColor();
         ChangeState(waitState);
     }
 
@@ -88,24 +79,19 @@ public class BossStateMachine : MonoBehaviour, IDamageable
 
         if (targetPlayer == null && currentState != aggroDashState) FindTarget();
 
-        if (currentState != sitState && currentState != stunState && currentState != vanishState && currentState != appearState)
+        if (cannotAttackTimer > 0)
+        {
+            cannotAttackTimer -= Time.deltaTime;
+        }
+
+        if (currentState != sitState && currentState != stunState)
         {
             sitTimer -= Time.deltaTime;
-
             aggroSwitchTimer -= Time.deltaTime;
+
             if (aggroSwitchTimer <= 0 && currentState == chaseState)
             {
                 CheckAndSwitchAggro();
-            }
-
-            if (currentPhase == BossPhase.Phase2 || currentPhase == BossPhase.Phase3)
-            {
-                p2VanishTimer -= Time.deltaTime;
-                if (p2VanishTimer <= 0 && (currentState == chaseState || currentState == waitState))
-                {
-                    p2VanishTimer = Random.Range(7f, 8f);
-                    ChangeState(vanishState);
-                }
             }
         }
 
@@ -118,23 +104,55 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         currentState?.FixedTick();
     }
 
+    private void LateUpdate()
+    {
+        if (spriteRenderer != null)
+        {
+            Color finalColor = currentColor;
+
+            if (currentState == aggroDashState)
+            {
+                finalColor.a = 0.5f;
+            }
+            else
+            {
+                finalColor.a = 1f;
+            }
+
+            spriteRenderer.color = finalColor;
+        }
+    }
+
     public void ChangeState(BaseState newState)
     {
         currentState?.OnExit();
         currentState = newState;
         currentState.OnEnter();
 
-        if (!isDead && flashRoutine == null) spriteRenderer.color = GetPhaseColor();
+        if (!isDead && flashRoutine == null) currentColor = GetPhaseColor();
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damageAmount)
     {
-        TakeDamage(damage, false);
+        TakeDamage(damageAmount, null, false);
     }
 
-    public void TakeDamage(int damage, bool isRanged)
+    public void TakeDamage(int damageAmount, Transform attacker)
     {
-        if (isDead || currentState == vanishState) return;
+        TakeDamage(damageAmount, attacker, false);
+    }
+
+    public void TakeDamage(int damage, Transform attacker, bool isRanged = false)
+    {
+        if (isDead) return;
+
+        if (attacker != null && attacker != targetPlayer)
+        {
+            targetPlayer = attacker;
+            aggroSwitchTimer = Random.Range(4f, 8f);
+        }
+
+        cannotAttackTimer = 0.5f;
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashEffect());
@@ -149,55 +167,27 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     {
         float ratio = (float)currentHealth / maxHealth;
 
-        if (ratio <= 0.15f && !isEnraged)
+        if (ratio <= 0.5f && !isEnraged)
         {
             isEnraged = true;
-            walkSpeed *= 1.35f;
-            attackCooldown *= 0.6f;
-            if (flashRoutine == null) spriteRenderer.color = GetPhaseColor();
-        }
-        else if (ratio <= 0.7f && ratio > 0.3f && currentPhase == BossPhase.Phase1)
-        {
-            currentPhase = BossPhase.Phase2;
-            p2VanishTimer = Random.Range(7f, 8f);
-            ChangeState(vanishState);
-        }
-        else if (ratio <= 0.3f && currentPhase != BossPhase.Phase3 && !isEnraged)
-        {
-            currentPhase = BossPhase.Phase3;
-            if (flashRoutine == null) spriteRenderer.color = GetPhaseColor();
-            ChangeState(vanishState);
+            walkSpeed = 2.2f;
+            attackCooldown *= 0.7f;
+            if (flashRoutine == null) currentColor = GetPhaseColor();
         }
     }
 
     private IEnumerator FlashEffect()
     {
-        spriteRenderer.color = Color.red;
+        currentColor = new Color(0.2f, 0.2f, 0.2f);
         yield return new WaitForSeconds(0.15f);
-        if (!isDead && currentState != vanishState) spriteRenderer.color = GetPhaseColor();
+        if (!isDead) currentColor = GetPhaseColor();
         flashRoutine = null;
     }
 
     public Color GetPhaseColor()
     {
-        if (isEnraged) return new Color(0.8f, 0f, 0f);
-        if (currentPhase == BossPhase.Phase3) return new Color(1f, 0.5f, 0.5f);
+        if (isEnraged) return Color.red;
         return Color.white;
-    }
-
-    public void ToggleVisibility(bool hide)
-    {
-        if (flashRoutine != null)
-        {
-            StopCoroutine(flashRoutine);
-            flashRoutine = null;
-        }
-
-        float alpha = hide ? 0f : 1f;
-        spriteRenderer.color = new Color(1f, 1f, 1f, alpha);
-
-        if (movementCollider != null) movementCollider.enabled = !hide;
-        if (hitboxCollider != null) hitboxCollider.enabled = !hide;
     }
 
     public void FireProjectiles()
@@ -238,12 +228,12 @@ public class BossStateMachine : MonoBehaviour, IDamageable
             if (dist > 3.5f)
             {
                 targetPlayer = newTarget;
-                aggroSwitchTimer = Random.Range(7f, 18f);
+                aggroSwitchTimer = Random.Range(4f, 8f);
                 ChangeState(aggroDashState);
             }
             else
             {
-                aggroSwitchTimer = Random.Range(7f, 18f);
+                aggroSwitchTimer = Random.Range(4f, 8f);
             }
         }
     }
@@ -286,6 +276,12 @@ public class BossStateMachine : MonoBehaviour, IDamageable
             anim.SetFloat("MoveY", d.y);
         }
     }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRadius);
+    }
 }
 
 public abstract class BaseState
@@ -313,16 +309,19 @@ public class WaitState : BaseState
 
     public override void Tick()
     {
-        timer -= Time.deltaTime;
-        if (timer <= 0 && machine.targetPlayer)
-        {
-            if (machine.sitTimer <= 0 && machine.projectilePrefab != null)
-            {
-                machine.ChangeState(machine.sitState);
-                return;
-            }
+        if (!machine.targetPlayer) return;
 
-            machine.ChangeState(machine.chaseState);
+        machine.LookAtTarget();
+
+        if (machine.sitTimer <= 0 && machine.projectilePrefab != null)
+        {
+            machine.ChangeState(machine.sitState);
+            return;
+        }
+
+        if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius)
+        {
+            machine.ChangeState(machine.attackState);
         }
     }
     public override void FixedTick() { }
@@ -352,7 +351,10 @@ public class ChaseState : BaseState
 
         if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius)
         {
-            machine.ChangeState(machine.attackState);
+            if (machine.cannotAttackTimer <= 0)
+            {
+                machine.ChangeState(machine.attackState);
+            }
         }
     }
 
@@ -369,56 +371,69 @@ public class ChaseState : BaseState
 
 public class AggroDashState : BaseState
 {
-    private Vector2 direction;
-    private float duration;
-    private bool hasHit;
+    private Vector2 dashDirection;
+    private float phaseTimer;
+    private int currentDashPhase;
 
     public AggroDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
-        hasHit = false;
+        currentDashPhase = 1;
 
-        if (machine.targetPlayer)
-        {
-            direction = (machine.targetPlayer.position - machine.transform.position).normalized;
-        }
-        else
-        {
-            direction = Random.insideUnitCircle.normalized;
-        }
-
-        duration = 0.4f;
+        dashDirection = Random.insideUnitCircle.normalized;
+        phaseTimer = 0.2f;
     }
 
     public override void Tick()
     {
-        duration -= Time.deltaTime;
+        phaseTimer -= Time.deltaTime;
 
-        if (!hasHit)
+        if (currentDashPhase == 1 && phaseTimer <= 0)
         {
-            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
-            foreach (Collider2D col in cols)
-            {
-                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
-                if (p != null && !p.isDead)
-                {
-                    p.TakeDamage(machine.attackDamage);
-                    hasHit = true;
-                }
-            }
+            currentDashPhase = 2;
+            phaseTimer = 0.5f;
         }
 
-        if (duration <= 0)
+        if (currentDashPhase == 2)
         {
-            machine.ChangeState(machine.chaseState);
+            if (machine.targetPlayer != null)
+            {
+                float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+
+                if (currentDistance <= 2.0f || phaseTimer <= 0)
+                {
+                    machine.ChangeState(machine.chaseState);
+                }
+            }
+            else if (phaseTimer <= 0)
+            {
+                machine.ChangeState(machine.chaseState);
+            }
         }
     }
 
     public override void FixedTick()
     {
-        machine.rb.linearVelocity = direction * machine.dashSpeed;
+        if (currentDashPhase == 1)
+        {
+            machine.rb.linearVelocity = dashDirection * machine.dashSpeed;
+        }
+        else if (currentDashPhase == 2 && machine.targetPlayer != null)
+        {
+            float currentDistance = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+
+            if (currentDistance > 2.0f)
+            {
+                Vector2 targetDir = (machine.targetPlayer.position - machine.transform.position).normalized;
+                machine.rb.linearVelocity = targetDir * machine.dashSpeed;
+            }
+            else
+            {
+                machine.rb.linearVelocity = Vector2.zero;
+            }
+        }
     }
 
     public override void OnExit()
@@ -431,14 +446,12 @@ public class P2ShortDashState : BaseState
 {
     private Vector2 direction;
     private float duration;
-    private bool hasHit;
 
     public P2ShortDashState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
         machine.anim.Play("Walk");
-        hasHit = false;
 
         if (machine.targetPlayer)
         {
@@ -456,21 +469,15 @@ public class P2ShortDashState : BaseState
     {
         duration -= Time.deltaTime;
 
-        if (!hasHit)
+        if (machine.targetPlayer != null)
         {
-            Collider2D[] cols = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius * 0.8f);
-            foreach (Collider2D col in cols)
+            float dist = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+            if (dist <= 2.0f || duration <= 0)
             {
-                PlayerStateMachine p = col.GetComponent<PlayerStateMachine>();
-                if (p != null && !p.isDead)
-                {
-                    p.TakeDamage(machine.attackDamage);
-                    hasHit = true;
-                }
+                machine.ChangeState(machine.chaseState);
             }
         }
-
-        if (duration <= 0)
+        else if (duration <= 0)
         {
             machine.ChangeState(machine.chaseState);
         }
@@ -478,7 +485,22 @@ public class P2ShortDashState : BaseState
 
     public override void FixedTick()
     {
-        machine.rb.linearVelocity = direction * (machine.walkSpeed * 2.5f);
+        if (machine.targetPlayer != null)
+        {
+            float dist = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+            if (dist > 2.0f)
+            {
+                machine.rb.linearVelocity = direction * (machine.walkSpeed * 2.5f);
+            }
+            else
+            {
+                machine.rb.linearVelocity = Vector2.zero;
+            }
+        }
+        else
+        {
+            machine.rb.linearVelocity = direction * (machine.walkSpeed * 2.5f);
+        }
     }
 
     public override void OnExit()
@@ -491,18 +513,17 @@ public class AttackState : BaseState
 {
     private float durationTimer;
     private bool damageApplied;
-    private Vector2 lungeDirection;
 
     public AttackState(BossStateMachine m) : base(m) { }
 
     public override void OnEnter()
     {
+        machine.rb.linearVelocity = Vector2.zero;
         machine.LookAtTarget();
         machine.anim.speed = 1f;
         machine.anim.Play("Attack");
         durationTimer = machine.attackCooldown;
         damageApplied = false;
-        lungeDirection = machine.targetPlayer ? (machine.targetPlayer.position - machine.transform.position).normalized : Vector2.zero;
     }
 
     public override void Tick()
@@ -510,7 +531,7 @@ public class AttackState : BaseState
         durationTimer -= Time.deltaTime;
         float elapsed = machine.attackCooldown - durationTimer;
 
-        if (!damageApplied && elapsed >= 0.3f)
+        if (!damageApplied && elapsed >= 0.34f)
         {
             ApplyDamage();
             damageApplied = true;
@@ -531,9 +552,7 @@ public class AttackState : BaseState
 
     public override void FixedTick()
     {
-        float elapsed = machine.attackCooldown - durationTimer;
-        if (elapsed < 0.2f) machine.rb.linearVelocity = lungeDirection * (machine.walkSpeed * 1.2f);
-        else machine.rb.linearVelocity = Vector2.zero;
+        machine.rb.linearVelocity = Vector2.zero;
     }
 
     public override void OnExit()
@@ -571,64 +590,6 @@ public class SitState : BaseState
         }
     }
 
-    public override void FixedTick() { }
-    public override void OnExit() { }
-}
-
-public class VanishState : BaseState
-{
-    private float invisibleTimer;
-    public VanishState(BossStateMachine m) : base(m) { }
-
-    public override void OnEnter()
-    {
-        machine.rb.linearVelocity = Vector2.zero;
-        machine.ToggleVisibility(true);
-        invisibleTimer = 1f;
-    }
-
-    public override void Tick()
-    {
-        invisibleTimer -= Time.deltaTime;
-        if (invisibleTimer <= 0) machine.ChangeState(machine.appearState);
-    }
-    public override void FixedTick() { }
-    public override void OnExit()
-    {
-        machine.ToggleVisibility(false);
-    }
-}
-
-public class AppearState : BaseState
-{
-    private float delayTimer;
-    public AppearState(BossStateMachine m) : base(m) { }
-
-    public override void OnEnter()
-    {
-        if (machine.arenaCenter != null)
-        {
-            Vector2 offset = Random.insideUnitCircle.normalized;
-            machine.transform.position = (Vector2)machine.arenaCenter.position + (offset * machine.teleportRadius);
-        }
-        else if (machine.targetPlayer)
-        {
-            Vector2 offset = Random.insideUnitCircle.normalized;
-            machine.transform.position = (Vector2)machine.targetPlayer.position + (offset * machine.teleportRadius);
-        }
-
-        machine.LookAtTarget();
-        delayTimer = 0.2f;
-    }
-
-    public override void Tick()
-    {
-        delayTimer -= Time.deltaTime;
-        if (delayTimer <= 0)
-        {
-            machine.ChangeState(machine.p2ShortDashState);
-        }
-    }
     public override void FixedTick() { }
     public override void OnExit() { }
 }

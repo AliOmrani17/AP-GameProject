@@ -164,7 +164,14 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         currentState.Enter();
     }
 
+    // پیاده‌سازی متد اول اینترفیس (بدون پاس دادن اتکر)
     public void TakeDamage(int damageAmount)
+    {
+        TakeDamage(damageAmount, null);
+    }
+
+    // پیاده‌سازی متد اصلی اینترفیس (به همراه اتکر) که ارور را برطرف می‌کند
+    public void TakeDamage(int damageAmount, Transform attacker)
     {
         if (isDead) return;
 

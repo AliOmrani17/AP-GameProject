@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2885276869128474851}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.75, y: -0.91, z: 0}
+  m_LocalPosition: {x: 3.59, y: 0.01, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2740596868529454813}
   - component: {fileID: 7327280919887840349}
-  - component: {fileID: 1983324900556089623}
+  - component: {fileID: 1839248335914620721}
   - component: {fileID: 2865899791664909156}
   - component: {fileID: 509374835789982977}
   - component: {fileID: 7656719034735186402}
@@ -61,7 +61,7 @@ Transform:
   m_GameObject: {fileID: 2978348982219347723}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.23, y: -0.38, z: 0}
+  m_LocalPosition: {x: 11.78, y: -0.17, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -129,7 +129,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1983324900556089623
+--- !u!114 &1839248335914620721
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -141,18 +141,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e07f9eb2cbb7a3c499cfdb0283044eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossStateMachine
-  currentPhase: 0
-  maxHealth: 200
-  currentHealth: 200
-  attackDamage: 10
+  maxHealth: 500
+  currentHealth: 500
+  attackDamage: 15
   isEnraged: 0
-  walkSpeed: 3.5
-  dashSpeed: 15
-  attackRadius: 1.5
-  teleportRadius: 4
-  arenaCenter: {fileID: 8376556142186761674}
+  walkSpeed: 1.5
+  dashSpeed: 10
+  attackRadius: 0.64
   attackCooldown: 1.5
-  projectilePrefab: {fileID: 2012553055087317321, guid: 4d1e7345bde262847b224755a926cd43,
+  cannotAttackTimer: 0
+  projectilePrefab: {fileID: 3126746109838374969, guid: b18f6e9f0ee83be4abde401e1469293e,
     type: 3}
   projectileSpeed: 6
   sitCooldown: 10
@@ -164,7 +162,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7327280919887840349}
   targetPlayer: {fileID: 0}
   aggroSwitchTimer: 0
-  p2VanishTimer: 0
 --- !u!50 &2865899791664909156
 Rigidbody2D:
   serializedVersion: 5
@@ -177,7 +174,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -442,7 +439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c1cb79b750423844aa04d6fc610e47d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHitbox
-  boss: {fileID: 1983324900556089623}
+  boss: {fileID: 1839248335914620721}
 --- !u!1 &7139305364734556966
 GameObject:
   m_ObjectHideFlags: 0
@@ -549,7 +546,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3590271506459908441
 Transform:
   m_ObjectHideFlags: 0

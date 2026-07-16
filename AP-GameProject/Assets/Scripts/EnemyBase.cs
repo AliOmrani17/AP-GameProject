@@ -15,7 +15,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
     [Header("Hit & Stun Settings")]
     public float hitStunDuration = 0.52f;
-    public float knockbackForce = 3f;    
+    public float knockbackForce = 3f;
     public float knockbackDelay = 0.2f;
 
     [Header("Arrow Settings")]
@@ -71,6 +71,12 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
             StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
         else
             StateMachine.ChangeState(new EnemyHitState(this, StateMachine));
+    }
+
+    // 🌟 اضافه شدن این متد برای رفع ارور اینترفیس
+    public virtual void TakeDamage(int damageAmount, Transform attacker)
+    {
+        TakeDamage(damageAmount);
     }
 
     public virtual void TakeDamage(int damageAmount, Vector2 shooterPosition)

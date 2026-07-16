@@ -110,7 +110,6 @@ public class SaveManager : MonoBehaviour
         {
             data.bossPosition = boss.transform.position;
             data.bossHealth = boss.currentHealth;
-            data.bossPhase = (int)boss.currentPhase;
             data.bossEnraged = boss.isEnraged;
             data.isBossDead = boss.currentHealth <= 0;
         }
@@ -191,8 +190,8 @@ public class SaveManager : MonoBehaviour
                 {
                     boss.transform.position = data.bossPosition;
                     boss.currentHealth = data.bossHealth;
-                    boss.currentPhase = (BossStateMachine.BossPhase)data.bossPhase;
                     boss.isEnraged = data.bossEnraged;
+
                 }
             }
         }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BossHitbox : MonoBehaviour, IDamageable
 {
@@ -6,11 +6,25 @@ public class BossHitbox : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damageAmount)
     {
-        if (boss != null) boss.TakeDamage(damageAmount, false);
+        if (boss != null)
+        {
+            boss.TakeDamage(damageAmount, null, false);
+        }
+    }
+
+    public void TakeDamage(int damageAmount, Transform attacker)
+    {
+        if (boss != null)
+        {
+            boss.TakeDamage(damageAmount, attacker, false);
+        }
     }
 
     public void TakeDamage(int damageAmount, bool isRanged)
     {
-        if (boss != null) boss.TakeDamage(damageAmount, isRanged);
+        if (boss != null)
+        {
+            boss.TakeDamage(damageAmount, null, isRanged);
+        }
     }
 }

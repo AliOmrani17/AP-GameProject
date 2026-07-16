@@ -49,6 +49,11 @@ public class DestructibleObject : MonoBehaviour, IDamageable
         }
     }
 
+    public void TakeDamage(int damageAmount, Transform attacker)
+    {
+        TakeDamage(damageAmount);
+    }
+
     private void UpdateOpacity()
     {
         if (spriteRenderer != null)

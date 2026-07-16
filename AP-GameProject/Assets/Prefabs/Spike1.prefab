@@ -165,6 +165,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b3bd0837b9d8e445ad038f966f3047c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Trap
-  damageAmount: 25
+  damageAmount: 10
   destroyOnTrigger: 1
   damageCooldown: 0.5

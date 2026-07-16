@@ -3,6 +3,10 @@ using System.Collections.Generic;
 
 public class CutsceneActivator : MonoBehaviour
 {
+    public enum AllowedPlayer { AnyPlayer, OnlyKnight, OnlyArcher }
+
+    [Header("Trigger Settings")]
+    public AllowedPlayer allowedPlayer = AllowedPlayer.AnyPlayer;
     public bool playOnlyOnce = true;
     private bool hasPlayed = false;
 
@@ -13,6 +17,22 @@ public class CutsceneActivator : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if (playOnlyOnce && hasPlayed) return;
+
+            PlayerStateMachine player = other.GetComponent<PlayerStateMachine>();
+
+            if (player != null)
+            {
+                if (allowedPlayer == AllowedPlayer.OnlyKnight && player.playerType != PlayerStateMachine.PlayerType.Knight)
+                {
+                    return;
+                }
+
+                if (allowedPlayer == AllowedPlayer.OnlyArcher && player.playerType != PlayerStateMachine.PlayerType.Archer)
+                {
+                    return;
+                }
+            }
+
             StartCutscene();
         }
     }

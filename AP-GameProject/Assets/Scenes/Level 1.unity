@@ -1906,8 +1906,154 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be93a953c70bb724f8cf64f719fa1830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
+  allowedPlayer: 0
   playOnlyOnce: 1
-  cutsceneEvents: []
+  cutsceneEvents:
+  - eventType: 2
+    speakerType: 0
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 51279466}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 0
+    speakerType: 0
+    speakerNameEnglish: Old Man
+    speakerNamePersian: 
+    speakerPortrait: {fileID: -2966200626249415253, guid: df05d6485fb518b448c395e9ccd67167,
+      type: 3}
+    englishText: "A stranger? No... you\u2019re no stranger. Anyone who has seen
+      this city... is never a stranger again."
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 51279466}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 0
+    speakerType: 0
+    speakerNameEnglish: Old Man
+    speakerNamePersian: 
+    speakerPortrait: {fileID: -2966200626249415253, guid: df05d6485fb518b448c395e9ccd67167,
+      type: 3}
+    englishText: The city lets go of people... but never their memories. Are you
+      heading back to the castle?
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 51279466}
+    focusZoomSize: 3
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 2
+    speakerType: 1
+    speakerNameEnglish: Old Man
+    speakerNamePersian: 
+    speakerPortrait: {fileID: -2966200626249415253, guid: df05d6485fb518b448c395e9ccd67167,
+      type: 3}
+    englishText: (Passes by without a word. Mutters) They have every right.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 805558780}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 0
+    speakerType: 1
+    speakerNameEnglish: Old Man
+    speakerNamePersian: 
+    speakerPortrait: {fileID: -2966200626249415253, guid: df05d6485fb518b448c395e9ccd67167,
+      type: 3}
+    englishText: (Passes by without a word. Mutters) They have every right.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 51279466}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 95584261}
+    animationStateName: Guide
+    waitTimeAfterAnimation: 3
+  - eventType: 3
+    speakerType: 0
+    speakerNameEnglish: Old Man
+    speakerNamePersian: 
+    speakerPortrait: {fileID: -2966200626249415253, guid: df05d6485fb518b448c395e9ccd67167,
+      type: 3}
+    englishText: (Passes by without a word. Mutters) They have every right.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 51279466}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 95584261}
+    animationStateName: Guide
+    waitTimeAfterAnimation: 3
 --- !u!1001 &54110099
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3507,18 +3653,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 76238945}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &78465113 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8075222497751813852, guid: 2baad46da0c54144781ab8981fea74ad,
-    type: 3}
-  m_PrefabInstance: {fileID: 963353159}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &84219466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4001,6 +4135,12 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2055102311959635375, guid: 7277dd75e907b27448ec1de08238d0bb,
     type: 3}
   m_PrefabInstance: {fileID: 92836850}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &95584261 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 198658724183193957, guid: 2baad46da0c54144781ab8981fea74ad,
+    type: 3}
+  m_PrefabInstance: {fileID: 963353159}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &98883146
 PrefabInstance:
@@ -102350,10 +102490,11 @@ Transform:
   m_GameObject: {fileID: 461799281}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.08, y: -2.74, z: 0}
+  m_LocalPosition: {x: -7.9, y: -0.67, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2081584929}
   m_Father: {fileID: 214475231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &461799283
@@ -102390,7 +102531,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.2081244, y: 0.01982212}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -102400,7 +102541,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.8612504, y: 1.5153561}
   m_EdgeRadius: 0
 --- !u!114 &461799284
 MonoBehaviour:
@@ -102414,8 +102555,385 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be93a953c70bb724f8cf64f719fa1830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
+  allowedPlayer: 1
   playOnlyOnce: 1
-  cutsceneEvents: []
+  cutsceneEvents:
+  - eventType: 2
+    speakerType: 0
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 0}
+    targetMovePosition: {fileID: 0}
+    moveSpeed: 0
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 1
+    speakerType: 0
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 0}
+    animationStateName: 
+    waitTimeAfterAnimation: 0
+  - eventType: 3
+    speakerType: 0
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 'Hold it right there. Anyone who sets foot in this city has only
+      one destination: the castle... Name?'
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 2
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: 'Hold it right there. Anyone who sets foot in this city has only
+      one destination: the castle... Name?'
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 805558780}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: I don't use it anymore.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 805558780}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 2
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: I don't use it anymore.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: Interesting. A man fleeing his own name... is either a killer...
+      or a victim.
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 2
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: Interesting. A man fleeing his own name... is either a killer...
+      or a victim.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 805558780}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: Which one are you?
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 2
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: Which one are you?
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: You'll find out... Planning on going to the castle? You'll die alone.
+      I know the way. But you don't even have a sword.
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 4
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: You'll find out... Planning on going to the castle? You'll die alone.
+      I know the way. But you don't even have a sword.
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: My armor and sword are locked inside a royal chest in the temple
+      outside the city. The key is behind the puzzles of these ruins.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 2
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: I know the way. I'll help you reach your chest. In return, once
+      the King is dead... we go our separate ways.
+    persianText: 
+    portraitOnRight: 0
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
+  - eventType: 0
+    speakerType: 1
+    speakerNameEnglish: 
+    speakerNamePersian: 
+    speakerPortrait: {fileID: 0}
+    englishText: Deal.
+    persianText: 
+    portraitOnRight: 1
+    overrideTypography: 0
+    nameFontSize: 0
+    dialogueFontSize: 0
+    nameColor: {r: 0, g: 0, b: 0, a: 0}
+    dialogueColor: {r: 0, g: 0, b: 0, a: 0}
+    characterToMove: {fileID: 5342869916945734337}
+    targetMovePosition: {fileID: 2081584929}
+    moveSpeed: 2
+    cameraTarget: {fileID: 5342869916945734337}
+    focusZoomSize: 4
+    wideShotTarget: {fileID: 0}
+    wideShotZoomSize: 0
+    characterToAnimate: {fileID: 5342869916945734337}
+    animationStateName: Archer_CutScene2
+    waitTimeAfterAnimation: 1
 --- !u!1001 &467977798
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -111911,6 +112429,16 @@ PrefabInstance:
       propertyPath: collectibleManager
       value: 
       objectReference: {fileID: 823843994}
+    - target: {fileID: 1917165537161621350, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1917165537161621350, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: -105541197
+      objectReference: {fileID: 0}
     - target: {fileID: 2109771800787885092, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: m_Name
@@ -111939,12 +112467,12 @@ PrefabInstance:
     - target: {fileID: 5551424281566748466, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.58
+      value: -7.55
       objectReference: {fileID: 0}
     - target: {fileID: 5551424281566748466, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.82
+      value: 25.53
       objectReference: {fileID: 0}
     - target: {fileID: 5551424281566748466, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
@@ -117322,36 +117850,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 407296484210572865, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 38.693
-      objectReference: {fileID: 0}
-    - target: {fileID: 407296484210572865, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 451.00327
-      objectReference: {fileID: 0}
     - target: {fileID: 465356658772588405, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 1209070974833482569, guid: 2baad46da0c54144781ab8981fea74ad,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1805974744948298698, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: boss
       value: 
       objectReference: {fileID: 541777382}
-    - target: {fileID: 1805974744948298698, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: leftFill
-      value: 
-      objectReference: {fileID: 1016374010}
-    - target: {fileID: 1805974744948298698, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: rightFill
-      value: 
-      objectReference: {fileID: 78465113}
     - target: {fileID: 1965029621571367905, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: player
@@ -117362,56 +117875,16 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1114789680}
-    - target: {fileID: 2743288797088498933, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 490.419
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743288797088498933, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 128.555
-      objectReference: {fileID: 0}
-    - target: {fileID: 2743288797088498933, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 421.918
-      objectReference: {fileID: 0}
     - target: {fileID: 3430710106203386739, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1114789680}
-    - target: {fileID: 4314295482791601695, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 513.48
-      objectReference: {fileID: 0}
     - target: {fileID: 4362018730312807995, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 100495983}
-    - target: {fileID: 5738450308028102136, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 38.692
-      objectReference: {fileID: 0}
-    - target: {fileID: 5738450308028102136, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 450.99887
-      objectReference: {fileID: 0}
-    - target: {fileID: 6832129829945341938, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 782.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 6832129829945341938, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -0.000030518
-      objectReference: {fileID: 0}
     - target: {fileID: 6965707374933561137, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: m_Pivot.x
@@ -117522,31 +117995,16 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 2128889393}
-    - target: {fileID: 8075222497751813852, guid: 2baad46da0c54144781ab8981fea74ad,
+    - target: {fileID: 8171716500833245836, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
-      propertyPath: m_Type
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8075222497751813852, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_FillMethod
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8075222497751813852, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_FillOrigin
-      value: 0
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8401745244009743449, guid: 2baad46da0c54144781ab8981fea74ad,
         type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 823843994}
-    - target: {fileID: 8810459040038499578, guid: 2baad46da0c54144781ab8981fea74ad,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -118975,18 +119433,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1013414215}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1016374010 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 568193292499818113, guid: 2baad46da0c54144781ab8981fea74ad,
-    type: 3}
-  m_PrefabInstance: {fileID: 963353159}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1021724199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141700,7 +142146,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -141740,7 +142186,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 4294967295
+      m_TileSpriteIndex: 4
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
@@ -141852,6 +142298,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 21300034, guid: ed7554aeefd5da44a9fe1ee9b93afe77, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 2
+    m_Data: {fileID: 104687149}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 25
@@ -146611,7 +147060,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5055698509961064897, guid: 6d6991dbbdeecb1488bbf78c063d1235,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1641503642}
   m_SourcePrefab: {fileID: 100100000, guid: 6d6991dbbdeecb1488bbf78c063d1235, type: 3}
 --- !u!4 &1641503640 stripped
 Transform:
@@ -146619,6 +147072,25 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1641503639}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1641503641 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5055698509961064897, guid: 6d6991dbbdeecb1488bbf78c063d1235,
+    type: 3}
+  m_PrefabInstance: {fileID: 1641503639}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1641503642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641503641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d4f117d9ba73140836c26aa7a790a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleObject
+  maxHits: 3
 --- !u!1001 &1643088003
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -159678,6 +160150,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2079467616}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2081584928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2081584929}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2081584929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081584928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.97, y: 0.33, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 461799282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2091491171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162040,17 +162543,17 @@ PrefabInstance:
     - target: {fileID: 507312774593813965, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.13
+      value: -1.99
       objectReference: {fileID: 0}
     - target: {fileID: 507312774593813965, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.66000175
+      value: 31.34
       objectReference: {fileID: 0}
     - target: {fileID: 603324945585317451, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: orthographic size
-      value: 3
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1193592535867855394, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
@@ -162130,27 +162633,27 @@ PrefabInstance:
     - target: {fileID: 2380370677944267342, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.275
+      value: -4.77
       objectReference: {fileID: 0}
     - target: {fileID: 2380370677944267342, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5799991
+      value: 28.435001
       objectReference: {fileID: 0}
     - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.3
+      value: -4.7700005
       objectReference: {fileID: 0}
     - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 28.14
+      value: 28.435001
       objectReference: {fileID: 0}
     - target: {fileID: 2607622492058325948, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: -9.98
       objectReference: {fileID: 0}
     - target: {fileID: 2937694664863513865, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
@@ -162170,12 +162673,12 @@ PrefabInstance:
     - target: {fileID: 6544496566214019451, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.58
+      value: -7.55
       objectReference: {fileID: 0}
     - target: {fileID: 6544496566214019451, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.82
+      value: 25.53
       objectReference: {fileID: 0}
     - target: {fileID: 6897508111470565910, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
@@ -162185,22 +162688,22 @@ PrefabInstance:
     - target: {fileID: 7053260050093652506, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: orthographic size
-      value: 3
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.3
+      value: -4.7700005
       objectReference: {fileID: 0}
     - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 28.14
+      value: 28.435001
       objectReference: {fileID: 0}
     - target: {fileID: 7128055749638261133, guid: 0303b103be1599f40ab1e47e909587d2,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10
+      value: -9.98
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -162814,12 +163317,12 @@ PrefabInstance:
     - target: {fileID: 2150149046255927679, guid: aa32ac7b01ed26f4588b72008f4fb48e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.275
+      value: -4.77
       objectReference: {fileID: 0}
     - target: {fileID: 2150149046255927679, guid: aa32ac7b01ed26f4588b72008f4fb48e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.57999915
+      value: 28.435001
       objectReference: {fileID: 0}
     - target: {fileID: 2150149046255927679, guid: aa32ac7b01ed26f4588b72008f4fb48e,
         type: 3}
@@ -164239,6 +164742,11 @@ PrefabInstance:
       propertyPath: rightInventoryPanel
       value: 
       objectReference: {fileID: 963353165}
+    - target: {fileID: 8104857187758014105, guid: 66bfd5a5c6460234ba83f4f37f3ea1c4,
+        type: 3}
+      propertyPath: defaultDialogueFontSize
+      value: 35
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -165183,20 +165691,35 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_2
       objectReference: {fileID: 0}
+    - target: {fileID: 1450588526097324032, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: m_Layer
+      value: 21
+      objectReference: {fileID: 0}
     - target: {fileID: 1791015853668989972, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: baseAnimator
       value: 
       objectReference: {fileID: 9100000, guid: 8e61e95969b7a8146b8c930ac15f35bf, type: 2}
+    - target: {fileID: 3736709417319084745, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3736709417319084745, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: -44025399
+      objectReference: {fileID: 0}
     - target: {fileID: 4331785392770925490, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.13
+      value: -1.99
       objectReference: {fileID: 0}
     - target: {fileID: 4331785392770925490, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.66000175
+      value: 31.34
       objectReference: {fileID: 0}
     - target: {fileID: 4331785392770925490, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
@@ -165273,6 +165796,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Color.r
       value: 0.50980395
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825579356071796370, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8825579356071796370, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: -105541197
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5097430689108705808, guid: 5112e132882d9eb49bba63747b7c931e, type: 3}

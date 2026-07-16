@@ -16,6 +16,7 @@ public class MenuManager : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
         saveFilePath = Application.persistentDataPath + "/gamesave.json";
 
         mainMenu.SetActive(true);
@@ -39,6 +40,7 @@ public class MenuManager : MonoBehaviour
 
     public void StartNewGame()
     {
+        Time.timeScale = 1f;
         DeleteSaveData();
         SceneManager.LoadScene("Level 1");
     }
@@ -47,6 +49,7 @@ public class MenuManager : MonoBehaviour
     {
         if (File.Exists(saveFilePath))
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene("Level 1");
         }
     }

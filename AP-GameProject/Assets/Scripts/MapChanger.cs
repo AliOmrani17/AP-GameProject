@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
 public class MapChanger : MonoBehaviour
 {
@@ -69,6 +68,11 @@ public class MapChanger : MonoBehaviour
             {
                 objectsToActivate[i].SetActive(true);
             }
+        }
+
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.isMap2Active = true;
         }
     }
 }

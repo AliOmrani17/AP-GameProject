@@ -22,4 +22,12 @@ public class GameSaveData
     public List<SavedItem> archerItems = new List<SavedItem>();
 
     public List<string> destroyedItems = new List<string>();
+
+    public bool isMap2Active;
+
+    public Vector3 bossPosition;
+    public int bossHealth;
+    public int bossPhase;
+    public bool bossEnraged;
+    public bool isBossDead;
 }

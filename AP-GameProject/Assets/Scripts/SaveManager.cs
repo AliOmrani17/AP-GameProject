@@ -3,7 +3,7 @@ using System.IO;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEngine.SceneManagement; // این خط برای ریلود کردن صحنه اضافه شد
+using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
 {
@@ -20,6 +20,14 @@ public class SaveManager : MonoBehaviour
     public CollectibleManager knightInventory;
     public CollectibleManager archerInventory;
     public List<ItemData> allItemsDatabase;
+
+    [Header("Map State")]
+    public bool isMap2Active;
+    public GameObject[] map1Objects;
+    public GameObject[] map2Objects;
+
+    [Header("Boss Reference")]
+    public BossStateMachine boss;
 
     public List<string> runtimeDestroyedItems = new List<string>();
 
@@ -96,6 +104,16 @@ public class SaveManager : MonoBehaviour
         }
 
         data.destroyedItems = new List<string>(runtimeDestroyedItems);
+        data.isMap2Active = this.isMap2Active;
+
+        if (boss != null)
+        {
+            data.bossPosition = boss.transform.position;
+            data.bossHealth = boss.currentHealth;
+            data.bossPhase = (int)boss.currentPhase;
+            data.bossEnraged = boss.isEnraged;
+            data.isBossDead = boss.currentHealth <= 0;
+        }
 
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
@@ -141,6 +159,40 @@ public class SaveManager : MonoBehaviour
                 if (runtimeDestroyedItems.Contains(col.GetItemID()))
                 {
                     Destroy(col.gameObject);
+                }
+            }
+
+            this.isMap2Active = data.isMap2Active;
+            if (this.isMap2Active)
+            {
+                if (map1Objects != null)
+                {
+                    foreach (var obj in map1Objects)
+                    {
+                        if (obj != null) obj.SetActive(false);
+                    }
+                }
+                if (map2Objects != null)
+                {
+                    foreach (var obj in map2Objects)
+                    {
+                        if (obj != null) obj.SetActive(true);
+                    }
+                }
+            }
+
+            if (boss != null)
+            {
+                if (data.isBossDead)
+                {
+                    boss.gameObject.SetActive(false);
+                }
+                else if (data.bossHealth > 0 && data.bossHealth < boss.maxHealth)
+                {
+                    boss.transform.position = data.bossPosition;
+                    boss.currentHealth = data.bossHealth;
+                    boss.currentPhase = (BossStateMachine.BossPhase)data.bossPhase;
+                    boss.isEnraged = data.bossEnraged;
                 }
             }
         }

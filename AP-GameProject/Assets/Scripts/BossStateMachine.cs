@@ -172,12 +172,10 @@ public class BossStateMachine : MonoBehaviour, IDamageable
 
     private IEnumerator FlashEffect()
     {
-        Debug.Log("کوروتین شروع شد: رنگ قرمز شد!");
         spriteRenderer.color = Color.red;
         yield return new WaitForSeconds(0.15f);
         if (!isDead && currentState != vanishState) spriteRenderer.color = GetPhaseColor();
         flashRoutine = null;
-        Debug.Log("کوروتین شروع شد: رنگ قرمز نشد!");
     }
 
     public Color GetPhaseColor()

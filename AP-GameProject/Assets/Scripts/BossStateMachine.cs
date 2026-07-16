@@ -17,13 +17,18 @@ public class BossStateMachine : MonoBehaviour, IDamageable
 
     [Header("Timers & Cooldowns")]
     public float attackCooldown = 1.5f;
-    [HideInInspector] public float cannotAttackTimer;
 
     [Header("Ranged/Sit Ability")]
     public GameObject projectilePrefab;
     public float projectileSpeed = 6f;
     public float sitCooldown = 10f;
     [HideInInspector] public float sitTimer;
+
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip attackSound;
+    public AudioClip dashSound;
+    public AudioClip hitSound;
 
     [Header("Colliders")]
     public Collider2D movementCollider;
@@ -41,6 +46,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     public AggroDashState aggroDashState { get; private set; }
     public StunState stunState { get; private set; }
     public SitState sitState { get; private set; }
+    public CinematicState cinematicState { get; private set; }
 
     [HideInInspector] public Transform targetPlayer;
     [HideInInspector] public float aggroSwitchTimer;
@@ -54,6 +60,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         rb = rb ? rb : GetComponent<Rigidbody2D>();
         spriteRenderer = spriteRenderer ? spriteRenderer : GetComponent<SpriteRenderer>();
         movementCollider = movementCollider ? movementCollider : GetComponent<Collider2D>();
+        audioSource = audioSource ? audioSource : GetComponent<AudioSource>();
 
         waitState = new WaitState(this);
         chaseState = new ChaseState(this);
@@ -61,6 +68,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         aggroDashState = new AggroDashState(this);
         stunState = new StunState(this);
         sitState = new SitState(this);
+        cinematicState = new CinematicState(this);
     }
 
     private void Start()
@@ -77,14 +85,9 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
-        if (targetPlayer == null && currentState != aggroDashState) FindTarget();
+        if (targetPlayer == null && currentState != aggroDashState && currentState != cinematicState) FindTarget();
 
-        if (cannotAttackTimer > 0)
-        {
-            cannotAttackTimer -= Time.deltaTime;
-        }
-
-        if (currentState != sitState && currentState != stunState)
+        if (currentState != sitState && currentState != stunState && currentState != cinematicState)
         {
             sitTimer -= Time.deltaTime;
             aggroSwitchTimer -= Time.deltaTime;
@@ -123,6 +126,14 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         }
     }
 
+    public void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+    }
+
     public void ChangeState(BaseState newState)
     {
         currentState?.OnExit();
@@ -130,6 +141,20 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         currentState.OnEnter();
 
         if (!isDead && flashRoutine == null) currentColor = GetPhaseColor();
+    }
+
+    public void SetCutsceneMode(bool isCutscene)
+    {
+        if (isDead) return;
+
+        if (isCutscene)
+        {
+            ChangeState(cinematicState);
+        }
+        else
+        {
+            ChangeState(waitState);
+        }
     }
 
     public void TakeDamage(int damageAmount)
@@ -144,13 +169,15 @@ public class BossStateMachine : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage, Transform attacker, bool isRanged = false)
     {
-        if (isDead) return;
+        if (isDead || currentState == cinematicState) return;
 
         if (attacker != null && attacker != targetPlayer)
         {
             targetPlayer = attacker;
             aggroSwitchTimer = Random.Range(4f, 8f);
         }
+
+        PlaySound(hitSound);
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashEffect());
@@ -292,6 +319,24 @@ public abstract class BaseState
     public abstract void OnExit();
 }
 
+public class CinematicState : BaseState
+{
+    public CinematicState(BossStateMachine m) : base(m) { }
+
+    public override void OnEnter()
+    {
+        machine.rb.linearVelocity = Vector2.zero;
+        machine.anim.Play("Idle");
+    }
+
+    public override void Tick() { }
+    public override void FixedTick()
+    {
+        machine.rb.linearVelocity = Vector2.zero;
+    }
+    public override void OnExit() { }
+}
+
 public class WaitState : BaseState
 {
     private float timer;
@@ -384,6 +429,7 @@ public class AggroDashState : BaseState
         }
 
         phaseTimer = 0.2f;
+        machine.PlaySound(machine.dashSound);
     }
 
     public override void Tick()
@@ -457,6 +503,8 @@ public class AttackState : BaseState
         machine.anim.Play("Attack");
         durationTimer = machine.attackCooldown;
         damageApplied = false;
+
+        machine.PlaySound(machine.attackSound);
     }
 
     public override void Tick()

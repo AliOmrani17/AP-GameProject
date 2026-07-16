@@ -58,9 +58,10 @@ public class CutsceneManager : MonoBehaviour
     [Header("Camera Reference")]
     public CinemachineCamera cmCutscene;
 
+    public bool isPlaying = false;
+
     private List<CutsceneEvent> currentEvents;
     private int currentEventIndex = 0;
-    private bool isPlaying = false;
     private bool isAnimatingText = false;
     private bool isWaitingForMovement = false;
     private bool isSplitCutscene = false;

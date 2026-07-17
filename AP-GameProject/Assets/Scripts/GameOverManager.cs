@@ -6,25 +6,21 @@ public class GameOverManager : MonoBehaviour
     [Header("UI Panels")]
     public GameObject gameOverPanel;
     public GameObject resumePanel;
+    public GameObject winPanel;
 
     private bool isGameOver = false;
     private bool isPaused = false;
 
     void Start()
     {
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(false);
-        }
-
-        if (resumePanel != null)
-        {
-            resumePanel.SetActive(false);
-        }
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (resumePanel != null) resumePanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(false);
     }
 
     void Update()
     {
+
         if (Input.GetKeyDown(KeyCode.Escape) && !isGameOver)
         {
             if (isPaused) 
@@ -38,12 +34,14 @@ public class GameOverManager : MonoBehaviour
     public void ShowGameOverMenu()
     {
         isGameOver = true;
+        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+        Time.timeScale = 0f;
+    }
 
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(true);
-        }
-
+    public void ShowWinMenu()
+    {
+        isGameOver = true;
+        if (winPanel != null) winPanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
@@ -52,24 +50,14 @@ public class GameOverManager : MonoBehaviour
         if (isGameOver) return;
 
         isPaused = true;
-
-        if (resumePanel != null)
-        {
-            resumePanel.SetActive(true);
-        }
-
+        if (resumePanel != null) resumePanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
     public void ResumeGame()
     {
         isPaused = false;
-
-        if (resumePanel != null)
-        {
-            resumePanel.SetActive(false);
-        }
-
+        if (resumePanel != null) resumePanel.SetActive(false);
         Time.timeScale = 1f;
     }
 

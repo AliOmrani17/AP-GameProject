@@ -296,6 +296,19 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         anim.Play("Death");
         if (movementCollider != null) movementCollider.enabled = false;
         if (hitboxCollider != null) hitboxCollider.enabled = false;
+
+        StartCoroutine(ShowWinPanelRoutine());
+    }
+
+    private IEnumerator ShowWinPanelRoutine()
+    {
+        yield return new WaitForSeconds(2.5f);
+
+        GameOverManager manager = FindObjectOfType<GameOverManager>();
+        if (manager != null)
+        {
+            manager.ShowWinMenu();
+        }
     }
 
     public void LookAtTarget()

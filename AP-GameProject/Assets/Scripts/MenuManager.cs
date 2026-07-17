@@ -9,6 +9,7 @@ public class MenuManager : MonoBehaviour
     public GameObject optionsMenu;
     public GameObject graphicsMenu;
     public GameObject languageMenu;
+    public GameObject Sound;
 
     public Button continueButton;
 
@@ -23,6 +24,7 @@ public class MenuManager : MonoBehaviour
         optionsMenu.SetActive(false);
         graphicsMenu.SetActive(false);
         languageMenu.SetActive(false);
+        Sound.SetActive(false);
 
         if (continueButton != null)
         {
@@ -110,6 +112,16 @@ public class MenuManager : MonoBehaviour
     public void CloseLanguage()
     {
         languageMenu.SetActive(false);
+        optionsMenu.SetActive(true);
+    }
+    public void OpenSound()
+    {
+        optionsMenu.SetActive(false);
+        Sound.SetActive(true);
+    }
+    public void CloseSound()
+    {
+        Sound.SetActive(false);
         optionsMenu.SetActive(true);
     }
 }

@@ -5446,7 +5446,8 @@ AudioSource:
   m_GameObject: {fileID: 126141323}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -113464,6 +113465,12 @@ PrefabInstance:
       propertyPath: collectibleManager
       value: 
       objectReference: {fileID: 823843994}
+    - target: {fileID: 1586882068107866316, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+        type: 2}
     - target: {fileID: 1917165537161621350, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: m_SortingLayer
@@ -119344,6 +119351,12 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3674583643140367265, guid: a211c8e3a0da7dc4db05f5e48206b575,
+        type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+        type: 2}
     - target: {fileID: 8844445661400630307, guid: a211c8e3a0da7dc4db05f5e48206b575,
         type: 3}
       propertyPath: m_Name
@@ -123409,7 +123422,8 @@ AudioSource:
   m_GameObject: {fileID: 1111585681}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -123555,7 +123569,8 @@ AudioSource:
   m_GameObject: {fileID: 1114789679}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5da06e17128df404d892400a560a7ae7, type: 3}
   m_PlayOnAwake: 1
@@ -158517,7 +158532,8 @@ AudioSource:
   m_GameObject: {fileID: 1956278051}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -159512,7 +159528,8 @@ AudioSource:
   m_GameObject: {fileID: 1990143916}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+    type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -167573,6 +167590,12 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7852692619403043063, guid: 5112e132882d9eb49bba63747b7c931e,
+        type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 24300002, guid: f314d314d837d7b40950fd00d07729d2,
+        type: 2}
     - target: {fileID: 8825579356071796370, guid: 5112e132882d9eb49bba63747b7c931e,
         type: 3}
       propertyPath: m_Sprite

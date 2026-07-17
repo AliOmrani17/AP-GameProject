@@ -248,7 +248,7 @@ public class DynamicSplitScreen : MonoBehaviour
 
     public void ShakeCameraForPlayer(PlayerStateMachine.PlayerType type)
     {
-        // اگر صفحه اسپلیت اسکرین بود، فقط دوربین همان بازیکن می‌لرزد
+   
         if (isSplit)
         {
             if (type == PlayerStateMachine.PlayerType.Knight && cmKnight != null)
@@ -262,7 +262,7 @@ public class DynamicSplitScreen : MonoBehaviour
                 impulse?.GenerateImpulse();
             }
         }
-        else // اگر صفحه یکی بود (Shared)، کل صفحه تکان می‌خورد
+        else
         {
             if (cmShared != null)
             {

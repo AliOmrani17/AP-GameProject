@@ -27,7 +27,7 @@ public class EnemyHitState : EnemyState
 
     public override void Enter()
     {
-        // اگر دشمن کماندار بود، فقط بایسته و قرمز بشه (سُر نخوره)
+
         if (enemy is RangedEnemyBase)
         {
             enemy.Sr.color = Color.red;
@@ -36,7 +36,7 @@ public class EnemyHitState : EnemyState
             return;
         }
 
-        // کدهای مربوط به دشمن میلی
+
         enemy.Anim.Play("Walk");
 
         if (!isArrowHit)
@@ -67,7 +67,7 @@ public class EnemyHitState : EnemyState
 
     public override void Update()
     {
-        // مدیریت فلش چشمک‌زن قرمز برای هر دو نوع دشمن
+
         if (flashTimer > 0)
         {
             flashTimer -= Time.deltaTime;
@@ -77,7 +77,7 @@ public class EnemyHitState : EnemyState
             }
         }
 
-        // اگر دشمن کماندار بود، بعد از فلش زدن سریع بره برای تعقیب و مبارزه
+
         if (enemy is RangedEnemyBase)
         {
             if (flashTimer <= 0)

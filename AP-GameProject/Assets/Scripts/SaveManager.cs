@@ -2,7 +2,6 @@
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
@@ -77,33 +76,45 @@ public class SaveManager : MonoBehaviour
         PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
         foreach (var player in players)
         {
+            SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
+
             if (player.playerType == PlayerStateMachine.PlayerType.Knight)
             {
                 data.knightPosition = player.transform.position;
                 data.knightHealth = player.currentHealth;
                 data.knightWeaponUnlocked = player.isWeaponUnlocked;
+                data.knightLayer = player.gameObject.layer;
+                if (sr != null) data.knightSortingLayer = sr.sortingLayerName;
             }
             else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
             {
                 data.archerPosition = player.transform.position;
                 data.archerHealth = player.currentHealth;
                 data.archerWeaponUnlocked = player.isWeaponUnlocked;
+                data.archerLayer = player.gameObject.layer;
+                if (sr != null) data.archerSortingLayer = sr.sortingLayerName;
             }
         }
 
-        if (knightInventory != null)
+        if (knightInventory != null && knightInventory.collectedItems != null)
         {
             foreach (var slot in knightInventory.collectedItems)
             {
-                data.knightItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+                if (slot != null && slot.item != null)
+                {
+                    data.knightItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+                }
             }
         }
 
-        if (archerInventory != null)
+        if (archerInventory != null && archerInventory.collectedItems != null)
         {
             foreach (var slot in archerInventory.collectedItems)
             {
-                data.archerItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+                if (slot != null && slot.item != null)
+                {
+                    data.archerItems.Add(new SavedItem { itemName = slot.item.itemName, amount = slot.amount });
+                }
             }
         }
 
@@ -151,17 +162,31 @@ public class SaveManager : MonoBehaviour
             PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
             foreach (var player in players)
             {
+                SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
+
                 if (player.playerType == PlayerStateMachine.PlayerType.Knight)
                 {
                     player.transform.position = data.knightPosition;
                     player.currentHealth = data.knightHealth;
                     if (data.knightWeaponUnlocked) player.UnlockWeaponAndSkin();
+
+                    player.gameObject.layer = data.knightLayer;
+                    if (sr != null && !string.IsNullOrEmpty(data.knightSortingLayer))
+                    {
+                        sr.sortingLayerName = data.knightSortingLayer;
+                    }
                 }
                 else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
                 {
                     player.transform.position = data.archerPosition;
                     player.currentHealth = data.archerHealth;
                     if (data.archerWeaponUnlocked) player.UnlockWeaponAndSkin();
+
+                    player.gameObject.layer = data.archerLayer;
+                    if (sr != null && !string.IsNullOrEmpty(data.archerSortingLayer))
+                    {
+                        sr.sortingLayerName = data.archerSortingLayer;
+                    }
                 }
             }
 
@@ -197,16 +222,6 @@ public class SaveManager : MonoBehaviour
                     {
                         if (obj != null) obj.SetActive(true);
                     }
-                }
-
-                foreach (var player in players)
-                {
-                    SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
-                    if (sr != null)
-                    {
-                        sr.sortingLayerName = "Layer 2";
-                    }
-                    player.gameObject.layer = LayerMask.NameToLayer("Player");
                 }
             }
 

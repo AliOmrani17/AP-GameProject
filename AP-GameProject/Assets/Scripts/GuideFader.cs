@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using System.Collections;
 
-[RequireComponent(typeof(CanvasGroup))]
+
 public class GuideFader : MonoBehaviour, IPointerClickHandler
 {
     [Header("Settings")]

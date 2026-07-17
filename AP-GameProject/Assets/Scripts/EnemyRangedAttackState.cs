@@ -5,7 +5,7 @@ public class EnemyRangedAttackState : EnemyState
     private RangedEnemyBase rangedEnemy;
     private float attackTimer;
     private bool hasFired;
-    private bool hasPlayedSound; // اضافه شدن کنترل‌کننده صدا
+    private bool hasPlayedSound;
 
     public EnemyRangedAttackState(EnemyBase enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine)
     {
@@ -21,7 +21,7 @@ public class EnemyRangedAttackState : EnemyState
 
         attackTimer = rangedEnemy.attackDuration;
         hasFired = false;
-        hasPlayedSound = false; // ریست کردن در ابتدای هر حمله
+        hasPlayedSound = false;
 
         rangedEnemy.lastAttackTime = Time.time;
     }
@@ -45,9 +45,7 @@ public class EnemyRangedAttackState : EnemyState
         UpdateLookDirection();
 
         attackTimer -= Time.deltaTime;
-        float elapsedTime = rangedEnemy.attackDuration - attackTimer; // محاسبه زمان سپری شده از انیمیشن
-
-        // منطق پخش صدای شلیک با تاخیر
+        float elapsedTime = rangedEnemy.attackDuration - attackTimer;
         if (!hasPlayedSound && elapsedTime >= rangedEnemy.enemyBowSoundDelay)
         {
             if (rangedEnemy.audioSource != null && rangedEnemy.enemyBowSound != null)

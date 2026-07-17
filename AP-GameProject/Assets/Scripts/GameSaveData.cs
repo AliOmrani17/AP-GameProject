@@ -23,11 +23,15 @@ public class GameSaveData
     public Vector3 knightPosition;
     public int knightHealth;
     public bool knightWeaponUnlocked;
+    public int knightLayer;
+    public string knightSortingLayer;
     public List<SavedItem> knightItems = new List<SavedItem>();
 
     public Vector3 archerPosition;
     public int archerHealth;
     public bool archerWeaponUnlocked;
+    public int archerLayer;
+    public string archerSortingLayer;
     public List<SavedItem> archerItems = new List<SavedItem>();
 
     public List<string> destroyedItems = new List<string>();

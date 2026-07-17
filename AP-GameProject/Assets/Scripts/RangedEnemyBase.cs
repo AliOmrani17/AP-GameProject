@@ -74,7 +74,7 @@ public class RangedEnemyBase : EnemyBase
             if (dist < minDistance)
             {
                 minDistance = dist;
-                closest = p.transform;
+                closest = p.transform; 
             }
         }
 

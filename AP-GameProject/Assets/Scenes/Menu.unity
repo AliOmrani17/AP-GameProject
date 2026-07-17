@@ -3942,7 +3942,7 @@ MonoBehaviour:
   m_FillRect: {fileID: 1435242320}
   m_HandleRect: {fileID: 1564588733}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.000001
   m_MaxValue: 1
   m_WholeNumbers: 0
   m_Value: 1
@@ -8811,7 +8811,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1828040647}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: StartGame
+        m_MethodName: StartNewGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

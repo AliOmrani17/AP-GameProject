@@ -22,7 +22,6 @@ public class BossFightStarter : MonoBehaviour
 
     private void Start()
     {
-
         if (bossParent != null)
         {
             bossParent.SetActive(false);
@@ -66,8 +65,6 @@ public class BossFightStarter : MonoBehaviour
 
         if (doorBlocker != null) doorBlocker.isTrigger = false;
 
-        if (bossHealthUI != null) bossHealthUI.SetActive(true);
-
         if (bossParent != null)
         {
             bossParent.SetActive(true);
@@ -79,7 +76,7 @@ public class BossFightStarter : MonoBehaviour
 
         if (boss != null)
         {
-            yield return null; 
+            yield return null;
             boss.SetCutsceneMode(true);
         }
 
@@ -102,5 +99,7 @@ public class BossFightStarter : MonoBehaviour
         {
             boss.SetCutsceneMode(false);
         }
+
+        if (bossHealthUI != null) bossHealthUI.SetActive(true);
     }
 }

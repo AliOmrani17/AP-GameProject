@@ -13,10 +13,7 @@ public class BossUIManager : MonoBehaviour
 
     private void Start()
     {
-        if (uiPanel != null)
-        {
-            uiPanel.SetActive(false);
-        }
+
     }
     private void Update()
     {

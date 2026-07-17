@@ -3,10 +3,12 @@ using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
-    [Header("UI Panel")]
+    [Header("UI Panels")]
     public GameObject gameOverPanel;
+    public GameObject resumePanel;
 
     private bool isGameOver = false;
+    private bool isPaused = false;
 
     void Start()
     {
@@ -14,11 +16,23 @@ public class GameOverManager : MonoBehaviour
         {
             gameOverPanel.SetActive(false);
         }
+
+        if (resumePanel != null)
+        {
+            resumePanel.SetActive(false);
+        }
     }
 
     void Update()
     {
-
+        if (Input.GetKeyDown(KeyCode.Escape) && !isGameOver)
+        {
+            if (isPaused) 
+                ResumeGame();
+            else 
+                PauseGame();
+        }
+        
     }
 
     public void ShowGameOverMenu()
@@ -33,10 +47,37 @@ public class GameOverManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    public void PauseGame()
+    {
+        if (isGameOver) return;
+
+        isPaused = true;
+
+        if (resumePanel != null)
+        {
+            resumePanel.SetActive(true);
+        }
+
+        Time.timeScale = 0f;
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+
+        if (resumePanel != null)
+        {
+            resumePanel.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+    }
+
     public void RestartGame()
     {
         Time.timeScale = 1f;
         isGameOver = false;
+        isPaused = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -44,6 +85,7 @@ public class GameOverManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         isGameOver = false;
+        isPaused = false;
         SceneManager.LoadScene("Menu");
     }
 

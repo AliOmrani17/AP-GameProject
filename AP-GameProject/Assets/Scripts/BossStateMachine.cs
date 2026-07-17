@@ -9,6 +9,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     public int currentHealth = 500;
     public int attackDamage = 40;
     [HideInInspector] public bool isEnraged = false;
+    [HideInInspector] public bool isInvincible = false;
 
     [Header("Movement & Physics")]
     public float walkSpeed = 1.5f;
@@ -169,12 +170,17 @@ public class BossStateMachine : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage, Transform attacker, bool isRanged = false)
     {
-        if (isDead || currentState == cinematicState) return;
+        if (isDead || currentState == cinematicState || isInvincible) return;
 
         if (attacker != null && attacker != targetPlayer)
         {
             targetPlayer = attacker;
             aggroSwitchTimer = Random.Range(4f, 8f);
+
+            if (currentState == aggroDashState)
+            {
+                ChangeState(chaseState);
+            }
         }
 
         PlaySound(hitSound);
@@ -305,9 +311,10 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRadius);
+        Gizmos.DrawWireSphere(transform.position, attackRadius + 0.6f);
     }
 }
+
 
 public abstract class BaseState
 {
@@ -389,7 +396,8 @@ public class ChaseState : BaseState
             return;
         }
 
-        if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius)
+        // 👈 بافر 0.5 به شعاع اتک اضافه شد تا قبل از اینکه کلایدرها به هم برخورد کنن اتک رو اجرا کنه و گیر نکنه!
+        if (Vector2.Distance(machine.transform.position, machine.targetPlayer.position) <= machine.attackRadius + 0.5f)
         {
             machine.ChangeState(machine.attackState);
         }
@@ -399,8 +407,13 @@ public class ChaseState : BaseState
     {
         if (machine.targetPlayer != null)
         {
-            Vector2 path = machine.targetPlayer.position;
-            machine.rb.MovePosition(Vector2.MoveTowards(machine.rb.position, path, machine.walkSpeed * Time.fixedDeltaTime));
+            float dist = Vector2.Distance(machine.transform.position, machine.targetPlayer.position);
+
+            if (dist > machine.attackRadius - 0.2f)
+            {
+                Vector2 path = machine.targetPlayer.position;
+                machine.rb.MovePosition(Vector2.MoveTowards(machine.rb.position, path, machine.walkSpeed * Time.fixedDeltaTime));
+            }
         }
     }
     public override void OnExit() { }
@@ -523,7 +536,7 @@ public class AttackState : BaseState
 
     private void ApplyDamage()
     {
-        Collider2D[] objects = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius);
+        Collider2D[] objects = Physics2D.OverlapCircleAll(machine.transform.position, machine.attackRadius + 0.6f);
         foreach (Collider2D obj in objects)
         {
             PlayerStateMachine p = obj.GetComponent<PlayerStateMachine>();
@@ -552,6 +565,7 @@ public class SitState : BaseState
     public override void OnEnter()
     {
         machine.rb.linearVelocity = Vector2.zero;
+        machine.isInvincible = true;
         machine.anim.speed = 1f;
         machine.anim.Play("Sit");
         stateTimer = 2.0f;
@@ -572,7 +586,11 @@ public class SitState : BaseState
     }
 
     public override void FixedTick() { }
-    public override void OnExit() { }
+
+    public override void OnExit()
+    {
+        machine.isInvincible = false;
+    }
 }
 
 public class StunState : BaseState

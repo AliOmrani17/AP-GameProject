@@ -29,6 +29,9 @@ public class SaveManager : MonoBehaviour
     [Header("Boss Reference")]
     public BossStateMachine boss;
 
+    [Header("Enemies Reference")]
+    public EnemyBase[] enemiesToSave;
+
     public List<string> runtimeDestroyedItems = new List<string>();
 
     private string saveFilePath;
@@ -115,14 +118,15 @@ public class SaveManager : MonoBehaviour
             data.isBossDead = boss.currentHealth <= 0;
         }
 
-        EnemyBase[] allEnemies = FindObjectsOfType<EnemyBase>(true);
-        foreach (var enemy in allEnemies)
+        for (int i = 0; i < enemiesToSave.Length; i++)
         {
+            if (enemiesToSave[i] == null) continue;
+
             SavedEnemy eData = new SavedEnemy();
-            eData.enemyID = enemy.gameObject.name;
-            eData.position = enemy.transform.position;
-            eData.health = enemy.currentHealth;
-            eData.isDead = enemy.isDead;
+            eData.enemyID = "EnemyIndex_" + i;
+            eData.position = enemiesToSave[i].transform.position;
+            eData.health = enemiesToSave[i].currentHealth;
+            eData.isDead = enemiesToSave[i].isDead;
 
             data.savedEnemies.Add(eData);
         }
@@ -194,6 +198,16 @@ public class SaveManager : MonoBehaviour
                         if (obj != null) obj.SetActive(true);
                     }
                 }
+
+                foreach (var player in players)
+                {
+                    SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
+                    if (sr != null)
+                    {
+                        sr.sortingLayerName = "Layer 2";
+                    }
+                    player.gameObject.layer = LayerMask.NameToLayer("Player");
+                }
             }
 
             if (boss != null)
@@ -210,27 +224,24 @@ public class SaveManager : MonoBehaviour
                 }
             }
 
-            EnemyBase[] sceneEnemies = FindObjectsOfType<EnemyBase>(true);
-            foreach (var enemy in sceneEnemies)
+            for (int i = 0; i < enemiesToSave.Length; i++)
             {
-                SavedEnemy savedEnemyData = data.savedEnemies.Find(e => e.enemyID == enemy.gameObject.name);
+                if (enemiesToSave[i] == null) continue;
+
+                SavedEnemy savedEnemyData = data.savedEnemies.Find(e => e.enemyID == "EnemyIndex_" + i);
 
                 if (savedEnemyData != null)
                 {
                     if (savedEnemyData.isDead)
                     {
-                        enemy.gameObject.SetActive(false);
+                        enemiesToSave[i].gameObject.SetActive(false);
                     }
                     else
                     {
-                        enemy.transform.position = savedEnemyData.position;
-                        enemy.currentHealth = savedEnemyData.health;
-                        enemy.isDead = false;
+                        enemiesToSave[i].transform.position = savedEnemyData.position;
+                        enemiesToSave[i].currentHealth = savedEnemyData.health;
+                        enemiesToSave[i].isDead = false;
                     }
-                }
-                else
-                {
-                    enemy.gameObject.SetActive(false);
                 }
             }
         }

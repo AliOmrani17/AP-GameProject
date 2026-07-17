@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Unity.Cinemachine;
@@ -27,6 +27,7 @@ public class CutsceneManager : MonoBehaviour
     [Header("Global Typography Settings")]
     public float defaultNameFontSize = 40f;
     public float defaultDialogueFontSize = 36f;
+    public float persianDefaultFontSize = 45f; // سایز مخصوص زبان فارسی
     public Color defaultNameColor = new Color(0.85f, 0.85f, 0.85f, 1f);
     public Color defaultDialogueColor = Color.black;
 
@@ -209,11 +210,17 @@ public class CutsceneManager : MonoBehaviour
         }
 
         string currentText = isPersianLanguage ? evt.persianText : evt.englishText;
+
         TMP_FontAsset currentNameFont = isPersianLanguage ? persianNameFont : englishNameFont;
         TMP_FontAsset currentDialogueFont = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
 
-        float finalNameSize = evt.overrideTypography ? evt.nameFontSize : defaultNameFontSize;
-        float finalDialogueSize = evt.overrideTypography ? evt.dialogueFontSize : defaultDialogueFontSize;
+        // تنظیم سایز داینامیک بر اساس زبان
+        float baseNameSize = isPersianLanguage ? persianDefaultFontSize : defaultNameFontSize;
+        float baseDialogueSize = isPersianLanguage ? persianDefaultFontSize : defaultDialogueFontSize;
+
+        float finalNameSize = evt.overrideTypography ? evt.nameFontSize : baseNameSize;
+        float finalDialogueSize = evt.overrideTypography ? evt.dialogueFontSize : baseDialogueSize;
+
         Color finalNameColor = evt.overrideTypography ? evt.nameColor : defaultNameColor;
         Color finalDialogueColor = evt.overrideTypography ? evt.dialogueColor : defaultDialogueColor;
 
@@ -250,15 +257,48 @@ public class CutsceneManager : MonoBehaviour
     {
         isAnimatingText = true;
 
+        // ۱. اول متن رو خام می‌دیم تا یونیتی بر اساس کادر بشکندش
         dialogueText.text = text;
-        dialogueText.firstVisibleCharacter = 0;
-        dialogueText.maxVisibleCharacters = 999999;
-
         dialogueText.ForceMeshUpdate();
+
         TMP_TextInfo textInfo = dialogueText.textInfo;
+
+        // ۲. حل مشکل جابجایی خطوط فارسی به صورت کاملاً داینامیک!
+        if (isPersianLanguage && textInfo.lineCount > 1)
+        {
+            string correctedText = "";
+
+            // خطوط رو از پایین به بالا می‌خونیم
+            for (int i = textInfo.lineCount - 1; i >= 0; i--)
+            {
+                int firstCharIdx = textInfo.lineInfo[i].firstCharacterIndex;
+                int lastCharIdx = textInfo.lineInfo[i].lastCharacterIndex;
+
+                if (firstCharIdx >= 0 && lastCharIdx >= firstCharIdx)
+                {
+                    // گرفتن ایندکس دقیق کاراکترها در رشته متنی اصلی
+                    int startStringIdx = textInfo.characterInfo[firstCharIdx].index;
+                    int endStringIdx = textInfo.characterInfo[lastCharIdx].index;
+                    int length = endStringIdx - startStringIdx + 1;
+
+                    if (startStringIdx >= 0 && startStringIdx + length <= text.Length)
+                    {
+                        correctedText += text.Substring(startStringIdx, length).Trim() + "\n";
+                    }
+                }
+            }
+
+            correctedText = correctedText.TrimEnd('\n');
+
+            // متن اصلاح شده رو اعمال می‌کنیم
+            dialogueText.text = correctedText;
+            dialogueText.ForceMeshUpdate();
+            textInfo = dialogueText.textInfo; // آپدیت تکست اینفو برای انیمیشن تایپ
+        }
 
         SetAllCharactersAlpha(textInfo, 0);
 
+        // انیمیشن تایپ از راست به چپ
         if (isPersianLanguage)
         {
             for (int i = 0; i < textInfo.lineCount; i++)

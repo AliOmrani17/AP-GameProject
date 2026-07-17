@@ -130,13 +130,9 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         originalDamage = AttackDamage;
         isWeaponUnlocked = false;
 
-        if (playerType == PlayerType.Knight)
+        if (overrideAnimator != null)
         {
-            if (overrideAnimator != null) Anim.runtimeAnimatorController = overrideAnimator;
-        }
-        else if (playerType == PlayerType.Archer)
-        {
-            if (baseAnimator != null) Anim.runtimeAnimatorController = baseAnimator;
+            Anim.runtimeAnimatorController = overrideAnimator;
         }
 
         SwitchState(IdleState);
@@ -164,13 +160,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         currentState.Enter();
     }
 
-    // پیاده‌سازی متد اول اینترفیس (بدون پاس دادن اتکر)
     public void TakeDamage(int damageAmount)
     {
         TakeDamage(damageAmount, null);
     }
 
-    // پیاده‌سازی متد اصلی اینترفیس (به همراه اتکر) که ارور را برطرف می‌کند
     public void TakeDamage(int damageAmount, Transform attacker)
     {
         if (isDead) return;
@@ -312,13 +306,9 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     {
         isWeaponUnlocked = true;
 
-        if (playerType == PlayerType.Knight)
+        if (baseAnimator != null)
         {
-            if (baseAnimator != null) Anim.runtimeAnimatorController = baseAnimator;
-        }
-        else if (playerType == PlayerType.Archer)
-        {
-            if (overrideAnimator != null) Anim.runtimeAnimatorController = overrideAnimator;
+            Anim.runtimeAnimatorController = baseAnimator;
         }
     }
 }

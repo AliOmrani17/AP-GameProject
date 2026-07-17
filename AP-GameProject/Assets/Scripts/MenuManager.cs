@@ -56,11 +56,6 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    public void StartGame()
-    {
-        StartNewGame();
-    }
-
     private void DeleteSaveData()
     {
         if (File.Exists(saveFilePath))

@@ -23,14 +23,11 @@ public class GraphicsSettings : MonoBehaviour
 
         for (int i = 0; i < resolutions.Length; i++)
         {
-            string option =
-                resolutions[i].width + " x " +
-                resolutions[i].height;
+            string option = resolutions[i].width + " x " + resolutions[i].height;
 
             options.Add(option);
 
-            if (resolutions[i].width == Screen.currentResolution.width &&
-                resolutions[i].height == Screen.currentResolution.height)
+            if (resolutions[i].width == Screen.currentResolution.width && resolutions[i].height == Screen.currentResolution.height)
             {
                 currentResolution = i;
             }
@@ -98,14 +95,11 @@ public class GraphicsSettings : MonoBehaviour
 
     void LoadSettings()
     {
-        displayDropdown.value =
-            PlayerPrefs.GetInt("Display", 0);
+        displayDropdown.value = PlayerPrefs.GetInt("Display", 0);
 
-        qualityDropdown.value =
-            PlayerPrefs.GetInt("Quality", QualitySettings.GetQualityLevel());
+        qualityDropdown.value = PlayerPrefs.GetInt("Quality", QualitySettings.GetQualityLevel());
 
-        vsyncDropdown.value =
-            PlayerPrefs.GetInt("VSync", QualitySettings.vSyncCount);
+        vsyncDropdown.value = PlayerPrefs.GetInt("VSync", QualitySettings.vSyncCount);
 
         SetDisplayMode();
         SetQuality();

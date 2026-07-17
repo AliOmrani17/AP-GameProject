@@ -29,6 +29,9 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     [Header("Elevation System")]
     public int currentFloor = 1;
 
+    [Header("Health Bar")]
+    [SerializeField] private Transform healthBarFill;
+
     public Vector2 LastLookDirection { get; set; }
 
     protected Transform currentTarget;
@@ -45,6 +48,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     protected virtual void Start()
     {
         currentHealth = maxHealth;
+        UpdateHealthBar();
     }
 
     protected virtual void Update()
@@ -66,6 +70,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     {
         if (isDead) return;
         currentHealth -= damageAmount;
+        UpdateHealthBar();
 
         if (currentHealth <= 0)
             StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
@@ -82,6 +87,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     {
         if (isDead) return;
         currentHealth -= damageAmount;
+        UpdateHealthBar();
 
         if (currentHealth <= 0)
             StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
@@ -121,5 +127,12 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRadius);
+    }
+    protected void UpdateHealthBar()
+    {
+        if (healthBarFill == null) return;
+
+        float percent = (float)currentHealth / maxHealth;
+        healthBarFill.localScale = new Vector3(percent, 1f, 1f);
     }
 }

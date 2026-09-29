@@ -17,7 +17,7 @@ public class BossUIManager : MonoBehaviour
     }
     private void Update()
     {
-        if (boss != null && uiPanel.activeSelf)
+        if (boss != null && uiPanel != null && uiPanel.activeSelf)
         {
             targetFill = (float)boss.currentHealth / boss.maxHealth;
 

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 
 public class MapChanger : MonoBehaviour
@@ -60,19 +60,25 @@ public class MapChanger : MonoBehaviour
             player.gameObject.layer = LayerMask.NameToLayer("Player");
         }
 
-        for (int i = 0; i < objectsToDeactivate.Length; i++)
+        if (objectsToDeactivate != null)
         {
-            if (objectsToDeactivate[i] != null)
+            for (int i = 0; i < objectsToDeactivate.Length; i++)
             {
-                objectsToDeactivate[i].SetActive(false);
+                if (objectsToDeactivate[i] != null)
+                {
+                    objectsToDeactivate[i].SetActive(false);
+                }
             }
         }
 
-        for (int i = 0; i < objectsToActivate.Length; i++)
+        if (objectsToActivate != null)
         {
-            if (objectsToActivate[i] != null)
+            for (int i = 0; i < objectsToActivate.Length; i++)
             {
-                objectsToActivate[i].SetActive(true);
+                if (objectsToActivate[i] != null)
+                {
+                    objectsToActivate[i].SetActive(true);
+                }
             }
         }
 

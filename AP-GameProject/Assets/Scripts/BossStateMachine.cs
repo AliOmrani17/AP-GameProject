@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -304,7 +304,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
     {
         yield return new WaitForSeconds(2.5f);
 
-        GameOverManager manager = FindObjectOfType<GameOverManager>();
+        GameOverManager manager = Object.FindAnyObjectByType<GameOverManager>();
         if (manager != null)
         {
             manager.ShowWinMenu();

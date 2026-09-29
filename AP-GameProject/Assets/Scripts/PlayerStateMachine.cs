@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -180,15 +180,25 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (currentHealth <= 0)
         {
             isDead = true;
+            currentHealth = 0;
             Rb.linearVelocity = Vector2.zero;
             Anim.Play("Death");
+
+            Collider2D col = GetComponent<Collider2D>();
+            if (col != null) col.enabled = false;
 
             if (ActivePlayers.Contains(this))
             {
                 ActivePlayers.Remove(this);
             }
-            FindObjectOfType<GameOverManager>()?.ShowGameOverMenu();
+            StartCoroutine(GameOverRoutine());
         }
+    }
+
+    private IEnumerator GameOverRoutine()
+    {
+        yield return new WaitForSeconds(1.2f);
+        Object.FindAnyObjectByType<GameOverManager>()?.ShowGameOverMenu();
     }
 
     public void Heal(int amount)

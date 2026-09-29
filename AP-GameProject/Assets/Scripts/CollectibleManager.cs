@@ -13,6 +13,8 @@ public class CollectibleManager : MonoBehaviour
 
     public bool AddItem(ItemData item)
     {
+        if (item == null) return false;
+
         if (item.stackable)
         {
             foreach (var slot in collectedItems)
@@ -22,7 +24,7 @@ public class CollectibleManager : MonoBehaviour
                     if (slot.amount < item.maxStack)
                     {
                         slot.amount++;
-                        ui.Refresh();
+                        if (ui != null) ui.Refresh();
                         return true;
                     }
                 }
@@ -33,7 +35,7 @@ public class CollectibleManager : MonoBehaviour
 
         collectedItems.Add(new InventorySlot(item));
 
-        ui.Refresh();
+        if (ui != null) ui.Refresh();
 
         return true;
     }
@@ -62,7 +64,7 @@ public class CollectibleManager : MonoBehaviour
                     collectedItems.Remove(slot);
                 }
 
-                ui.Refresh();
+                if (ui != null) ui.Refresh();
                 return;
             }
         }
@@ -72,7 +74,7 @@ public class CollectibleManager : MonoBehaviour
         if (index >= 0 && index < collectedItems.Count)
         {
             selectedSlot = index;
-            ui.UpdateSelection(selectedSlot);
+            if (ui != null) ui.UpdateSelection(selectedSlot);
         }
     }
 
@@ -90,8 +92,11 @@ public class CollectibleManager : MonoBehaviour
         if (selectedSlot >= collectedItems.Count)
             selectedSlot = collectedItems.Count - 1;
 
-        ui.Refresh();
-        ui.UpdateSelection(selectedSlot);
+        if (ui != null)
+        {
+            ui.Refresh();
+            ui.UpdateSelection(selectedSlot);
+        }
     }
     public ItemData GetSelectedItem()
     {

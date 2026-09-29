@@ -11,7 +11,16 @@ public class DoorLevel1 : MonoBehaviour, Interactable
     [Header("Events")]
     public List<CutsceneEvent> openDoorEvents;
 
-    private bool isOpened = false;
+    public bool isOpened = false;
+
+    public void SetOpenedDirectly()
+    {
+        isOpened = true;
+        if (doorCollider != null)
+        {
+            doorCollider.enabled = false;
+        }
+    }
 
     public bool Interact(ItemData item)
     {
@@ -19,12 +28,7 @@ public class DoorLevel1 : MonoBehaviour, Interactable
 
         if (item != null && item.itemName == requiredKeyName)
         {
-            isOpened = true;
-
-            if (doorCollider != null)
-            {
-                doorCollider.enabled = false;
-            }
+            SetOpenedDirectly();
 
             if (CutsceneManager.Instance != null && openDoorEvents != null && openDoorEvents.Count > 0)
             {

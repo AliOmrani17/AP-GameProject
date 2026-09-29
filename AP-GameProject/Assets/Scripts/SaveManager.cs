@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
@@ -69,11 +69,13 @@ public class SaveManager : MonoBehaviour
         LoadGame();
     }
 
+    private Coroutine notificationCoroutine;
+
     public void SaveGame()
     {
         GameSaveData data = new GameSaveData();
 
-        PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
+        PlayerStateMachine[] players = Object.FindObjectsByType<PlayerStateMachine>();
         foreach (var player in players)
         {
             SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
@@ -84,6 +86,7 @@ public class SaveManager : MonoBehaviour
                 data.knightHealth = player.currentHealth;
                 data.knightWeaponUnlocked = player.isWeaponUnlocked;
                 data.knightLayer = player.gameObject.layer;
+                data.knightFloor = player.currentFloor;
                 if (sr != null) data.knightSortingLayer = sr.sortingLayerName;
             }
             else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
@@ -92,6 +95,7 @@ public class SaveManager : MonoBehaviour
                 data.archerHealth = player.currentHealth;
                 data.archerWeaponUnlocked = player.isWeaponUnlocked;
                 data.archerLayer = player.gameObject.layer;
+                data.archerFloor = player.currentFloor;
                 if (sr != null) data.archerSortingLayer = sr.sortingLayerName;
             }
         }
@@ -121,6 +125,12 @@ public class SaveManager : MonoBehaviour
         data.destroyedItems = new List<string>(runtimeDestroyedItems);
         data.isMap2Active = this.isMap2Active;
 
+        DoorLevel1 door = Object.FindAnyObjectByType<DoorLevel1>();
+        if (door != null)
+        {
+            data.isDoorOpened = door.isOpened;
+        }
+
         if (boss != null)
         {
             data.bossPosition = boss.transform.position;
@@ -129,17 +139,20 @@ public class SaveManager : MonoBehaviour
             data.isBossDead = boss.currentHealth <= 0;
         }
 
-        for (int i = 0; i < enemiesToSave.Length; i++)
+        if (enemiesToSave != null)
         {
-            if (enemiesToSave[i] == null) continue;
+            for (int i = 0; i < enemiesToSave.Length; i++)
+            {
+                if (enemiesToSave[i] == null) continue;
 
-            SavedEnemy eData = new SavedEnemy();
-            eData.enemyID = "EnemyIndex_" + i;
-            eData.position = enemiesToSave[i].transform.position;
-            eData.health = enemiesToSave[i].currentHealth;
-            eData.isDead = enemiesToSave[i].isDead;
+                SavedEnemy eData = new SavedEnemy();
+                eData.enemyID = "EnemyIndex_" + i;
+                eData.position = enemiesToSave[i].transform.position;
+                eData.health = enemiesToSave[i].currentHealth;
+                eData.isDead = enemiesToSave[i].isDead;
 
-            data.savedEnemies.Add(eData);
+                data.savedEnemies.Add(eData);
+            }
         }
 
         string json = JsonUtility.ToJson(data, true);
@@ -147,8 +160,8 @@ public class SaveManager : MonoBehaviour
 
         if (saveNotificationPanel != null)
         {
-            StopAllCoroutines();
-            StartCoroutine(ShowNotificationRoutine());
+            if (notificationCoroutine != null) StopCoroutine(notificationCoroutine);
+            notificationCoroutine = StartCoroutine(ShowNotificationRoutine());
         }
     }
 
@@ -159,7 +172,7 @@ public class SaveManager : MonoBehaviour
             string json = File.ReadAllText(saveFilePath);
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
 
-            PlayerStateMachine[] players = FindObjectsOfType<PlayerStateMachine>();
+            PlayerStateMachine[] players = Object.FindObjectsByType<PlayerStateMachine>();
             foreach (var player in players)
             {
                 SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
@@ -171,6 +184,7 @@ public class SaveManager : MonoBehaviour
                     if (data.knightWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.knightLayer;
+                    if (data.knightFloor > 0) player.currentFloor = data.knightFloor;
                     if (sr != null && !string.IsNullOrEmpty(data.knightSortingLayer))
                     {
                         sr.sortingLayerName = data.knightSortingLayer;
@@ -183,6 +197,7 @@ public class SaveManager : MonoBehaviour
                     if (data.archerWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.archerLayer;
+                    if (data.archerFloor > 0) player.currentFloor = data.archerFloor;
                     if (sr != null && !string.IsNullOrEmpty(data.archerSortingLayer))
                     {
                         sr.sortingLayerName = data.archerSortingLayer;
@@ -196,7 +211,7 @@ public class SaveManager : MonoBehaviour
             if (data.destroyedItems != null)
             {
                 runtimeDestroyedItems = data.destroyedItems;
-                Collectible[] allCollectiblesInScene = FindObjectsOfType<Collectible>();
+                Collectible[] allCollectiblesInScene = Object.FindObjectsByType<Collectible>();
                 foreach (var col in allCollectiblesInScene)
                 {
                     if (runtimeDestroyedItems.Contains(col.GetItemID()))
@@ -225,11 +240,22 @@ public class SaveManager : MonoBehaviour
                 }
             }
 
+            DoorLevel1 door = Object.FindAnyObjectByType<DoorLevel1>();
+            if (door != null && data.isDoorOpened)
+            {
+                door.SetOpenedDirectly();
+            }
+
             if (boss != null)
             {
                 if (data.isBossDead)
                 {
                     boss.gameObject.SetActive(false);
+                    BossFightStarter starter = Object.FindAnyObjectByType<BossFightStarter>();
+                    if (starter != null)
+                    {
+                        starter.gameObject.SetActive(false);
+                    }
                 }
                 else if (data.bossHealth > 0 && data.bossHealth < boss.maxHealth)
                 {
@@ -239,23 +265,26 @@ public class SaveManager : MonoBehaviour
                 }
             }
 
-            for (int i = 0; i < enemiesToSave.Length; i++)
+            if (enemiesToSave != null)
             {
-                if (enemiesToSave[i] == null) continue;
-
-                SavedEnemy savedEnemyData = data.savedEnemies.Find(e => e.enemyID == "EnemyIndex_" + i);
-
-                if (savedEnemyData != null)
+                for (int i = 0; i < enemiesToSave.Length; i++)
                 {
-                    if (savedEnemyData.isDead)
+                    if (enemiesToSave[i] == null) continue;
+
+                    SavedEnemy savedEnemyData = data.savedEnemies.Find(e => e.enemyID == "EnemyIndex_" + i);
+
+                    if (savedEnemyData != null)
                     {
-                        enemiesToSave[i].gameObject.SetActive(false);
-                    }
-                    else
-                    {
-                        enemiesToSave[i].transform.position = savedEnemyData.position;
-                        enemiesToSave[i].currentHealth = savedEnemyData.health;
-                        enemiesToSave[i].isDead = false;
+                        if (savedEnemyData.isDead)
+                        {
+                            enemiesToSave[i].gameObject.SetActive(false);
+                        }
+                        else
+                        {
+                            enemiesToSave[i].transform.position = savedEnemyData.position;
+                            enemiesToSave[i].currentHealth = savedEnemyData.health;
+                            enemiesToSave[i].isDead = false;
+                        }
                     }
                 }
             }

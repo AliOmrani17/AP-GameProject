@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class RangedEnemyBase : EnemyBase
 {
@@ -61,20 +61,19 @@ public class RangedEnemyBase : EnemyBase
 
     private void FindClosestActivePlayerGlobal()
     {
-        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
         float minDistance = Mathf.Infinity;
         Transform closest = null;
 
-        foreach (GameObject p in players)
+        foreach (PlayerStateMachine psm in PlayerStateMachine.ActivePlayers)
         {
-            PlayerStateMachine psm = p.GetComponent<PlayerStateMachine>();
-            if (psm != null && psm.isDead) continue;
+            if (psm == null || psm.isDead) continue;
+            if (psm.currentFloor != this.currentFloor) continue;
 
-            float dist = Vector2.Distance(transform.position, p.transform.position);
+            float dist = Vector2.Distance(transform.position, psm.transform.position);
             if (dist < minDistance)
             {
                 minDistance = dist;
-                closest = p.transform; 
+                closest = psm.transform;
             }
         }
 

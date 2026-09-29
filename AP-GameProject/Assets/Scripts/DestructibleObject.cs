@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 
 [RequireComponent(typeof(SpriteRenderer))]
@@ -75,7 +75,7 @@ public class DestructibleObject : MonoBehaviour, IDamageable
 
         if (col != null)
         {
-            col.isTrigger = true;
+            col.enabled = false;
         }
     }
 }

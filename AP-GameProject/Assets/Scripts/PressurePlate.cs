@@ -22,7 +22,7 @@ public class PressurePlate : MonoBehaviour
     {
         if (other.CompareTag("Player") || other.CompareTag("box"))
         {
-            objectsOnPlate--;
+            objectsOnPlate = Mathf.Max(0, objectsOnPlate - 1);
             if (objectsOnPlate == 0)
                 onReleased.Invoke();
         }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -22,6 +22,16 @@ public class BossFightStarter : MonoBehaviour
 
     private void Start()
     {
+        if (boss != null && (boss.currentHealth <= 0 || !boss.gameObject.activeSelf))
+        {
+            if (SaveManager.Instance != null && boss.currentHealth <= 0)
+            {
+                hasPlayed = true;
+                gameObject.SetActive(false);
+                return;
+            }
+        }
+
         if (bossParent != null)
         {
             bossParent.SetActive(false);

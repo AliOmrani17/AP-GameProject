@@ -14,7 +14,7 @@ public class ToggleWallAnim : MonoBehaviour
 
     public void SetOpen(bool open)
     {
-        animator.SetBool("IsOpen", open);
-        audioSource.PlayOneShot(openSound);
+        if (animator != null) animator.SetBool("IsOpen", open);
+        if (audioSource != null && openSound != null) audioSource.PlayOneShot(openSound);
     }
 }

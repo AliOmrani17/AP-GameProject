@@ -25,6 +25,7 @@ public class GameSaveData
     public bool knightWeaponUnlocked;
     public int knightLayer;
     public string knightSortingLayer;
+    public int knightFloor = 1;
     public List<SavedItem> knightItems = new List<SavedItem>();
 
     public Vector3 archerPosition;
@@ -32,11 +33,13 @@ public class GameSaveData
     public bool archerWeaponUnlocked;
     public int archerLayer;
     public string archerSortingLayer;
+    public int archerFloor = 1;
     public List<SavedItem> archerItems = new List<SavedItem>();
 
     public List<string> destroyedItems = new List<string>();
 
     public bool isMap2Active;
+    public bool isDoorOpened;
 
     public Vector3 bossPosition;
     public int bossHealth;

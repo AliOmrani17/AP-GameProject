@@ -11,14 +11,21 @@ public class SoundSettings : MonoBehaviour
     {
         float volume = PlayerPrefs.GetFloat("Volume", 1f);
 
-        volumeSlider.value = volume;
+        if (volumeSlider != null)
+        {
+            volumeSlider.value = volume;
+        }
 
         SetVolume(volume);
     }
 
     public void SetVolume(float value)
     {
-        mixer.SetFloat("MasterVolume", Mathf.Log10(value) * 20);
+        if (mixer != null)
+        {
+            float db = value > 0.0001f ? Mathf.Log10(value) * 20f : -80f;
+            mixer.SetFloat("MasterVolume", db);
+        }
 
         PlayerPrefs.SetFloat("Volume", value);
     }

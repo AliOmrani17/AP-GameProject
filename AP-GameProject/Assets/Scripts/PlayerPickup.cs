@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerPickup : MonoBehaviour
 {
@@ -15,7 +15,8 @@ public class PlayerPickup : MonoBehaviour
         }
 
         Collectible collectible = other.GetComponent<Collectible>();
-        if (collectible == null) return;
+        if (collectible == null || collectible.item == null) return;
+        if (player == null || collectibleManager == null) return;
 
         string itemName = collectible.item.itemName;
 

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class PlayerRangedAttackState : PlayerBaseState
 {
@@ -16,7 +16,7 @@ public class PlayerRangedAttackState : PlayerBaseState
     {
         player.Rb.linearVelocity = Vector2.zero;
         player.Anim.Play("Attack");
-        attackTimer = player.attackDuration;
+        attackTimer = Mathf.Max(player.attackDuration, player.shootDelay + 0.1f);
         hasShot = false;
         hasPlayedSound = false;
     }

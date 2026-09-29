@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Unity.Cinemachine;
@@ -67,6 +67,7 @@ public class CutsceneManager : MonoBehaviour
     private bool isWaitingForMovement = false;
     private bool isSplitCutscene = false;
     private Coroutine panelFadeCoroutine;
+    private Coroutine typeTextCoroutine;
 
     private void Awake()
     {
@@ -94,7 +95,8 @@ public class CutsceneManager : MonoBehaviour
 
             if (isAnimatingText)
             {
-                StopAllCoroutines();
+                if (typeTextCoroutine != null) StopCoroutine(typeTextCoroutine);
+                typeTextCoroutine = null;
                 ShowAllCharacters();
                 isAnimatingText = false;
             }
@@ -193,12 +195,12 @@ public class CutsceneManager : MonoBehaviour
         string currentName = "";
         Sprite currentPortrait = null;
 
-        if (evt.speakerType == SpeakerType.Knight)
+        if (evt.speakerType == SpeakerType.Knight && knightProfile != null)
         {
             currentName = isPersianLanguage ? knightProfile.namePersian : knightProfile.nameEnglish;
             currentPortrait = knightProfile.portrait;
         }
-        else if (evt.speakerType == SpeakerType.Archer)
+        else if (evt.speakerType == SpeakerType.Archer && archerProfile != null)
         {
             currentName = isPersianLanguage ? archerProfile.namePersian : archerProfile.nameEnglish;
             currentPortrait = archerProfile.portrait;
@@ -250,7 +252,8 @@ public class CutsceneManager : MonoBehaviour
             activePortraitImage.sprite = currentPortrait;
         }
 
-        StartCoroutine(TypeText(currentText));
+        if (typeTextCoroutine != null) StopCoroutine(typeTextCoroutine);
+        typeTextCoroutine = StartCoroutine(TypeText(currentText));
     }
 
     private IEnumerator TypeText(string text)

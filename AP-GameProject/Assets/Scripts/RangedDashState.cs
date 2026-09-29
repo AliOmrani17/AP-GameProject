@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class RangedDashState : EnemyState
 {
@@ -27,11 +27,15 @@ public class RangedDashState : EnemyState
         trail = enemy.GetComponent<TrailRenderer>();
         if (trail != null) trail.emitting = true;
 
-        enemy.Rb.linearVelocity = Vector2.right * rangedEnemy.dashSpeed;
+        Transform target = enemy.GetTarget();
+        Vector2 dashDir = target != null ? ((Vector2)enemy.transform.position - (Vector2)target.position).normalized : Vector2.right;
+        if (dashDir == Vector2.zero) dashDir = Vector2.right;
 
-        enemy.LastLookDirection = Vector2.right;
-        enemy.Anim.SetFloat("MoveX", 1f);
-        enemy.Anim.SetFloat("MoveY", 0f);
+        enemy.Rb.linearVelocity = dashDir * rangedEnemy.dashSpeed;
+
+        enemy.LastLookDirection = dashDir;
+        enemy.Anim.SetFloat("MoveX", dashDir.x);
+        enemy.Anim.SetFloat("MoveY", dashDir.y);
     }
 
     public override void Update()

@@ -4,12 +4,13 @@ using UnityEngine;
 public class PlayerKnightChargeState : PlayerBaseState
 {
     private Vector2 chargeDirection;
-    private float chargeDuration = 0.55f;
-    private float chargeSpeed = 12f;
+    private float chargeDuration;
+    private float chargeSpeed;
     private float timer;
+
     private float frameTimer;
-    private int currentFrameIndex;
-    private float frameDuration;
+    private int currentFrameIndex = 0;
+    private const float FRAME_RATE = 0.075f; // سرعت تغییر فریم‌ها برای لوپ روان دویدن با سپر
 
     private Sprite[] downFrames;
     private Sprite[] upFrames;
@@ -22,7 +23,6 @@ public class PlayerKnightChargeState : PlayerBaseState
     public PlayerKnightChargeState(PlayerStateMachine stateMachine) : base(stateMachine)
     {
         LoadChargeSprites();
-        frameDuration = chargeDuration / 10f;
     }
 
     private void LoadChargeSprites()
@@ -39,7 +39,7 @@ public class PlayerKnightChargeState : PlayerBaseState
             leftFrames[i] = Resources.Load<Sprite>($"Knight_Charge/charge_left_{i}");
             rightFrames[i] = Resources.Load<Sprite>($"Knight_Charge/charge_right_{i}");
 
-            // فالبک بارگذاری مستقیم از فایل در صورت لزوم
+            // بارگذاری مستقیم از فایل در صورت نیاز
             if (downFrames[i] == null) downFrames[i] = LoadSpriteDirect($"Character/Knight_Charge/charge_down_{i}.png");
             if (upFrames[i] == null) upFrames[i] = LoadSpriteDirect($"Character/Knight_Charge/charge_up_{i}.png");
             if (leftFrames[i] == null) leftFrames[i] = LoadSpriteDirect($"Character/Knight_Charge/charge_left_{i}.png");
@@ -65,14 +65,20 @@ public class PlayerKnightChargeState : PlayerBaseState
 
     public override void Enter()
     {
+        stateMachine.isCharging = true;
         stateMachine.isInvulnerable = true;
         hitTargets.Clear();
+
+        // دریافت زمان شارژ و سرعت از تنظیمات اینسپکتور (پیش‌فرض ۱.۵ ثانیه)
+        chargeDuration = stateMachine.knightChargeDuration > 0 ? stateMachine.knightChargeDuration : 1.5f;
+        chargeSpeed = stateMachine.knightChargeSpeed > 0 ? stateMachine.knightChargeSpeed : 9.5f;
+
         timer = chargeDuration;
         frameTimer = 0f;
         currentFrameIndex = 0;
         trailTimer = 0f;
 
-        // جهت شارژ سلحشور بر اساس آخرین جهت حرکت شوالیه
+        // جهت شارژ بر اساس آخرین جهت نگاه/حرکت شوالیه
         if (stateMachine.LastMovedDirection != Vector2.zero)
         {
             chargeDirection = stateMachine.LastMovedDirection.normalized;
@@ -82,13 +88,19 @@ public class PlayerKnightChargeState : PlayerBaseState
             chargeDirection = Vector2.down;
         }
 
-        // قفل کردن انیماتور برای نمایش فریم‌های انیمیشن دویدن با سپر
+        // غیرفعال کردن انیماتور برای کنترل دقیق فریم‌های دویدن با سپر
         if (stateMachine.Anim != null)
         {
             stateMachine.Anim.enabled = false;
         }
 
-        // لرزش دوربین هنگام شروع شارژ خشن
+        // اعمال سرعت اولیه به فیزیک
+        if (stateMachine.Rb != null)
+        {
+            stateMachine.Rb.linearVelocity = chargeDirection * chargeSpeed;
+        }
+
+        // لرزش دوربین و صدای ضربه
         if (DynamicSplitScreen.Instance != null)
         {
             DynamicSplitScreen.Instance.ShakeCameraForPlayer(stateMachine.playerType);
@@ -108,13 +120,15 @@ public class PlayerKnightChargeState : PlayerBaseState
         timer -= Time.deltaTime;
         frameTimer += Time.deltaTime;
 
-        if (frameTimer >= frameDuration)
+        // انیمیشن ۱۰ فریم به صورت لوپ روان تا پایان مدت زمان شارژ می‌چرخد
+        if (frameTimer >= FRAME_RATE)
         {
-            frameTimer -= frameDuration;
-            currentFrameIndex = Mathf.Min(currentFrameIndex + 1, 9);
+            frameTimer -= FRAME_RATE;
+            currentFrameIndex = (currentFrameIndex + 1) % 10;
             UpdateChargeVisual();
         }
 
+        // پایان مدت شارژ
         if (timer <= 0f)
         {
             if (stateMachine.MoveInput != Vector2.zero)
@@ -130,11 +144,12 @@ public class PlayerKnightChargeState : PlayerBaseState
 
     public override void FixedUpdate()
     {
-        // حرکت رو به جلو با سرعت بالا
+        // حرکت روبه جلو با سرعت بالا در فیزیک
         Vector2 nextPos = stateMachine.Rb.position + chargeDirection * (chargeSpeed * Time.fixedDeltaTime);
         stateMachine.Rb.MovePosition(nextPos);
+        stateMachine.Rb.linearVelocity = chargeDirection * chargeSpeed;
 
-        // تولید سایه‌های حرکتی (Ghost Trail) مداوم
+        // تولید مداوم سایه حرکتی (Ghost Trail)
         trailTimer += Time.fixedDeltaTime;
         if (trailTimer >= 0.04f)
         {
@@ -147,7 +162,7 @@ public class PlayerKnightChargeState : PlayerBaseState
 
     private void CheckChargeCollision()
     {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(stateMachine.transform.position, 1.25f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(stateMachine.transform.position, 1.35f);
         foreach (var h in hits)
         {
             if (h.gameObject == stateMachine.gameObject) continue;
@@ -157,9 +172,9 @@ public class PlayerKnightChargeState : PlayerBaseState
             {
                 hitTargets.Add(enemy);
 
-                // محاسبه دمیج طبق قانون درخواستی:
-                // اگر اچ‌پی کمتر یا مساوی نصف مکس‌اچ‌پی باشد (مثل ۴۰ از ۱۰۰) -> در جا می‌میرد
-                // در غیر اینصورت، نصف اچ‌پی فعلی‌اش کسر می‌شود
+                // محاسبه دمیج طبق قانون:
+                // اگر دشمن نصف یا کمتر از نصف جون داشته باشد (مثلاً ۴۰ از ۱۰۰) -> در جا می‌میرد
+                // در غیر اینصورت نصف اچ‌پی فعلی‌اش کسر می‌شود
                 int damageAmount;
                 if (enemy.currentHealth <= enemy.maxHealth / 2)
                 {
@@ -170,9 +185,9 @@ public class PlayerKnightChargeState : PlayerBaseState
                     damageAmount = Mathf.CeilToInt(enemy.currentHealth * 0.5f);
                 }
 
-                // پرتاب شدید رو به عقب (ناک‌بک قوی) و ۱ ثانیه سرگیجه
+                // پرتاب زیاد رو به عقب (ناک‌بک شدید) و ۱ ثانیه سرگیجه
                 Vector2 knockbackDir = chargeDirection;
-                Vector2 knockbackVelocity = knockbackDir * 11.5f;
+                Vector2 knockbackVelocity = knockbackDir * 12.5f;
 
                 enemy.ApplyHeavyChargeHit(damageAmount, knockbackVelocity, 1.0f);
 
@@ -217,6 +232,7 @@ public class PlayerKnightChargeState : PlayerBaseState
 
     public override void Exit()
     {
+        stateMachine.isCharging = false;
         stateMachine.isInvulnerable = false;
         stateMachine.Rb.linearVelocity = Vector2.zero;
 

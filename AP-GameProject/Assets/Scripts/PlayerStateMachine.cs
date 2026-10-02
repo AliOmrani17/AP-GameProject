@@ -80,10 +80,17 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     public PlayerCutsceneState CutsceneState { get; private set; }
     public PlayerKnightChargeState KnightChargeState { get; private set; }
 
-    [Header("Stamina System")]
+    [Header("Stamina System (Abstract)")]
     public float maxStamina = 100f;
     public float currentStamina = 100f;
-    public float staminaRegenRate = 22f; // بازسازی تدریجی در ثانیه
+    public float knightStaminaRegenRate = 8.5f; // شوالیه دیرتر پر می‌شود (حدود ۱۲ ثانیه)
+    public float archerStaminaRegenRate = 14f; // آرچر سریع‌تر از شوالیه پر می‌شود (حدود ۷ ثانیه)
+    public float CurrentStaminaRegenRate => playerType == PlayerType.Knight ? knightStaminaRegenRate : archerStaminaRegenRate;
+
+    [Header("Knight Charge Ability")]
+    public float knightChargeDuration = 1.5f; // قابل تنظیم در اینسپکتور (پیش‌فرض ۱.۵ ثانیه)
+    public float knightChargeSpeed = 9.5f; // سرعت دویدن رو به جلو
+    [HideInInspector] public bool isCharging = false;
 
     [Header("Shield Defense")]
     [HideInInspector] public bool isShielding = false;
@@ -189,11 +196,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (isDead) return;
 
         // بازسازی تدریجی نوار استامینا در شرایط عادی
-        if (!isDashing && currentState != KnightChargeState && currentState != CutsceneState)
+        if (!isDashing && !isCharging && currentState != KnightChargeState && currentState != CutsceneState)
         {
             if (currentStamina < maxStamina)
             {
-                currentStamina = Mathf.Min(maxStamina, currentStamina + staminaRegenRate * Time.deltaTime);
+                currentStamina = Mathf.Min(maxStamina, currentStamina + CurrentStaminaRegenRate * Time.deltaTime);
             }
         }
 
@@ -314,7 +321,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (playerType == PlayerType.Knight)
         {
             MoveInput = knightInput.Move.ReadValue<Vector2>();
-            if (!isDashing && !isShielding)
+            if (!isDashing && !isShielding && !isCharging)
             {
                 AttackInput = isWeaponUnlocked && knightInput.Attack.WasPressedThisFrame();
                 dashPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.Q));
@@ -322,7 +329,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             }
 
             // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E)
-            if (Input.GetKey(KeyCode.E) && !isDashing && currentState != AttackState && currentState != CutsceneState)
+            if (Input.GetKey(KeyCode.E) && !isDashing && !isCharging && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
             {
                 if (currentState != ShieldState && ShieldState != null)
                 {
@@ -344,13 +351,13 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (MoveInput != Vector2.zero)
         {
             MoveInput = MoveInput.normalized;
-            if (!isDashing)
+            if (!isDashing && !isCharging)
             {
                 LastMovedDirection = MoveInput;
             }
         }
 
-        if (dashPressed && canDash && !isDashing && currentState != AttackState && Time.time >= lastDashTime + CurrentDashCooldown)
+        if (dashPressed && canDash && !isDashing && !isCharging && currentState != AttackState && currentState != KnightChargeState && Time.time >= lastDashTime + CurrentDashCooldown)
         {
             // مصرف یک چهارم (۲۵ واحد) از نوار استامینا در هر دش
             if (currentStamina >= 25f)

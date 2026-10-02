@@ -113419,6 +113419,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 22100000, guid: 45815c58d6e326441b6fe6dbbe0a8f5c,
         type: 2}
+    - target: {fileID: 933285212496397655, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
+      propertyPath: knightChargeSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 933285212496397655, guid: 5009fbd389659444598d23b6621f2bef,
+        type: 3}
+      propertyPath: knightChargeDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1564500168366286051, guid: 5009fbd389659444598d23b6621f2bef,
         type: 3}
       propertyPath: player
@@ -406350,6 +406360,7 @@ MonoBehaviour:
     characterToAnimate: {fileID: 2055102312608433163}
     animationStateName: Door
     waitTimeAfterAnimation: 0
+  isOpened: 0
 --- !u!61 &1584599484
 BoxCollider2D:
   m_ObjectHideFlags: 0

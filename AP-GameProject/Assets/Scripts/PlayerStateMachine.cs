@@ -70,6 +70,12 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     [HideInInspector] public bool isMultiShotActive = false;
     private float lastSpecialTime = -100f;
 
+    [Header("Archer Mouse Aim & Special Abilities")]
+    public float[] archerTripleShotAngles = new float[] { -30f, 0f, 30f }; // زوایای شلیک سه تیر همزمان (قابل تنظیم در اینسپکتور)
+    public float rightClickHoldThreshold = 0.35f; // آستانه زمانی تمایز تک‌کلیک و نگه داشتن کلیک راست
+    [HideInInspector] public bool isRightClickHolding = false;
+    private float rightClickDownTime = -100f;
+
     [Header("State System")]
     private PlayerBaseState currentState;
     public PlayerIdleState IdleState { get; private set; }
@@ -116,7 +122,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
     [Header("Ranged Attack Settings")]
     public Transform arrowSpawnPoint;
-    public float shootDelay = 0.9f;
+    public float shootDelay = 0.77f;
 
     [Header("Visual Effects")]
     [SerializeField] private SpriteRenderer characterSprite;
@@ -220,6 +226,74 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         currentState?.Exit();
         currentState = newState;
         currentState.Enter();
+    }
+
+    public Vector3 GetMouseWorldPosition()
+    {
+        Camera targetCam = null;
+        if (DynamicSplitScreen.Instance != null)
+        {
+            if (DynamicSplitScreen.Instance.IsCurrentlySplit)
+            {
+                if (playerType == PlayerType.Archer && DynamicSplitScreen.Instance.camArcher != null && DynamicSplitScreen.Instance.camArcher.enabled)
+                {
+                    targetCam = DynamicSplitScreen.Instance.camArcher;
+                }
+                else if (DynamicSplitScreen.Instance.camKnight != null && DynamicSplitScreen.Instance.camKnight.enabled)
+                {
+                    targetCam = DynamicSplitScreen.Instance.camKnight;
+                }
+            }
+            else
+            {
+                if (DynamicSplitScreen.Instance.camKnight != null && DynamicSplitScreen.Instance.camKnight.enabled)
+                {
+                    targetCam = DynamicSplitScreen.Instance.camKnight;
+                }
+            }
+        }
+
+        if (targetCam == null)
+        {
+            targetCam = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();
+        }
+
+        if (targetCam != null)
+        {
+            Vector3 mouseScreen = Input.mousePosition;
+            mouseScreen.z = Mathf.Abs(targetCam.transform.position.z - transform.position.z);
+            Vector3 mouseWorld = targetCam.ScreenToWorldPoint(mouseScreen);
+            mouseWorld.z = transform.position.z;
+            return mouseWorld;
+        }
+
+        return transform.position + (Vector3)LastMovedDirection;
+    }
+
+    public Vector2 GetMouseAimDirection(Vector3? customOrigin = null)
+    {
+        Vector3 originPos;
+        if (customOrigin.HasValue)
+        {
+            originPos = customOrigin.Value;
+        }
+        else if (arrowSpawnPoint != null)
+        {
+            originPos = arrowSpawnPoint.position;
+        }
+        else
+        {
+            originPos = transform.position + Vector3.up * 0.6f;
+        }
+
+        Vector3 mouseWorld = GetMouseWorldPosition();
+        Vector2 aimDir = ((Vector2)mouseWorld - (Vector2)originPos).normalized;
+        if (aimDir.sqrMagnitude > 0.0001f)
+        {
+            return aimDir;
+        }
+
+        return LastMovedDirection != Vector2.zero ? LastMovedDirection.normalized : Vector2.down;
     }
 
     public void TakeDamage(int damageAmount)
@@ -340,18 +414,66 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         else if (playerType == PlayerType.Archer)
         {
             MoveInput = archerInput.Move.ReadValue<Vector2>();
-            if (!isDashing)
+            if (!isDashing && currentState != AttackState && currentState != CutsceneState)
             {
-                AttackInput = isWeaponUnlocked && archerInput.Attack.WasPressedThisFrame();
+                // کلیک چپ موس یا دکمه حمله: شلیک تک‌تیر دقیقاً به سمت موقعیت موس
+                bool leftClick = Input.GetMouseButtonDown(0) || archerInput.Attack.WasPressedThisFrame();
+                if (leftClick && isWeaponUnlocked)
+                {
+                    isMultiShotActive = false;
+                    Vector2 mouseAim = GetMouseAimDirection();
+                    LastMovedDirection = mouseAim;
+                    Anim.SetFloat("MoveX", mouseAim.x);
+                    Anim.SetFloat("MoveY", mouseAim.y);
+                    AttackInput = true;
+                }
+                else
+                {
+                    AttackInput = false;
+                }
+
+                // مدیریت کلیک راست موس: تک‌کلیک (شلیک ۳ تیر با ۵۰٪ استامینا) در برابر نگه داشتن (Hold)
+                if (Input.GetMouseButtonDown(1))
+                {
+                    rightClickDownTime = Time.time;
+                    isRightClickHolding = false;
+                }
+
+                if (Input.GetMouseButton(1))
+                {
+                    if (!isRightClickHolding && (Time.time - rightClickDownTime >= rightClickHoldThreshold))
+                    {
+                        isRightClickHolding = true;
+                        // حالت نگه داشتن کلیک راست برای ابیلیتی آینده رزرو شده است
+                    }
+                }
+
+                if (Input.GetMouseButtonUp(1))
+                {
+                    // اگر کاربر دکمه را سریع رها کرد (تک‌کلیک)، ابیلیتی ۳ تیر شلیک می‌شود
+                    if (!isRightClickHolding && (Time.time - rightClickDownTime < rightClickHoldThreshold))
+                    {
+                        if (isWeaponUnlocked)
+                        {
+                            PerformArcherTripleShot();
+                        }
+                    }
+                    isRightClickHolding = false;
+                }
+
                 dashPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.RightShift) || Input.GetKeyDown(KeyCode.Keypad0) || Input.GetKeyDown(KeyCode.RightControl));
                 specialPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.Keypad1) || Input.GetKeyDown(KeyCode.C));
+            }
+            else
+            {
+                AttackInput = false;
             }
         }
 
         if (MoveInput != Vector2.zero)
         {
             MoveInput = MoveInput.normalized;
-            if (!isDashing && !isCharging)
+            if (!isDashing && !isCharging && currentState != AttackState && !AttackInput)
             {
                 LastMovedDirection = MoveInput;
             }
@@ -442,11 +564,27 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         }
     }
 
+    public void PerformArcherTripleShot()
+    {
+        if (!isWeaponUnlocked || isDashing || currentState == AttackState || currentState == CutsceneState) return;
+
+        // مصرف نصف نوار استامینا (۵۰ واحد از ۱۰۰)
+        float staminaCost = maxStamina * 0.5f;
+        if (currentStamina >= staminaCost)
+        {
+            currentStamina -= staminaCost;
+            isMultiShotActive = true;
+            Vector2 mouseAim = GetMouseAimDirection();
+            LastMovedDirection = mouseAim;
+            Anim.SetFloat("MoveX", mouseAim.x);
+            Anim.SetFloat("MoveY", mouseAim.y);
+            SwitchState(AttackState);
+        }
+    }
+
     private void PerformArcherSpreadShot()
     {
-        isMultiShotActive = true;
-        TriggerSpecialFlash(new Color(0.3f, 1f, 0.5f));
-        SwitchState(AttackState);
+        PerformArcherTripleShot();
     }
 
     private void TriggerSpecialFlash(Color flashCol)

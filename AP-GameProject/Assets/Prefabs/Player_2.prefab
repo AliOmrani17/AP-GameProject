@@ -121,18 +121,18 @@ MonoBehaviour:
   isDead: 0
   baseAttackDamage: 20
   attackRadius: 0.85
-  attackDuration: 1.4
+  attackDuration: 1.05
   attackOffset: 0.55
   audioSource: {fileID: 7852692619403043063}
   swordSound: {fileID: 8300000, guid: 952947a61e5ff2746b5063afa421280d, type: 3}
   swordSoundDelay: 0.2
   bowSound: {fileID: 8300000, guid: 16d174ad4709d6d4ba9c164cbe6ceacd, type: 3}
-  bowSoundDelay: 0.68
+  bowSoundDelay: 0.44
   currentFloor: 1
   arrowPrefab: {fileID: 800296384707830303, guid: 9b4b494ac45864b41884895bb834686c,
     type: 3}
   arrowSpawnPoint: {fileID: 4676890600933800593}
-  shootDelay: 1.17
+  shootDelay: 0.77
   characterSprite: {fileID: 0}
   flashDuration: 0.15
 --- !u!61 &7570596581467939307

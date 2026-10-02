@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public abstract class EnemyBase : MonoBehaviour, IDamageable
 {
@@ -93,6 +93,18 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
             StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
         else
             StateMachine.ChangeState(new EnemyHitState(this, StateMachine, shooterPosition));
+    }
+
+    public virtual void ApplyHeavyChargeHit(int damageAmount, Vector2 knockbackVelocity, float stunDuration = 1.0f)
+    {
+        if (isDead) return;
+        currentHealth -= damageAmount;
+        UpdateHealthBar();
+
+        if (currentHealth <= 0)
+            StateMachine.ChangeState(new EnemyDeathState(this, StateMachine));
+        else
+            StateMachine.ChangeState(new EnemyStunState(this, StateMachine, stunDuration, knockbackVelocity));
     }
 
     public void FindClosestPlayer()

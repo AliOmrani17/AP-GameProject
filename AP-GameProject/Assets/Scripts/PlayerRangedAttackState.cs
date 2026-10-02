@@ -7,6 +7,8 @@ public class PlayerRangedAttackState : PlayerBaseState
     private bool hasShot;
     private bool hasPlayedSound;
 
+    private float totalDuration;
+
     public PlayerRangedAttackState(PlayerStateMachine player) : base(player)
     {
         this.player = player;
@@ -16,7 +18,8 @@ public class PlayerRangedAttackState : PlayerBaseState
     {
         player.Rb.linearVelocity = Vector2.zero;
         player.Anim.Play("Attack");
-        attackTimer = Mathf.Max(player.attackDuration, player.shootDelay + 0.1f);
+        totalDuration = Mathf.Max(player.attackDuration, player.shootDelay + 0.1f);
+        attackTimer = totalDuration;
         hasShot = false;
         hasPlayedSound = false;
     }
@@ -24,7 +27,7 @@ public class PlayerRangedAttackState : PlayerBaseState
     public override void Update()
     {
         attackTimer -= Time.deltaTime;
-        float elapsedTime = player.attackDuration - attackTimer;
+        float elapsedTime = totalDuration - attackTimer;
 
         if (!hasPlayedSound && elapsedTime >= player.bowSoundDelay)
         {
@@ -58,15 +61,32 @@ public class PlayerRangedAttackState : PlayerBaseState
             spawnPosition = player.arrowSpawnPoint.position;
         }
 
-        float angle = Mathf.Atan2(player.LastMovedDirection.y, player.LastMovedDirection.x) * Mathf.Rad2Deg;
-        Quaternion arrowRotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        float baseAngle = Mathf.Atan2(player.LastMovedDirection.y, player.LastMovedDirection.x) * Mathf.Rad2Deg;
 
-        GameObject arrowGo = Object.Instantiate(player.arrowPrefab, spawnPosition, arrowRotation);
-
-        Arrow arrowScript = arrowGo.GetComponent<Arrow>();
-        if (arrowScript != null)
+        if (player.isMultiShotActive)
         {
-            arrowScript.Setup(player.AttackDamage, player.currentFloor, player.gameObject);
+            float[] angleOffsets = new float[] { -15f, 0f, 15f };
+            foreach (float offset in angleOffsets)
+            {
+                Quaternion arrowRotation = Quaternion.AngleAxis(baseAngle + offset, Vector3.forward);
+                GameObject arrowGo = Object.Instantiate(player.arrowPrefab, spawnPosition, arrowRotation);
+                Arrow arrowScript = arrowGo.GetComponent<Arrow>();
+                if (arrowScript != null)
+                {
+                    arrowScript.Setup((int)(player.AttackDamage * 0.9f), player.currentFloor, player.gameObject);
+                }
+            }
+            player.isMultiShotActive = false;
+        }
+        else
+        {
+            Quaternion arrowRotation = Quaternion.AngleAxis(baseAngle, Vector3.forward);
+            GameObject arrowGo = Object.Instantiate(player.arrowPrefab, spawnPosition, arrowRotation);
+            Arrow arrowScript = arrowGo.GetComponent<Arrow>();
+            if (arrowScript != null)
+            {
+                arrowScript.Setup(player.AttackDamage, player.currentFloor, player.gameObject);
+            }
         }
     }
 

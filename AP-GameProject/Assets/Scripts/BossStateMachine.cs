@@ -297,6 +297,7 @@ public class BossStateMachine : MonoBehaviour, IDamageable
         if (movementCollider != null) movementCollider.enabled = false;
         if (hitboxCollider != null) hitboxCollider.enabled = false;
 
+        // PvP فعلاً غیرفعال است تا سیستم‌های اصلی به بهترین حالت برسند
         StartCoroutine(ShowWinPanelRoutine());
     }
 

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -29,6 +29,10 @@ public class Arrow : MonoBehaviour
         Destroy(gameObject, lifeTime);
     }
 
+    private Collider2D[] scanResults = new Collider2D[16];
+    private float scanTimer = 0f;
+    private const float SCAN_INTERVAL = 0.08f;
+
     void Update()
     {
         transform.Translate(Vector2.right * speed * Time.deltaTime);
@@ -38,11 +42,18 @@ public class Arrow : MonoBehaviour
 
     private void ScanBushesMidAir()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, revealRadius);
+        scanTimer -= Time.deltaTime;
+        if (scanTimer > 0) return;
+        scanTimer = SCAN_INTERVAL;
 
-        foreach (var col in colliders)
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.useTriggers = true;
+        int count = Physics2D.OverlapCircle(transform.position, revealRadius, filter, scanResults);
+
+        for (int i = 0; i < count; i++)
         {
-            if (col.CompareTag("Bush"))
+            var col = scanResults[i];
+            if (col != null && col.CompareTag("Bush"))
             {
                 SpriteRenderer bushSr = col.GetComponent<SpriteRenderer>();
 
@@ -90,6 +101,25 @@ public class Arrow : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject == shooter) return;
+
+        // Player check (prevent friendly fire in co-op, allow in PvP)
+        PlayerStateMachine hitPlayer = collision.GetComponent<PlayerStateMachine>();
+        if (hitPlayer != null)
+        {
+            if (hitPlayer.isShielding && collision.gameObject != shooter && !hitPlayer.isDead)
+            {
+                hitPlayer.DeflectArrow(transform.position);
+                Destroy(gameObject);
+                return;
+            }
+
+            if (PlayerStateMachine.IsPvPActive && collision.gameObject != shooter && !hitPlayer.isDead)
+            {
+                hitPlayer.TakeDamage(damage, shooter != null ? shooter.transform : null);
+                Destroy(gameObject);
+            }
+            return;
+        }
 
         EnemyBase enemy = collision.GetComponentInParent<EnemyBase>();
 

@@ -61,6 +61,38 @@ public class SaveManager : MonoBehaviour
         {
             DeleteSaveAndReset();
         }
+
+        // کلید دیباگ تستی برای باز شدن در و گرفتن سلاح و لباس هر دو بازیکن
+        if (Input.GetKeyDown(KeyCode.Slash) || Input.GetKeyDown(KeyCode.KeypadDivide))
+        {
+            UnlockAllAndOpenDoorDebug();
+        }
+    }
+
+    public void UnlockAllAndOpenDoorDebug()
+    {
+        Debug.Log("<color=green>[DEBUG CHEAT]</color> کلید / فشرده شد: در باز شد و اسلحه و لباس هر دو بازیکن آنلاک شد.");
+
+        // 1. باز کردن در مرحله ۱
+        DoorLevel1[] doors = Object.FindObjectsByType<DoorLevel1>();
+        foreach (var door in doors)
+        {
+            door.SetOpenedDirectly();
+        }
+
+        // 2. آنلاک کردن لباس و سلاح برای شوالیه و آرچر
+        PlayerStateMachine[] players = Object.FindObjectsByType<PlayerStateMachine>();
+        foreach (var player in players)
+        {
+            player.UnlockWeaponAndSkin();
+        }
+
+        // 3. نمایش فیدبک بصری روی صفحه
+        if (saveNotificationPanel != null)
+        {
+            if (notificationCoroutine != null) StopCoroutine(notificationCoroutine);
+            notificationCoroutine = StartCoroutine(ShowNotificationRoutine());
+        }
     }
 
     private IEnumerator DelayedLoadRoutine()
@@ -143,13 +175,21 @@ public class SaveManager : MonoBehaviour
         {
             for (int i = 0; i < enemiesToSave.Length; i++)
             {
-                if (enemiesToSave[i] == null) continue;
-
                 SavedEnemy eData = new SavedEnemy();
                 eData.enemyID = "EnemyIndex_" + i;
-                eData.position = enemiesToSave[i].transform.position;
-                eData.health = enemiesToSave[i].currentHealth;
-                eData.isDead = enemiesToSave[i].isDead;
+
+                if (enemiesToSave[i] == null)
+                {
+                    eData.isDead = true;
+                    eData.health = 0;
+                    eData.position = Vector3.zero;
+                }
+                else
+                {
+                    eData.position = enemiesToSave[i].transform.position;
+                    eData.health = enemiesToSave[i].currentHealth;
+                    eData.isDead = enemiesToSave[i].isDead;
+                }
 
                 data.savedEnemies.Add(eData);
             }

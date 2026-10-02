@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class ItemUseController : MonoBehaviour
 {
@@ -41,8 +41,11 @@ public class ItemUseController : MonoBehaviour
 
                 if (selectedItem.itemType.ToString().Contains("HealthPotion"))
                 {
-                    player.Heal(selectedItem.healAmount);
-                    collectibleManager.UseSelectedItem();
+                    if (player.currentHealth < player.maxHealth)
+                    {
+                        player.Heal(selectedItem.healAmount);
+                        collectibleManager.UseSelectedItem();
+                    }
                 }
                 else if (selectedItem.itemType.ToString().Contains("EnergyPotion"))
                 {

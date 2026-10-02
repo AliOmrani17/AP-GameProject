@@ -44,12 +44,55 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         set => baseAttackDamage = value;
     }
 
+    [Header("PvP Settings")]
+    public static bool IsPvPActive = false;
+
+    [Header("Mobility / Dash Ability")]
+    public bool canDash = true;
+    public float archerDashSpeed = 11f;
+    public float archerDashDuration = 0.22f;
+    public float archerDashCooldown = 1.2f;
+
+    public float knightDashSpeed = 7.5f;
+    public float knightDashDuration = 0.18f;
+    public float knightDashCooldown = 2.4f; // دو برابر آرچر (سنگین‌تر و محدودیت بیشتر)
+
+    public bool isInvulnerable = false;
+    [HideInInspector] public bool isDashing = false;
+    [HideInInspector] public float lastDashTime = -100f;
+
+    public float CurrentDashSpeed => playerType == PlayerType.Knight ? knightDashSpeed : archerDashSpeed;
+    public float CurrentDashDuration => playerType == PlayerType.Knight ? knightDashDuration : archerDashDuration;
+    public float CurrentDashCooldown => playerType == PlayerType.Knight ? knightDashCooldown : archerDashCooldown;
+
+    [Header("Special Abilities")]
+    public float specialCooldown = 3.5f;
+    [HideInInspector] public bool isMultiShotActive = false;
+    private float lastSpecialTime = -100f;
+
     [Header("State System")]
     private PlayerBaseState currentState;
     public PlayerIdleState IdleState { get; private set; }
     public PlayerMoveState MoveState { get; private set; }
+    public PlayerDashState DashState { get; private set; }
+    public PlayerShieldState ShieldState { get; private set; }
     public PlayerBaseState AttackState { get; private set; }
     public PlayerCutsceneState CutsceneState { get; private set; }
+    public PlayerKnightChargeState KnightChargeState { get; private set; }
+
+    [Header("Stamina System")]
+    public float maxStamina = 100f;
+    public float currentStamina = 100f;
+    public float staminaRegenRate = 22f; // بازسازی تدریجی در ثانیه
+
+    [Header("Shield Defense")]
+    [HideInInspector] public bool isShielding = false;
+    public Sprite[] shieldWalkSprites;
+    public Sprite shieldGuardDown;
+    public Sprite shieldGuardUp;
+    public Sprite shieldGuardLeft;
+    public Sprite shieldGuardRight;
+    public SpriteRenderer CharacterSprite => characterSprite;
 
     public Rigidbody2D Rb { get; private set; }
     public Animator Anim { get; private set; }
@@ -97,11 +140,14 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
+        DashState = new PlayerDashState(this);
         CutsceneState = new PlayerCutsceneState(this);
 
         if (playerType == PlayerType.Knight)
         {
             AttackState = new PlayerAttackState(this);
+            ShieldState = new PlayerShieldState(this);
+            KnightChargeState = new PlayerKnightChargeState(this);
         }
         else if (playerType == PlayerType.Archer)
         {
@@ -142,6 +188,15 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
+        // بازسازی تدریجی نوار استامینا در شرایط عادی
+        if (!isDashing && currentState != KnightChargeState && currentState != CutsceneState)
+        {
+            if (currentStamina < maxStamina)
+            {
+                currentStamina = Mathf.Min(maxStamina, currentStamina + staminaRegenRate * Time.deltaTime);
+            }
+        }
+
         ReadInput();
         currentState?.Update();
     }
@@ -167,7 +222,17 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damageAmount, Transform attacker)
     {
-        if (isDead) return;
+        if (isDead || isInvulnerable) return;
+
+        if (isShielding)
+        {
+            damageAmount = Mathf.Max(1, (int)(damageAmount * 0.4f)); // فقط ۴۰ درصد آسیب اعمال می‌شود (۶۰٪ دفاع)
+            TriggerParrySpark();
+            if (audioSource != null && swordSound != null)
+            {
+                audioSource.PlayOneShot(swordSound);
+            }
+        }
 
         currentHealth -= damageAmount;
         TriggerFlashEffect();
@@ -191,7 +256,15 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             {
                 ActivePlayers.Remove(this);
             }
-            StartCoroutine(GameOverRoutine());
+
+            if (IsPvPActive && PvPManager.Instance != null)
+            {
+                PvPManager.Instance.OnPlayerDefeated(this);
+            }
+            else
+            {
+                StartCoroutine(GameOverRoutine());
+            }
         }
     }
 
@@ -235,21 +308,191 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             return;
         }
 
+        bool dashPressed = false;
+        bool specialPressed = false;
+
         if (playerType == PlayerType.Knight)
         {
             MoveInput = knightInput.Move.ReadValue<Vector2>();
-            AttackInput = isWeaponUnlocked && knightInput.Attack.WasPressedThisFrame();
+            if (!isDashing && !isShielding)
+            {
+                AttackInput = isWeaponUnlocked && knightInput.Attack.WasPressedThisFrame();
+                dashPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.Q));
+                specialPressed = isWeaponUnlocked && Input.GetKeyDown(KeyCode.F);
+            }
+
+            // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E)
+            if (Input.GetKey(KeyCode.E) && !isDashing && currentState != AttackState && currentState != CutsceneState)
+            {
+                if (currentState != ShieldState && ShieldState != null)
+                {
+                    SwitchState(ShieldState);
+                }
+            }
         }
         else if (playerType == PlayerType.Archer)
         {
             MoveInput = archerInput.Move.ReadValue<Vector2>();
-            AttackInput = isWeaponUnlocked && archerInput.Attack.WasPressedThisFrame();
+            if (!isDashing)
+            {
+                AttackInput = isWeaponUnlocked && archerInput.Attack.WasPressedThisFrame();
+                dashPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.RightShift) || Input.GetKeyDown(KeyCode.Keypad0) || Input.GetKeyDown(KeyCode.RightControl));
+                specialPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.Keypad1) || Input.GetKeyDown(KeyCode.C));
+            }
         }
 
         if (MoveInput != Vector2.zero)
         {
             MoveInput = MoveInput.normalized;
-            LastMovedDirection = MoveInput;
+            if (!isDashing)
+            {
+                LastMovedDirection = MoveInput;
+            }
+        }
+
+        if (dashPressed && canDash && !isDashing && currentState != AttackState && Time.time >= lastDashTime + CurrentDashCooldown)
+        {
+            // مصرف یک چهارم (۲۵ واحد) از نوار استامینا در هر دش
+            if (currentStamina >= 25f)
+            {
+                currentStamina -= 25f;
+                SwitchState(DashState);
+            }
+        }
+
+        if (specialPressed && isWeaponUnlocked && !isDashing && currentState != AttackState && Time.time >= lastSpecialTime + specialCooldown)
+        {
+            PerformSpecialAbility();
+        }
+    }
+
+    private void PerformSpecialAbility()
+    {
+        lastSpecialTime = Time.time;
+
+        if (playerType == PlayerType.Knight)
+        {
+            PerformKnightWhirlwind();
+        }
+        else if (playerType == PlayerType.Archer)
+        {
+            PerformArcherSpreadShot();
+        }
+    }
+
+    private void PerformKnightWhirlwind()
+    {
+        Anim.Play("Attack");
+        if (audioSource != null && swordSound != null)
+        {
+            audioSource.PlayOneShot(swordSound);
+        }
+
+        TriggerSpecialFlash(new Color(1f, 0.85f, 0.2f));
+
+        if (DynamicSplitScreen.Instance != null)
+        {
+            DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
+        }
+
+        float whirlwindRadius = 2.2f;
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, whirlwindRadius);
+        List<IDamageable> hitTargets = new List<IDamageable>();
+
+        foreach (Collider2D col in hitColliders)
+        {
+            if (col.gameObject == gameObject) continue;
+
+            EnemyArrow enemyArrow = col.GetComponent<EnemyArrow>();
+            if (enemyArrow != null)
+            {
+                Destroy(enemyArrow.gameObject);
+                continue;
+            }
+
+            if (IsPvPActive)
+            {
+                Arrow incomingArrow = col.GetComponent<Arrow>();
+                if (incomingArrow != null)
+                {
+                    Destroy(incomingArrow.gameObject);
+                    continue;
+                }
+            }
+
+            IDamageable damageable = col.GetComponent<IDamageable>();
+            if (damageable != null && !hitTargets.Contains(damageable))
+            {
+                PlayerStateMachine targetPlayer = col.GetComponent<PlayerStateMachine>();
+                if (targetPlayer != null && !IsPvPActive) continue;
+
+                EnemyBase enemy = col.GetComponent<EnemyBase>();
+                if (enemy != null && enemy.currentFloor != currentFloor) continue;
+
+                damageable.TakeDamage((int)(AttackDamage * 1.4f), transform);
+                hitTargets.Add(damageable);
+            }
+        }
+    }
+
+    private void PerformArcherSpreadShot()
+    {
+        isMultiShotActive = true;
+        TriggerSpecialFlash(new Color(0.3f, 1f, 0.5f));
+        SwitchState(AttackState);
+    }
+
+    private void TriggerSpecialFlash(Color flashCol)
+    {
+        if (characterSprite == null) return;
+        StartCoroutine(SpecialFlashRoutine(flashCol));
+    }
+
+    private IEnumerator SpecialFlashRoutine(Color flashCol)
+    {
+        characterSprite.color = flashCol;
+        yield return new WaitForSeconds(0.2f);
+        characterSprite.color = originalColor;
+    }
+
+    public void SpawnGhostTrail()
+    {
+        if (characterSprite == null || characterSprite.sprite == null) return;
+
+        GameObject trailGo = new GameObject("GhostTrail");
+        trailGo.transform.position = transform.position;
+        trailGo.transform.rotation = transform.rotation;
+        trailGo.transform.localScale = transform.localScale;
+
+        SpriteRenderer sr = trailGo.AddComponent<SpriteRenderer>();
+        sr.sprite = characterSprite.sprite;
+        sr.sortingLayerID = characterSprite.sortingLayerID;
+        sr.sortingOrder = characterSprite.sortingOrder - 1;
+        sr.flipX = characterSprite.flipX;
+        sr.color = (playerType == PlayerType.Knight) ? new Color(0.3f, 0.7f, 1f, 0.5f) : new Color(0.3f, 1f, 0.6f, 0.5f);
+
+        StartCoroutine(FadeGhostTrailRoutine(sr));
+    }
+
+    private IEnumerator FadeGhostTrailRoutine(SpriteRenderer trailSr)
+    {
+        if (trailSr == null) yield break;
+        float dur = 0.25f;
+        float t = 0f;
+        Color initCol = trailSr.color;
+
+        while (t < dur)
+        {
+            if (trailSr == null) yield break;
+            t += Time.deltaTime;
+            float alpha = Mathf.Lerp(initCol.a, 0f, t / dur);
+            trailSr.color = new Color(initCol.r, initCol.g, initCol.b, alpha);
+            yield return null;
+        }
+
+        if (trailSr != null)
+        {
+            Destroy(trailSr.gameObject);
         }
     }
 
@@ -319,6 +562,39 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (baseAnimator != null)
         {
             Anim.runtimeAnimatorController = baseAnimator;
+            Anim.Play("Idle");
+        }
+    }
+
+    public void DeflectArrow(Vector2 arrowPos)
+    {
+        TriggerParrySpark();
+        if (audioSource != null && swordSound != null)
+        {
+            audioSource.PlayOneShot(swordSound);
+        }
+        if (DynamicSplitScreen.Instance != null)
+        {
+            DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
+        }
+    }
+
+    public void TriggerParrySpark()
+    {
+        if (characterSprite != null)
+        {
+            StartCoroutine(ParrySparkRoutine());
+        }
+    }
+
+    private IEnumerator ParrySparkRoutine()
+    {
+        Color prevCol = characterSprite.color;
+        characterSprite.color = new Color(1f, 0.95f, 0.4f, 1f); // درخشش طلایی هنگام دفع موفق تیر یا ضربه
+        yield return new WaitForSeconds(0.08f);
+        if (characterSprite != null)
+        {
+            characterSprite.color = originalColor;
         }
     }
 }

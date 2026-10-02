@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class EnemyArrow : MonoBehaviour
 {
@@ -38,6 +38,13 @@ public class EnemyArrow : MonoBehaviour
         {
             if (player.currentFloor == arrowFloor && !player.isDead)
             {
+                if (player.isShielding)
+                {
+                    player.DeflectArrow(transform.position);
+                    Destroy(gameObject);
+                    return;
+                }
+
                 player.TakeDamage(damage);
                 Destroy(gameObject);
             }

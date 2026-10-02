@@ -81,6 +81,11 @@ public class CutsceneManager : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerPrefs.HasKey("Language"))
+        {
+            isPersianLanguage = PlayerPrefs.GetInt("Language", 1) == 1;
+        }
+
         if (dialoguePanel != null) dialoguePanel.SetActive(false);
         if (cmCutscene != null) cmCutscene.Priority = 0;
     }
@@ -89,7 +94,7 @@ public class CutsceneManager : MonoBehaviour
     {
         if (!isPlaying) return;
 
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetMouseButtonDown(0))
         {
             if (isWaitingForMovement) return;
 
@@ -211,14 +216,15 @@ public class CutsceneManager : MonoBehaviour
             currentPortrait = evt.speakerPortrait;
         }
 
-        string currentText = isPersianLanguage ? evt.persianText : evt.englishText;
+        bool usePersian = isPersianLanguage && !string.IsNullOrWhiteSpace(evt.persianText);
+        string currentText = usePersian ? evt.persianText : evt.englishText;
 
-        TMP_FontAsset currentNameFont = isPersianLanguage ? persianNameFont : englishNameFont;
-        TMP_FontAsset currentDialogueFont = isPersianLanguage ? persianDialogueFont : englishDialogueFont;
+        TMP_FontAsset currentNameFont = usePersian ? (persianNameFont ?? englishNameFont) : (englishNameFont ?? persianNameFont);
+        TMP_FontAsset currentDialogueFont = usePersian ? (persianDialogueFont ?? englishDialogueFont) : (englishDialogueFont ?? persianDialogueFont);
 
         // تنظیم سایز داینامیک بر اساس زبان
-        float baseNameSize = isPersianLanguage ? persianDefaultFontSize : defaultNameFontSize;
-        float baseDialogueSize = isPersianLanguage ? persianDefaultFontSize : defaultDialogueFontSize;
+        float baseNameSize = usePersian ? persianDefaultFontSize : defaultNameFontSize;
+        float baseDialogueSize = usePersian ? persianDefaultFontSize : defaultDialogueFontSize;
 
         float finalNameSize = evt.overrideTypography ? evt.nameFontSize : baseNameSize;
         float finalDialogueSize = evt.overrideTypography ? evt.dialogueFontSize : baseDialogueSize;
@@ -229,7 +235,7 @@ public class CutsceneManager : MonoBehaviour
         dialogueText.font = currentDialogueFont;
         dialogueText.fontSize = finalDialogueSize;
         dialogueText.color = finalDialogueColor;
-        dialogueText.alignment = isPersianLanguage ? TextAlignmentOptions.TopRight : TextAlignmentOptions.TopLeft;
+        dialogueText.alignment = usePersian ? TextAlignmentOptions.TopRight : TextAlignmentOptions.TopLeft;
 
         leftPortraitImage.gameObject.SetActive(false);
         leftNameText.gameObject.SetActive(false);
@@ -266,8 +272,10 @@ public class CutsceneManager : MonoBehaviour
 
         TMP_TextInfo textInfo = dialogueText.textInfo;
 
+        bool isActualPersian = isPersianLanguage && IsPersianText(text);
+
         // ۲. حل مشکل جابجایی خطوط فارسی به صورت کاملاً داینامیک!
-        if (isPersianLanguage && textInfo.lineCount > 1)
+        if (isActualPersian && textInfo.lineCount > 1)
         {
             string correctedText = "";
 
@@ -301,8 +309,8 @@ public class CutsceneManager : MonoBehaviour
 
         SetAllCharactersAlpha(textInfo, 0);
 
-        // انیمیشن تایپ از راست به چپ
-        if (isPersianLanguage)
+        // انیمیشن تایپ از راست به چپ برای فارسی، و چپ به راست برای انگلیسی
+        if (isActualPersian)
         {
             for (int i = 0; i < textInfo.lineCount; i++)
             {
@@ -370,6 +378,16 @@ public class CutsceneManager : MonoBehaviour
         {
             SetAllCharactersAlpha(dialogueText.textInfo, 255);
         }
+    }
+
+    private bool IsPersianText(string str)
+    {
+        if (string.IsNullOrEmpty(str)) return false;
+        foreach (char c in str)
+        {
+            if (c >= 0x0600 && c <= 0x06FF) return true;
+        }
+        return false;
     }
 
     private IEnumerator MoveCharacterRoutine(CutsceneEvent evt)

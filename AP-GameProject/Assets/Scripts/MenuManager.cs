@@ -109,6 +109,20 @@ public class MenuManager : MonoBehaviour
         languageMenu.SetActive(false);
         optionsMenu.SetActive(true);
     }
+
+    public void SetPersianLanguage()
+    {
+        PlayerPrefs.SetInt("Language", 1);
+        PlayerPrefs.Save();
+        if (CutsceneManager.Instance != null) CutsceneManager.Instance.isPersianLanguage = true;
+    }
+
+    public void SetEnglishLanguage()
+    {
+        PlayerPrefs.SetInt("Language", 0);
+        PlayerPrefs.Save();
+        if (CutsceneManager.Instance != null) CutsceneManager.Instance.isPersianLanguage = false;
+    }
     public void OpenSound()
     {
         optionsMenu.SetActive(false);

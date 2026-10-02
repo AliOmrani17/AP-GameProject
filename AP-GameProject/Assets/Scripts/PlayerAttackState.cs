@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAttackState : PlayerBaseState
@@ -61,19 +61,25 @@ public class PlayerAttackState : PlayerBaseState
 
             if (damageable != null && collider.gameObject != player.gameObject && !alreadyHitTargets.Contains(damageable))
             {
+                PlayerStateMachine targetPlayer = collider.GetComponent<PlayerStateMachine>();
+                if (targetPlayer != null && !PlayerStateMachine.IsPvPActive)
+                {
+                    continue;
+                }
+
                 EnemyBase enemy = collider.GetComponent<EnemyBase>();
 
                 if (enemy != null)
                 {
                     if (enemy.currentFloor == player.currentFloor)
                     {
-                        damageable.TakeDamage(player.AttackDamage);
+                        damageable.TakeDamage(player.AttackDamage, player.transform);
                         alreadyHitTargets.Add(damageable);
                     }
                 }
                 else
                 {
-                    damageable.TakeDamage(player.AttackDamage);
+                    damageable.TakeDamage(player.AttackDamage, player.transform);
                     alreadyHitTargets.Add(damageable);
                 }
             }

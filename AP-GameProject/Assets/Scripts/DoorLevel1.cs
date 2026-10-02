@@ -20,6 +20,17 @@ public class DoorLevel1 : MonoBehaviour, Interactable
         {
             doorCollider.enabled = false;
         }
+
+        Animator anim = GetComponentInParent<Animator>();
+        if (anim != null)
+        {
+            anim.Play("Door");
+        }
+        else
+        {
+            anim = GetComponent<Animator>();
+            if (anim != null) anim.Play("Door");
+        }
     }
 
     public bool Interact(ItemData item)

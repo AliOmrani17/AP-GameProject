@@ -9,6 +9,8 @@ TagManager:
   - barrel
   - pot
   - box
+  - Wall
+  - Obstacle
   layers:
   - Default
   - TransparentFX

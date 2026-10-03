@@ -76,8 +76,15 @@ public class PlayerShieldState : PlayerBaseState
 
     public override void Update()
     {
-        // رها کردن کلید E یا مرگ شوالیه -> خروج از حالت گارد
-        if (!Input.GetKey(KeyCode.E) || stateMachine.isDead)
+        // کلید R در حالت گارد: پرتاب فوری سپر بومرنگ و خروج از گارد
+        if (Input.GetKeyDown(KeyCode.R) && stateMachine.playerType == PlayerStateMachine.PlayerType.Knight)
+        {
+            stateMachine.ThrowShieldBoomerang();
+            return;
+        }
+
+        // رها کردن کلید E یا مرگ شوالیه یا پرتاب شدن سپر -> خروج از حالت گارد
+        if (stateMachine.isShieldAirborne || !Input.GetKey(KeyCode.E) || stateMachine.isDead)
         {
             if (stateMachine.MoveInput != Vector2.zero)
             {

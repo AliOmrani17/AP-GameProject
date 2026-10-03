@@ -100,12 +100,18 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
     [Header("Shield Defense")]
     [HideInInspector] public bool isShielding = false;
+    [HideInInspector] public bool isShieldAirborne = false;
     public Sprite[] shieldWalkSprites;
     public Sprite shieldGuardDown;
     public Sprite shieldGuardUp;
     public Sprite shieldGuardLeft;
     public Sprite shieldGuardRight;
     public SpriteRenderer CharacterSprite => characterSprite;
+
+    [Header("Shield Boomerang Ability (Key R)")]
+    public GameObject shieldProjectilePrefab;
+    [Range(0, 100)] public float shieldThrowStaminaCost = 50f;
+    public AudioClip shieldThrowSound;
 
     public Rigidbody2D Rb { get; private set; }
     public Animator Anim { get; private set; }
@@ -192,6 +198,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         if (overrideAnimator != null)
         {
             Anim.runtimeAnimatorController = overrideAnimator;
+        }
+
+        if (shieldProjectilePrefab == null && playerType == PlayerType.Knight)
+        {
+            shieldProjectilePrefab = Resources.Load<GameObject>("ShieldProjectile");
         }
 
         SwitchState(IdleState);
@@ -402,8 +413,14 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
                 specialPressed = isWeaponUnlocked && Input.GetKeyDown(KeyCode.F);
             }
 
-            // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E)
-            if (Input.GetKey(KeyCode.E) && !isDashing && !isCharging && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
+            // کلید R: پرتاب سپر بومرنگ شوالیه
+            if (Input.GetKeyDown(KeyCode.R) && isWeaponUnlocked && !isDashing && !isCharging && !isShieldAirborne && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
+            {
+                ThrowShieldBoomerang();
+            }
+
+            // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E) - فقط زمانی که سپر پرتاب نشده باشد
+            if (Input.GetKey(KeyCode.E) && !isDashing && !isCharging && !isShieldAirborne && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
             {
                 if (currentState != ShieldState && ShieldState != null)
                 {
@@ -561,6 +578,65 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
                 damageable.TakeDamage((int)(AttackDamage * 1.4f), transform);
                 hitTargets.Add(damageable);
             }
+        }
+    }
+
+    public void ThrowShieldBoomerang()
+    {
+        if (!isWeaponUnlocked || isDashing || isCharging || isShieldAirborne || isDead) return;
+        if (currentState == CutsceneState || currentState == AttackState || currentState == KnightChargeState) return;
+
+        // اگر کاربر در حال دفاع با سپر بود، فوراً از حالت سپر خارج می‌شود
+        if (currentState == ShieldState)
+        {
+            SwitchState(IdleState);
+        }
+
+        // بررسی و کسر ۴۰ درصد استامینا
+        float staminaCost = maxStamina * (shieldThrowStaminaCost / 100f);
+        if (currentStamina < staminaCost) return;
+        currentStamina -= staminaCost;
+
+        isShieldAirborne = true;
+
+        Vector2 throwDir = LastMovedDirection != Vector2.zero ? LastMovedDirection.normalized : Vector2.down;
+        Vector3 spawnPos = transform.position + (Vector3)(throwDir * 0.85f) + Vector3.up * 0.45f;
+
+        GameObject shieldObj = null;
+        if (shieldProjectilePrefab != null)
+        {
+            shieldObj = Instantiate(shieldProjectilePrefab, spawnPos, Quaternion.identity);
+        }
+        else
+        {
+            GameObject resPrefab = Resources.Load<GameObject>("ShieldProjectile");
+            if (resPrefab != null)
+            {
+                shieldObj = Instantiate(resPrefab, spawnPos, Quaternion.identity);
+            }
+            else
+            {
+                shieldObj = new GameObject("ShieldBoomerang");
+                shieldObj.transform.position = spawnPos;
+                shieldObj.AddComponent<ShieldBoomerang>();
+            }
+        }
+
+        ShieldBoomerang boomerang = shieldObj.GetComponent<ShieldBoomerang>();
+        if (boomerang != null)
+        {
+            boomerang.Initialize(this, throwDir);
+        }
+
+        if (Anim != null)
+        {
+            Anim.SetFloat("MoveX", throwDir.x);
+            Anim.SetFloat("MoveY", throwDir.y);
+        }
+
+        if (audioSource != null && shieldThrowSound != null)
+        {
+            audioSource.PlayOneShot(shieldThrowSound);
         }
     }
 

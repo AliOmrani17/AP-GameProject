@@ -13,7 +13,7 @@ public class ItemUseController : MonoBehaviour
     public KeyCode slot2Key = KeyCode.Alpha2;
     public KeyCode slot3Key = KeyCode.Alpha3;
     public KeyCode slot4Key = KeyCode.Alpha4;
-    public KeyCode useKey = KeyCode.R;
+    public KeyCode useKey = KeyCode.T;
 
     void Update()
     {

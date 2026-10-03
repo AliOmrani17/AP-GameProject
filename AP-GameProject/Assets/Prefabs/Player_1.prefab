@@ -148,6 +148,9 @@ MonoBehaviour:
   shootDelay: 0.9
   characterSprite: {fileID: 0}
   flashDuration: 0.15
+  shieldProjectilePrefab: {fileID: 700100200300400500, guid: 90ec5b988b3e446bbd79f2010a90dfa1, type: 3}
+  shieldThrowStaminaCost: 50
+  shieldThrowSound: {fileID: 0}
 --- !u!61 &3506257485286976750
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -26,6 +26,10 @@ public class EnemyDeathState : EnemyState
         {
             dropSystem.TryDropItem();
         }
+        else if (CoinManager.Instance != null)
+        {
+            CoinManager.Instance.SpawnCoins(enemy.transform.position, 3);
+        }
 
         enemy.Anim.Play("Death");
 

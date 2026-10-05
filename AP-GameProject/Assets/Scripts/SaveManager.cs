@@ -195,6 +195,11 @@ public class SaveManager : MonoBehaviour
             }
         }
 
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.SaveToData(data);
+        }
+
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
 
@@ -327,6 +332,11 @@ public class SaveManager : MonoBehaviour
                         }
                     }
                 }
+            }
+
+            if (UpgradeManager.Instance != null)
+            {
+                UpgradeManager.Instance.LoadFromData(data);
             }
         }
     }

@@ -206,6 +206,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         }
 
         SwitchState(IdleState);
+
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.ApplyUpgradesToPlayer(this);
+        }
     }
 
     void Update()
@@ -817,5 +822,23 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         {
             characterSprite.color = originalColor;
         }
+    }
+
+    public void SetUpgradedStats(int newMaxHealth, int newAttackDamage, float newStaminaRegen)
+    {
+        int healthDiff = newMaxHealth - maxHealth;
+        maxHealth = newMaxHealth;
+        if (healthDiff > 0)
+        {
+            currentHealth = Mathf.Min(currentHealth + healthDiff, maxHealth);
+        }
+
+        baseAttackDamage = newAttackDamage;
+        originalDamage = baseAttackDamage;
+
+        if (playerType == PlayerType.Knight)
+            knightStaminaRegenRate = newStaminaRegen;
+        else
+            archerStaminaRegenRate = newStaminaRegen;
     }
 }

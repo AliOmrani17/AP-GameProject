@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: 7e39793b039ae604b995b1528d18a09c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5412595387270209620
+    second: AshenHumanity_SoulIcon_0
+  - first:
+      213: -1550521325947990799
+    second: AshenHumanity_SoulIcon_1
+  - first:
+      213: -5537732892864029979
+    second: AshenHumanity_SoulIcon_2
+  - first:
+      213: -7144182935023324109
+    second: AshenHumanity_SoulIcon_3
+  - first:
+      213: 577578991568457238
+    second: AshenHumanity_SoulIcon_4
+  - first:
+      213: -6325954100719315687
+    second: AshenHumanity_SoulIcon_5
+  - first:
+      213: 5398000795483352294
+    second: AshenHumanity_SoulIcon_6
+  - first:
+      213: 7881254793134713792
+    second: AshenHumanity_SoulIcon_7
+  - first:
+      213: 1367934669750465123
+    second: AshenHumanity_SoulIcon_8
+  - first:
+      213: -3442032593540412030
+    second: AshenHumanity_SoulIcon_9
+  - first:
+      213: 2779062455093182168
+    second: AshenHumanity_SoulIcon_10
+  - first:
+      213: 388978818714750182
+    second: AshenHumanity_SoulIcon_11
+  - first:
+      213: 1811475025912909832
+    second: AshenHumanity_SoulIcon_12
+  - first:
+      213: 5625354588933389318
+    second: AshenHumanity_SoulIcon_13
+  - first:
+      213: -2290060151369620792
+    second: AshenHumanity_SoulIcon_14
+  - first:
+      213: -517877718168451283
+    second: AshenHumanity_SoulIcon_15
+  - first:
+      213: -3492397812691736930
+    second: AshenHumanity_SoulIcon_16
+  - first:
+      213: -7804164787098548112
+    second: AshenHumanity_SoulIcon_17
+  - first:
+      213: 6015335460504370170
+    second: AshenHumanity_SoulIcon_18
+  - first:
+      213: -1032583356391748544
+    second: AshenHumanity_SoulIcon_19
+  - first:
+      213: 2289212565840707951
+    second: AshenHumanity_SoulIcon_20
+  - first:
+      213: 2128855764212577673
+    second: AshenHumanity_SoulIcon_21
+  - first:
+      213: -8410966649011611921
+    second: AshenHumanity_SoulIcon_22
+  - first:
+      213: -2379398282844984893
+    second: AshenHumanity_SoulIcon_23
+  - first:
+      213: 3883306579758228735
+    second: AshenHumanity_SoulIcon_24
+  - first:
+      213: -6021066707902273731
+    second: AshenHumanity_SoulIcon_25
+  - first:
+      213: -1291144794253995481
+    second: AshenHumanity_SoulIcon_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_0
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 646
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450a82bd3d66d1b40800000000000000
+      internalID: 5412595387270209620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 26
+        width: 859
+        height: 969
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcc33ea1117b7ae0800000000000000
+      internalID: -1550521325947990799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_2
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 644
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ead7db26450623b0800000000000000
+      internalID: -5537732892864029979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_3
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 635
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334f68bd873cadc90800000000000000
+      internalID: -7144182935023324109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_4
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 637
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e8a2e5809f30800800000000000000
+      internalID: 577578991568457238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_5
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 623
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91513310342b538a0800000000000000
+      internalID: -6325954100719315687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_6
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 621
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecaf08af1d89ea40800000000000000
+      internalID: 5398000795483352294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_7
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 606
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cba3294a77df5d60800000000000000
+      internalID: 7881254793134713792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_8
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 609
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362fa62a551ebf210800000000000000
+      internalID: 1367934669750465123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_9
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 613
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d05b4c7917b30d0800000000000000
+      internalID: -3442032593540412030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_10
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 563
+        width: 24
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de347c2496319620800000000000000
+      internalID: 2779062455093182168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_11
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 596
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecc4aabc2ee56500800000000000000
+      internalID: 388978818714750182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_12
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 589
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800d70f30f6a32910800000000000000
+      internalID: 1811475025912909832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_13
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 596
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cfcf8b136411e40800000000000000
+      internalID: 5625354588933389318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_14
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 579
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c22653fc621830e0800000000000000
+      internalID: -2290060151369620792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_15
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 575
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27ca7b85f020d8f0800000000000000
+      internalID: -517877718168451283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_16
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 539
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96682061b2888fc0800000000000000
+      internalID: -3492397812691736930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_17
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 535
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0780160797902b390800000000000000
+      internalID: -7804164787098548112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 547
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb7c201bb3ca7350800000000000000
+      internalID: 6015335460504370170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_19
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 549
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c0a4188e68ba1f0800000000000000
+      internalID: -1032583356391748544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_20
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 488
+        width: 40
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61cb4a23bae4cf10800000000000000
+      internalID: 2289212565840707951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_21
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 532
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985fee3d9073b8d10800000000000000
+      internalID: 2128855764212577673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_22
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 531
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6510c556e364b80800000000000000
+      internalID: -8410966649011611921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_23
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 502
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9a9db4eddaafed0800000000000000
+      internalID: -2379398282844984893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_24
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 499
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff42d6872c644e530800000000000000
+      internalID: 3883306579758228735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 462
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37ed8aeabfd07ca0800000000000000
+      internalID: -6021066707902273731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshenHumanity_SoulIcon_26
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 374
+        width: 56
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72255e086aee41ee0800000000000000
+      internalID: -1291144794253995481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AshenHumanity_SoulIcon_0: 5412595387270209620
+      AshenHumanity_SoulIcon_1: -1550521325947990799
+      AshenHumanity_SoulIcon_10: 2779062455093182168
+      AshenHumanity_SoulIcon_11: 388978818714750182
+      AshenHumanity_SoulIcon_12: 1811475025912909832
+      AshenHumanity_SoulIcon_13: 5625354588933389318
+      AshenHumanity_SoulIcon_14: -2290060151369620792
+      AshenHumanity_SoulIcon_15: -517877718168451283
+      AshenHumanity_SoulIcon_16: -3492397812691736930
+      AshenHumanity_SoulIcon_17: -7804164787098548112
+      AshenHumanity_SoulIcon_18: 6015335460504370170
+      AshenHumanity_SoulIcon_19: -1032583356391748544
+      AshenHumanity_SoulIcon_2: -5537732892864029979
+      AshenHumanity_SoulIcon_20: 2289212565840707951
+      AshenHumanity_SoulIcon_21: 2128855764212577673
+      AshenHumanity_SoulIcon_22: -8410966649011611921
+      AshenHumanity_SoulIcon_23: -2379398282844984893
+      AshenHumanity_SoulIcon_24: 3883306579758228735
+      AshenHumanity_SoulIcon_25: -6021066707902273731
+      AshenHumanity_SoulIcon_26: -1291144794253995481
+      AshenHumanity_SoulIcon_3: -7144182935023324109
+      AshenHumanity_SoulIcon_4: 577578991568457238
+      AshenHumanity_SoulIcon_5: -6325954100719315687
+      AshenHumanity_SoulIcon_6: 5398000795483352294
+      AshenHumanity_SoulIcon_7: 7881254793134713792
+      AshenHumanity_SoulIcon_8: 1367934669750465123
+      AshenHumanity_SoulIcon_9: -3442032593540412030
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

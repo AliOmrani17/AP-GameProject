@@ -1,28 +1,41 @@
 using System.Collections;
+using System.IO;
 using UnityEngine;
 
 /// <summary>
-/// اسکریپت سکه دراپ شده: از روی زمین به پرتاب درآمده، سپس با شتاب به سمت نزدیک‌ترین بازیکن جذب شده
-/// و پس از جذب، فیدبک بصری و صوتی داده و به هاد (HUD) و موجودی سکه اضافه می‌شود.
+/// اسکریپت افکت دراپ خاکستر شبح‌وار (Shadow Ash Collectible):
+/// اسپرایت دوم دراپ شده از انمی‌ها و آبجکت‌ها بر اساس تم دارک سولز و بازی Control.
+/// هنگام مرگ انمی با پرتاب قوسی به هوا برمی‌خیزد، به شکل اثیری معلق مانده، فریم‌های متوالی
+/// خاکستر شبح‌وار را پخش می‌کند و با شتاب مگنتی به سمت کاراکتر بازیکن کشیده شده و جذب می‌شود.
 /// </summary>
 public class CoinCollectible : MonoBehaviour
 {
-    [Header("Coin Properties")]
+    [Header("Value and Lifetime")]
     public int coinValue = 1;
-
-    [Header("Magnet & Movement Settings")]
-    public float initialPopDuration = 0.28f;
-    public float popForce = 1.8f;
-    public float startFlyDelay = 0.2f;
-    public float initialFlySpeed = 5f;
-    public float maxFlySpeed = 24f;
-    public float acceleration = 28f;
-    public float collectionDistance = 0.45f;
     public float maxLifetime = 60f;
 
-    [Header("Visual Shimmer / Spin")]
-    public bool enableSpinEffect = true;
-    public float spinSpeed = 12f;
+    [Header("Shadow Ash Animation (8 Frames)")]
+    public float animationFps = 10f;
+    public Sprite[] customAnimationFrames;
+
+    [Header("Magnet and Movement Settings")]
+    public float initialPopDuration = 0.28f;
+    public float popForce = 1.6f;
+    public float startFlyDelay = 0.22f;
+    public float initialFlySpeed = 4.5f;
+    public float maxFlySpeed = 24f;
+    public float acceleration = 30f;
+    public float collectionDistance = 0.5f;
+
+    [Header("Ethereal Breathing and Floating")]
+    public bool enableEtherealEffect = true;
+    public float breatheSpeed = 4.5f;
+    public float breatheAmount = 0.08f;
+    public float swaySpeed = 3f;
+    public float swayAngle = 10f;
+
+    // کش کردن استاتیک اسپرایت‌ها جهت مصرف بهینه حافظه و عملکرد بالای ۶۰ فریم
+    private static Sprite[] cachedAshFrames;
 
     private SpriteRenderer spriteRenderer;
     private Transform targetPlayer;
@@ -31,6 +44,8 @@ public class CoinCollectible : MonoBehaviour
     private bool isFlying = false;
     private bool isCollected = false;
     private Vector3 initialScale;
+    private float animRandomOffset;
+    private Sprite[] activeFrames;
 
     private void Awake()
     {
@@ -40,13 +55,19 @@ public class CoinCollectible : MonoBehaviour
             spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
         }
 
-        spriteRenderer.sortingOrder = 25; // بالاتر از زمین و اجسام معمولی
-        initialScale = transform.localScale != Vector3.zero ? transform.localScale : Vector3.one;
+        spriteRenderer.sortingOrder = 25; // بالاتر از پس‌زمینه و زمین
+
+        if (transform.localScale == Vector3.zero || transform.localScale == Vector3.one)
+        {
+            transform.localScale = new Vector3(0.55f, 0.55f, 1f);
+        }
+        initialScale = transform.localScale;
+        animRandomOffset = Random.Range(0f, 100f);
     }
 
     private void Start()
     {
-        EnsureSprite();
+        InitializeFrames();
         currentFlySpeed = initialFlySpeed;
         StartCoroutine(PopAndSeekRoutine());
         Destroy(gameObject, maxLifetime);
@@ -56,11 +77,24 @@ public class CoinCollectible : MonoBehaviour
     {
         if (isCollected) return;
 
-        // افکت چرخش دوبعدی سکه با تغییر اسکیل محور افقی
-        if (enableSpinEffect)
+        // پخش انیمیشن فریم‌های خاکستر شبح‌وار (Shadow Ash 8 frames)
+        if (activeFrames != null && activeFrames.Length > 0)
         {
-            float spinScale = Mathf.Cos(Time.time * spinSpeed);
-            transform.localScale = new Vector3(Mathf.Abs(spinScale) * initialScale.x, initialScale.y, initialScale.z);
+            int frameIdx = (int)((Time.time + animRandomOffset) * animationFps) % activeFrames.Length;
+            if (activeFrames[frameIdx] != null)
+            {
+                spriteRenderer.sprite = activeFrames[frameIdx];
+            }
+        }
+
+        // افکت معلق بودن، تنفس و نوسان اثیری خاکستر در هوا
+        if (enableEtherealEffect)
+        {
+            float breathe = 1f + Mathf.Sin((Time.time + animRandomOffset) * breatheSpeed) * breatheAmount;
+            transform.localScale = initialScale * breathe;
+
+            float angle = Mathf.Sin((Time.time + animRandomOffset) * swaySpeed) * swayAngle;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         if (isFlying)
@@ -69,60 +103,157 @@ public class CoinCollectible : MonoBehaviour
         }
     }
 
-    private void EnsureSprite()
+    public static void InvalidateCache()
     {
-        if (spriteRenderer.sprite != null) return;
+        cachedAshFrames = null;
+    }
 
-        // تلاش برای بارگذاری اسپرایت تولید شده
-        Sprite loadedSprite = Resources.Load<Sprite>("Coin");
-        if (loadedSprite != null)
+    private void InitializeFrames()
+    {
+        if (customAnimationFrames != null && customAnimationFrames.Length > 0)
         {
-            spriteRenderer.sprite = loadedSprite;
+            activeFrames = customAnimationFrames;
+            if (spriteRenderer.sprite == null) spriteRenderer.sprite = activeFrames[0];
             return;
         }
 
-        // اگر اسپرایت موجود نبود، اسپرایت طلایی دایره‌ای درجا تولید می‌شود
-        spriteRenderer.sprite = GenerateFallbackCoinSprite();
+        if (cachedAshFrames == null || cachedAshFrames.Length == 0)
+        {
+            cachedAshFrames = LoadShadowAshFrames();
+        }
+
+        activeFrames = cachedAshFrames;
+
+        if (activeFrames != null && activeFrames.Length > 0 && activeFrames[0] != null)
+        {
+            spriteRenderer.sprite = activeFrames[0];
+        }
+        else
+        {
+            spriteRenderer.sprite = GenerateFallbackAshSprite();
+        }
     }
 
-    private Sprite GenerateFallbackCoinSprite()
+    private static Sprite[] LoadShadowAshFrames()
     {
-        Texture2D tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
-        tex.filterMode = FilterMode.Point;
-        Color goldCore = new Color(1f, 0.8f, 0.1f, 1f);
-        Color goldBorder = new Color(0.5f, 0.32f, 0.05f, 1f);
-        Color goldHighlight = new Color(1f, 1f, 0.8f, 1f);
+        // ۱. تلاش برای بارگذاری فریم‌های منفرد از مسیر Resources/ShadowAsh/
+        Sprite[] loaded = new Sprite[8];
+        bool allFound = true;
 
-        for (int y = 0; y < 16; y++)
+        for (int i = 0; i < 8; i++)
         {
-            for (int x = 0; x < 16; x++)
+            Sprite s = Resources.Load<Sprite>("ShadowAsh/ShadowAsh_" + i);
+            if (s != null)
             {
-                float dist = Vector2.Distance(new Vector2(x, y), new Vector2(7.5f, 7.5f));
-                if (dist > 7.2f)
+                loaded[i] = s;
+            }
+            else
+            {
+                allFound = false;
+                break;
+            }
+        }
+
+        if (allFound) return loaded;
+
+        // ۲. تلاش برای LoadAll از منابع ShadowAsh
+        Sprite[] allSprites = Resources.LoadAll<Sprite>("ShadowAsh");
+        if (allSprites != null && allSprites.Length >= 8)
+        {
+            return allSprites;
+        }
+
+        // ۳. تلاش مستقیم از روی فایل‌های پروژه با File.ReadAllBytes (تضمین کارکرد فوری در ادیتور بدون نیاز به انتظار ری‌لود)
+        string[] searchPaths = new string[]
+        {
+            Path.Combine(Application.dataPath, "Resources", "ShadowAsh"),
+            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "ShadowAsh")
+        };
+
+        foreach (string basePath in searchPaths)
+        {
+            if (Directory.Exists(basePath))
+            {
+                bool diskLoaded = true;
+                Sprite[] diskSprites = new Sprite[8];
+                for (int i = 0; i < 8; i++)
+                {
+                    string filePath = Path.Combine(basePath, $"ShadowAsh_{i}.png");
+                    if (File.Exists(filePath))
+                    {
+                        byte[] fileData = File.ReadAllBytes(filePath);
+                        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                        tex.filterMode = FilterMode.Bilinear;
+                        if (tex.LoadImage(fileData))
+                        {
+                            diskSprites[i] = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                        }
+                        else
+                        {
+                            diskLoaded = false;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        diskLoaded = false;
+                        break;
+                    }
+                }
+
+                if (diskLoaded) return diskSprites;
+            }
+        }
+
+        // ۴. بارگذاری تک‌اسپرایت اصلی
+        Sprite singleSprite = Resources.Load<Sprite>("ShadowAsh");
+        if (singleSprite != null)
+        {
+            return new Sprite[] { singleSprite };
+        }
+
+        Sprite oldCoin = Resources.Load<Sprite>("Coin");
+        if (oldCoin != null)
+        {
+            return new Sprite[] { oldCoin };
+        }
+
+        return null;
+    }
+
+    private Sprite GenerateFallbackAshSprite()
+    {
+        Texture2D tex = new Texture2D(32, 32, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        Color core = new Color(0.22f, 0.25f, 0.32f, 0.95f);
+        Color wisp = new Color(0.42f, 0.45f, 0.55f, 0.55f);
+
+        for (int y = 0; y < 32; y++)
+        {
+            for (int x = 0; x < 32; x++)
+            {
+                float dist = Vector2.Distance(new Vector2(x, y), new Vector2(15.5f, 15.5f));
+                if (dist > 15f)
                 {
                     tex.SetPixel(x, y, Color.clear);
                 }
-                else if (dist > 5.8f)
+                else if (dist > 8f)
                 {
-                    tex.SetPixel(x, y, goldBorder);
-                }
-                else if (dist < 3.5f && x <= 7 && y >= 7)
-                {
-                    tex.SetPixel(x, y, goldHighlight);
+                    tex.SetPixel(x, y, Color.Lerp(wisp, Color.clear, (dist - 8f) / 7f));
                 }
                 else
                 {
-                    tex.SetPixel(x, y, goldCore);
+                    tex.SetPixel(x, y, Color.Lerp(core, wisp, dist / 8f));
                 }
             }
         }
         tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, 16, 16), new Vector2(0.5f, 0.5f), 16f);
+        return Sprite.Create(tex, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f), 32f);
     }
 
     private IEnumerator PopAndSeekRoutine()
     {
-        // مرحله اول: پرتاب تصادفی روی زمین (Pop / Scatter)
+        // پرتاب اولیه قوسی ملایم به بالا و اطراف (مشابه ذرات رها شده در Control)
         Vector2 randomDir = Random.insideUnitCircle.normalized;
         if (randomDir == Vector2.zero) randomDir = Vector2.up;
 
@@ -134,10 +265,8 @@ public class CoinCollectible : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             float t = elapsed / initialPopDuration;
-            // حرکت با شتاب کاهنده
             float ease = Mathf.Sin(t * Mathf.PI * 0.5f);
-            // قوس عمودی کوچک مثل پرش
-            float arc = Mathf.Sin(t * Mathf.PI) * 0.6f;
+            float arc = Mathf.Sin(t * Mathf.PI) * 0.55f;
 
             Vector3 currentPos = Vector3.Lerp(startPos, targetPopPos, ease);
             currentPos.y += arc;
@@ -146,9 +275,10 @@ public class CoinCollectible : MonoBehaviour
             yield return null;
         }
 
+        // معلق ماندن کوتاه در هوا
         yield return new WaitForSeconds(startFlyDelay);
 
-        // یافتن نزدیک‌ترین بازیکن برای جذب
+        // قفل مغناطیسی روی نزدیک‌ترین بازیکن زنده
         FindTargetPlayer();
         isFlying = true;
     }
@@ -175,7 +305,6 @@ public class CoinCollectible : MonoBehaviour
             }
         }
 
-        // جستجوی اضافه در صورت خالی بودن لیست استاتیک
         if (targetPlayer == null)
         {
             PlayerStateMachine[] found = Object.FindObjectsByType<PlayerStateMachine>(FindObjectsSortMode.None);
@@ -193,7 +322,6 @@ public class CoinCollectible : MonoBehaviour
 
     private void FlyTowardsPlayer()
     {
-        // در صورت از دست رفتن تارگت، دوباره جستجو کن
         if (targetPlayer == null || (targetPlayerScript != null && targetPlayerScript.isDead))
         {
             FindTargetPlayer();
@@ -207,7 +335,6 @@ public class CoinCollectible : MonoBehaviour
         currentFlySpeed = Mathf.MoveTowards(currentFlySpeed, maxFlySpeed, acceleration * Time.deltaTime);
         transform.position += dir * (currentFlySpeed * Time.deltaTime);
 
-        // وقتی سکه به بازیکن رسید
         if (distance <= collectionDistance)
         {
             CollectCoin();
@@ -237,7 +364,6 @@ public class CoinCollectible : MonoBehaviour
         }
         else
         {
-            // اگر CoinManager در صحنه نبود، مستقیماً به UpgradeManager بفرست
             if (UpgradeManager.Instance != null)
             {
                 UpgradeManager.Instance.AddCoins(coinValue);
@@ -249,9 +375,8 @@ public class CoinCollectible : MonoBehaviour
 
     private IEnumerator AbsorbAndDestroyRoutine()
     {
-        // فیدبک محو شدن سریع و جمع شدن سکه به سمت نقطه برخورد
         float elapsed = 0f;
-        float duration = 0.12f;
+        float duration = 0.14f;
         Vector3 initialS = transform.localScale;
         Color initialC = spriteRenderer.color;
 
@@ -260,7 +385,7 @@ public class CoinCollectible : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = elapsed / duration;
             transform.localScale = Vector3.Lerp(initialS, Vector3.zero, t);
-            spriteRenderer.color = Color.Lerp(initialC, new Color(1f, 1f, 0.4f, 0f), t);
+            spriteRenderer.color = Color.Lerp(initialC, new Color(0.85f, 0.9f, 1f, 0f), t);
             yield return null;
         }
 

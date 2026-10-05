@@ -74,13 +74,13 @@ public class CoinManager : MonoBehaviour
 
     private GameObject CreateCoinInstance(Vector3 spawnPosition)
     {
-        GameObject obj = new GameObject("Coin_Drop");
+        GameObject obj = new GameObject("ShadowAsh_Drop");
         obj.transform.position = spawnPosition;
-        obj.transform.localScale = new Vector3(1.4f, 1.4f, 1f);
+        obj.transform.localScale = new Vector3(0.55f, 0.55f, 1f);
 
         CircleCollider2D col = obj.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
-        col.radius = 0.35f;
+        col.radius = 0.45f;
 
         obj.AddComponent<CoinCollectible>();
         return obj;

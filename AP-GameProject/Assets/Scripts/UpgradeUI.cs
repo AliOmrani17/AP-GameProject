@@ -1,3 +1,4 @@
+using System.IO;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -240,6 +241,16 @@ public class UpgradeUI : MonoBehaviour
         {
             hudCoinText.text = coins.ToString();
         }
+
+        if (hudCoinIcon != null && hudCoinIcon.sprite == null)
+        {
+            Sprite s = LoadSoulIconSprite();
+            if (s != null)
+            {
+                hudCoinIcon.sprite = s;
+                hudCoinIcon.preserveAspect = true;
+            }
+        }
     }
 
     public void RefreshUpgradeMenu()
@@ -249,7 +260,7 @@ public class UpgradeUI : MonoBehaviour
         int coins = UpgradeManager.Instance.TotalCoins;
         if (menuCoinBalanceText != null)
         {
-            menuCoinBalanceText.text = $"موجودی سکه: <color=#FFD700>{coins}</color>";
+            menuCoinBalanceText.text = $"خاکستر روح: <color=#A78BFA>{coins}</color>";
         }
 
         // به‌روزرسانی رنگ و استایل تب‌های شوالیه / آرچر
@@ -357,6 +368,39 @@ public class UpgradeUI : MonoBehaviour
     }
 
     #region Auto-Construct UI Runtime Hierarchy
+        public static Sprite LoadSoulIconSprite()
+    {
+        Sprite s = Resources.Load<Sprite>("AshenHumanity");
+        if (s != null) return s;
+
+        Sprite[] all = Resources.LoadAll<Sprite>("AshenHumanity");
+        if (all != null && all.Length > 0 && all[0] != null) return all[0];
+
+        // جستجوی مستقیم در پوشه پروژه برای تضمین بارگذاری فوری
+        string[] candidatePaths = new string[]
+        {
+            Path.Combine(Application.dataPath, "Resources", "AshenHumanity.png"),
+            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "UI", "AshenHumanity_128.png"),
+            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "UI", "AshenHumanity_SoulIcon.png")
+        };
+
+        foreach (string p in candidatePaths)
+        {
+            if (File.Exists(p))
+            {
+                byte[] bytes = File.ReadAllBytes(p);
+                Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                tex.filterMode = FilterMode.Bilinear;
+                if (tex.LoadImage(bytes))
+                {
+                    return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                }
+            }
+        }
+
+        return Resources.Load<Sprite>("Coin");
+    }
+
     private void EnsureUIConstructed()
     {
         if (hudCoinContainer != null && upgradePanel != null) return;
@@ -375,7 +419,7 @@ public class UpgradeUI : MonoBehaviour
         TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
         if (font == null) font = TMP_Settings.defaultFontAsset;
 
-        Sprite coinSprite = Resources.Load<Sprite>("Coin");
+        Sprite coinSprite = LoadSoulIconSprite();
 
         // 1. ساخت ابزارک سکه در HUD (گوشه بالا وسط/راست)
         if (hudCoinContainer == null)
@@ -387,11 +431,11 @@ public class UpgradeUI : MonoBehaviour
             hudRect.anchorMax = new Vector2(0.5f, 1f);
             hudRect.pivot = new Vector2(0.5f, 1f);
             hudRect.anchoredPosition = new Vector2(0f, -15f);
-            hudRect.sizeDelta = new Vector2(230f, 48f);
+            hudRect.sizeDelta = new Vector2(240f, 48f);
 
             // پس‌زمینه نیمه‌شفاف شیک
             Image bg = hudCoinContainer.AddComponent<Image>();
-            bg.color = new Color(0.08f, 0.1f, 0.16f, 0.85f);
+            bg.color = new Color(0.06f, 0.08f, 0.14f, 0.90f);
 
             // آیکون سکه
             GameObject iconObj = new GameObject("CoinIcon", typeof(RectTransform));
@@ -401,10 +445,11 @@ public class UpgradeUI : MonoBehaviour
             iconRect.anchorMax = new Vector2(0f, 0.5f);
             iconRect.pivot = new Vector2(0f, 0.5f);
             iconRect.anchoredPosition = new Vector2(10f, 0f);
-            iconRect.sizeDelta = new Vector2(34f, 34f);
+            iconRect.sizeDelta = new Vector2(38f, 38f);
             hudCoinIcon = iconObj.AddComponent<Image>();
+            hudCoinIcon.preserveAspect = true;
             if (coinSprite != null) hudCoinIcon.sprite = coinSprite;
-            else hudCoinIcon.color = new Color(1f, 0.85f, 0.2f, 1f);
+            else hudCoinIcon.color = new Color(0.88f, 0.92f, 1f, 1f);
 
             // متن تعداد سکه
             GameObject textObj = new GameObject("CoinCountText", typeof(RectTransform));
@@ -419,7 +464,7 @@ public class UpgradeUI : MonoBehaviour
             hudCoinText.fontSize = 26;
             hudCoinText.fontStyle = FontStyles.Bold;
             hudCoinText.alignment = TextAlignmentOptions.MidlineLeft;
-            hudCoinText.color = new Color(1f, 0.95f, 0.6f, 1f);
+            hudCoinText.color = new Color(0.92f, 0.95f, 1f, 1f);
             hudCoinText.text = "0";
 
             // دکمه لول‌آپ در هاد
@@ -433,7 +478,7 @@ public class UpgradeUI : MonoBehaviour
             btnRect.sizeDelta = new Vector2(84f, 36f);
 
             Image btnImg = btnObj.AddComponent<Image>();
-            btnImg.color = new Color(0.85f, 0.65f, 0.1f, 0.95f);
+            btnImg.color = new Color(0.24f, 0.22f, 0.38f, 0.95f);
             hudUpgradeButton = btnObj.AddComponent<Button>();
             hudUpgradeButton.onClick.AddListener(ToggleMenu);
 
@@ -473,7 +518,7 @@ public class UpgradeUI : MonoBehaviour
                 new Vector2(0f, 260f), new Vector2(500f, 40f));
 
             // موجودی سکه در منو
-            menuCoinBalanceText = CreateText(upgradePanel.transform, "CoinBalance", "موجودی سکه: 0", font, 20, FontStyles.Normal, Color.white,
+            menuCoinBalanceText = CreateText(upgradePanel.transform, "CoinBalance", "خاکستر روح: 0", font, 20, FontStyles.Normal, Color.white,
                 new Vector2(0f, 215f), new Vector2(400f, 32f));
 
             // تب‌های انتخاب هیرو (شوالیه و کماندار)

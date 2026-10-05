@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 99893a36165e0c94b8ab86a6aaf88e93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2871755582740160488
+    second: ShadowAsh_Sheet_0
+  - first:
+      213: -2348571714181703312
+    second: ShadowAsh_Sheet_1
+  - first:
+      213: -5870980149479930803
+    second: ShadowAsh_Sheet_2
+  - first:
+      213: 4841496904061434149
+    second: ShadowAsh_Sheet_3
+  - first:
+      213: 5400646193352492990
+    second: ShadowAsh_Sheet_4
+  - first:
+      213: -8614033605445341620
+    second: ShadowAsh_Sheet_5
+  - first:
+      213: -4691340268766799309
+    second: ShadowAsh_Sheet_6
+  - first:
+      213: 8063647739857206531
+    second: ShadowAsh_Sheet_7
+  - first:
+      213: -2171811744235758652
+    second: ShadowAsh_Sheet_8
+  - first:
+      213: 1499947910443605405
+    second: ShadowAsh_Sheet_9
+  - first:
+      213: -2939358074025758099
+    second: ShadowAsh_Sheet_10
+  - first:
+      213: -6877804680032985750
+    second: ShadowAsh_Sheet_11
+  - first:
+      213: 6277827880850604255
+    second: ShadowAsh_Sheet_12
+  - first:
+      213: -4187028952165048542
+    second: ShadowAsh_Sheet_13
+  - first:
+      213: 8247290513572356075
+    second: ShadowAsh_Sheet_14
+  - first:
+      213: -2609894965266089904
+    second: ShadowAsh_Sheet_15
+  - first:
+      213: 7689626283924603780
+    second: ShadowAsh_Sheet_16
+  - first:
+      213: 7654855009494175836
+    second: ShadowAsh_Sheet_17
+  - first:
+      213: -6306388062501863422
+    second: ShadowAsh_Sheet_18
+  - first:
+      213: 4864474590359242496
+    second: ShadowAsh_Sheet_19
+  - first:
+      213: -1817365180311961886
+    second: ShadowAsh_Sheet_20
+  - first:
+      213: 8970078744174694298
+    second: ShadowAsh_Sheet_21
+  - first:
+      213: -9022531134395382433
+    second: ShadowAsh_Sheet_22
+  - first:
+      213: -7474016149164193338
+    second: ShadowAsh_Sheet_23
+  - first:
+      213: 5158504206835453981
+    second: ShadowAsh_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 138
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810270143897528d0800000000000000
+      internalID: -2871755582740160488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 8
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0795bae1872386fd0800000000000000
+      internalID: -2348571714181703312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 0
+        width: 147
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4401eae8a6168ea0800000000000000
+      internalID: -5870980149479930803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 13
+        width: 126
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5293cbb68c3703340800000000000000
+      internalID: 4841496904061434149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 0
+        width: 34
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb747585913f2fa40800000000000000
+      internalID: 5400646193352492990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 108
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e2720331ec47880800000000000000
+      internalID: -8614033605445341620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 12
+        width: 123
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a5baf91e205eeb0800000000000000
+      internalID: -4691340268766799309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 0
+        width: 126
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30df11875e4d7ef60800000000000000
+      internalID: 8063647739857206531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 15
+        width: 130
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb5ec1b9bc2cd1e0800000000000000
+      internalID: -2171811744235758652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 0
+        width: 73
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d949f6da2e0d410800000000000000
+      internalID: 1499947910443605405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 144
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62b402b76d4537d0800000000000000
+      internalID: -2939358074025758099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 110
+        width: 67
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d5d1c65112d80a0800000000000000
+      internalID: -6877804680032985750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 94
+        width: 64
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0c42f32335f1750800000000000000
+      internalID: 6277827880850604255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 98
+        width: 38
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f1de11a5fa4e5c0800000000000000
+      internalID: -4187028952165048542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 76
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befddeca603447270800000000000000
+      internalID: 8247290513572356075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 0
+        width: 198
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058fb3e5b5ac7cbd0800000000000000
+      internalID: -2609894965266089904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 105
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48345d42d5a07ba60800000000000000
+      internalID: 7689626283924603780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 78
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c501500f2128b3a60800000000000000
+      internalID: 7654855009494175836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 59
+        width: 18
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20000d648753b78a0800000000000000
+      internalID: -6306388062501863422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 90
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007c649edd5128340800000000000000
+      internalID: 4864474590359242496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 28
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee77505ffb67c6e0800000000000000
+      internalID: -1817365180311961886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 55
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f80d1a71f1c7c70800000000000000
+      internalID: 8970078744174694298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 13
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5506779cb789c280800000000000000
+      internalID: -9022531134395382433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 20
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9098f49e5f64890800000000000000
+      internalID: -7474016149164193338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShadowAsh_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 28
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1019c4ce30b69740800000000000000
+      internalID: 5158504206835453981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShadowAsh_Sheet_0: -2871755582740160488
+      ShadowAsh_Sheet_1: -2348571714181703312
+      ShadowAsh_Sheet_10: -2939358074025758099
+      ShadowAsh_Sheet_11: -6877804680032985750
+      ShadowAsh_Sheet_12: 6277827880850604255
+      ShadowAsh_Sheet_13: -4187028952165048542
+      ShadowAsh_Sheet_14: 8247290513572356075
+      ShadowAsh_Sheet_15: -2609894965266089904
+      ShadowAsh_Sheet_16: 7689626283924603780
+      ShadowAsh_Sheet_17: 7654855009494175836
+      ShadowAsh_Sheet_18: -6306388062501863422
+      ShadowAsh_Sheet_19: 4864474590359242496
+      ShadowAsh_Sheet_2: -5870980149479930803
+      ShadowAsh_Sheet_20: -1817365180311961886
+      ShadowAsh_Sheet_21: 8970078744174694298
+      ShadowAsh_Sheet_22: -9022531134395382433
+      ShadowAsh_Sheet_23: -7474016149164193338
+      ShadowAsh_Sheet_24: 5158504206835453981
+      ShadowAsh_Sheet_3: 4841496904061434149
+      ShadowAsh_Sheet_4: 5400646193352492990
+      ShadowAsh_Sheet_5: -8614033605445341620
+      ShadowAsh_Sheet_6: -4691340268766799309
+      ShadowAsh_Sheet_7: 8063647739857206531
+      ShadowAsh_Sheet_8: -2171811744235758652
+      ShadowAsh_Sheet_9: 1499947910443605405
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1625 @@
+fileFormatVersion: 2
+guid: 1ec597cfa8492e54696526bc377eb287
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2873797432235757730
+    second: EmberAsh_Sheet_0
+  - first:
+      213: 6770828689017671493
+    second: EmberAsh_Sheet_1
+  - first:
+      213: -757211540449375160
+    second: EmberAsh_Sheet_2
+  - first:
+      213: 9177420776210440408
+    second: EmberAsh_Sheet_3
+  - first:
+      213: -9108250627539916446
+    second: EmberAsh_Sheet_4
+  - first:
+      213: 612678450375818179
+    second: EmberAsh_Sheet_5
+  - first:
+      213: -7314331035257457438
+    second: EmberAsh_Sheet_6
+  - first:
+      213: -6526434984604617359
+    second: EmberAsh_Sheet_7
+  - first:
+      213: 580305472298921008
+    second: EmberAsh_Sheet_8
+  - first:
+      213: -4871176481016103782
+    second: EmberAsh_Sheet_9
+  - first:
+      213: -2588022475035262749
+    second: EmberAsh_Sheet_10
+  - first:
+      213: -725794601475053030
+    second: EmberAsh_Sheet_11
+  - first:
+      213: 6396740624714568884
+    second: EmberAsh_Sheet_12
+  - first:
+      213: -2625279199328582054
+    second: EmberAsh_Sheet_13
+  - first:
+      213: -5240303443666228891
+    second: EmberAsh_Sheet_14
+  - first:
+      213: -7266470241068910046
+    second: EmberAsh_Sheet_15
+  - first:
+      213: 73069312485792071
+    second: EmberAsh_Sheet_16
+  - first:
+      213: 2511038119558645191
+    second: EmberAsh_Sheet_17
+  - first:
+      213: -6891381109443781792
+    second: EmberAsh_Sheet_18
+  - first:
+      213: -3580805908591407511
+    second: EmberAsh_Sheet_19
+  - first:
+      213: 9104138030814939578
+    second: EmberAsh_Sheet_20
+  - first:
+      213: 5348560806921895663
+    second: EmberAsh_Sheet_21
+  - first:
+      213: 2968133202783535046
+    second: EmberAsh_Sheet_22
+  - first:
+      213: -3308602313014111300
+    second: EmberAsh_Sheet_23
+  - first:
+      213: -529130273125585597
+    second: EmberAsh_Sheet_24
+  - first:
+      213: -1427860982030926813
+    second: EmberAsh_Sheet_25
+  - first:
+      213: 4571816339165617137
+    second: EmberAsh_Sheet_26
+  - first:
+      213: -1747306639907600549
+    second: EmberAsh_Sheet_27
+  - first:
+      213: 4291695708696420942
+    second: EmberAsh_Sheet_28
+  - first:
+      213: -6930228092504010219
+    second: EmberAsh_Sheet_29
+  - first:
+      213: -5315434898702887730
+    second: EmberAsh_Sheet_30
+  - first:
+      213: 7186906044522955454
+    second: EmberAsh_Sheet_31
+  - first:
+      213: -7454274664518667238
+    second: EmberAsh_Sheet_32
+  - first:
+      213: -3470902781471398366
+    second: EmberAsh_Sheet_33
+  - first:
+      213: 2157162877234838840
+    second: EmberAsh_Sheet_34
+  - first:
+      213: 2284981516575550382
+    second: EmberAsh_Sheet_35
+  - first:
+      213: -7296671811080537397
+    second: EmberAsh_Sheet_36
+  - first:
+      213: -3263367692058150738
+    second: EmberAsh_Sheet_37
+  - first:
+      213: 474394285199999560
+    second: EmberAsh_Sheet_38
+  - first:
+      213: 3902020064559950774
+    second: EmberAsh_Sheet_39
+  - first:
+      213: 826160224416543046
+    second: EmberAsh_Sheet_40
+  - first:
+      213: -792889228207580669
+    second: EmberAsh_Sheet_41
+  - first:
+      213: -3119005361118773402
+    second: EmberAsh_Sheet_42
+  - first:
+      213: 5168001020090430867
+    second: EmberAsh_Sheet_43
+  - first:
+      213: -3399596875532257353
+    second: EmberAsh_Sheet_44
+  - first:
+      213: -3420509575285003056
+    second: EmberAsh_Sheet_45
+  - first:
+      213: -6084568323033416581
+    second: EmberAsh_Sheet_46
+  - first:
+      213: 6328293497223972056
+    second: EmberAsh_Sheet_47
+  - first:
+      213: 1140913340279225106
+    second: EmberAsh_Sheet_48
+  - first:
+      213: -5083228147091714033
+    second: EmberAsh_Sheet_49
+  - first:
+      213: 7241456296336812929
+    second: EmberAsh_Sheet_50
+  - first:
+      213: 2457634800992949754
+    second: EmberAsh_Sheet_51
+  - first:
+      213: -5832247497582516024
+    second: EmberAsh_Sheet_52
+  - first:
+      213: -5196048798044231394
+    second: EmberAsh_Sheet_53
+  - first:
+      213: 488372118897668018
+    second: EmberAsh_Sheet_54
+  - first:
+      213: -3425968927683226159
+    second: EmberAsh_Sheet_55
+  - first:
+      213: 1144577305268826140
+    second: EmberAsh_Sheet_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 136
+        width: 45
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a097d0e987c1e720800000000000000
+      internalID: 2873797432235757730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 10
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f0cebb1d0d6fd50800000000000000
+      internalID: 6770828689017671493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 133
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c40b7ad18dd75f0800000000000000
+      internalID: -757211540449375160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 138
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d02058629fbc5f70800000000000000
+      internalID: 9177420776210440408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 18
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2692144df4ef89180800000000000000
+      internalID: -9108250627539916446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 135
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cbff24fdcba08800800000000000000
+      internalID: 612678450375818179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 133
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e43dd92da64e7a90800000000000000
+      internalID: -7314331035257457438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 116
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175b5f4c5f17d65a0800000000000000
+      internalID: -6526434984604617359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 141
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ca791a0c8ad0800800000000000000
+      internalID: 580305472298921008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 0
+        width: 145
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c3cc29cca166cb0800000000000000
+      internalID: -4871176481016103782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 132
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0cbc8554f751cd0800000000000000
+      internalID: -2588022475035262749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 133
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1aee27c7a57de5f0800000000000000
+      internalID: -725794601475053030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 129
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b41c60f4b9c5c850800000000000000
+      internalID: 6396740624714568884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 141
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a564ccf3a72219bd0800000000000000
+      internalID: -2625279199328582054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 130
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569a40548c3b647b0800000000000000
+      internalID: -5240303443666228891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 0
+        width: 31
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22af32ea0df482b90800000000000000
+      internalID: -7266470241068910046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 0
+        width: 38
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74992be0728930100800000000000000
+      internalID: 73069312485792071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 145
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c502cd9ddff8d220800000000000000
+      internalID: 2511038119558645191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 7
+        width: 119
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b14cf9465ec50a0800000000000000
+      internalID: -6891381109443781792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 128
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e0ac08ffb6e4ec0800000000000000
+      internalID: -3580805908591407511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 130
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab949d0ad45685e70800000000000000
+      internalID: 9104138030814939578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 110
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feef72c47b7e93a40800000000000000
+      internalID: 5348560806921895663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 115
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf74fd0c6de03920800000000000000
+      internalID: 2968133202783535046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 119
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb312cdd9bb7512d0800000000000000
+      internalID: -3308602313014111300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 89
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34da17ee1d628a8f0800000000000000
+      internalID: -529130273125585597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 86
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cf76180083f2ce0800000000000000
+      internalID: -1427860982030926813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 69
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb1b4aecba527f30800000000000000
+      internalID: 4571816339165617137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 82
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5740ae5ed150c7e0800000000000000
+      internalID: -1747306639907600549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 64
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e422be8328a2f8b30800000000000000
+      internalID: 4291695708696420942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 86
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5129ddd8442e2df90800000000000000
+      internalID: -6930228092504010219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 72
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4991c3f18cb36b0800000000000000
+      internalID: -5315434898702887730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 13
+        width: 101
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb206e938f40db360800000000000000
+      internalID: 7186906044522955454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 78
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14bb23efa81d8890800000000000000
+      internalID: -7454274664518667238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 85
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2266b745f40e4dfc0800000000000000
+      internalID: -3470902781471398366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 60
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dfd3c2538cfed10800000000000000
+      internalID: 2157162877234838840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 62
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaba1dd3592e5bf10800000000000000
+      internalID: 2284981516575550382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 72
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca30f1b5a30dba90800000000000000
+      internalID: -7296671811080537397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 67
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea83367cf5036b2d0800000000000000
+      internalID: -3263367692058150738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 22
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84242d4c613659600800000000000000
+      internalID: 474394285199999560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 23
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbea8e2392c62630800000000000000
+      internalID: 3902020064559950774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 44
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641b7efc85c177b00800000000000000
+      internalID: 826160224416543046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 56
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a1476a2771ff4f0800000000000000
+      internalID: -792889228207580669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 51
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ff9f5362117b4d0800000000000000
+      internalID: -3119005361118773402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 51
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395b859eb8d68b740800000000000000
+      internalID: 5168001020090430867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 41
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b73f5e47a432d0d0800000000000000
+      internalID: -3399596875532257353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 24
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dca056f9a8e780d0800000000000000
+      internalID: -3420509575285003056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 39
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7cbffdf8554f8ba0800000000000000
+      internalID: -6084568323033416581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 26
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d40370386d92d750800000000000000
+      internalID: 6328293497223972056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 41
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21bf8de53a655df00800000000000000
+      internalID: 1140913340279225106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 34
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00d45caeeeb479b0800000000000000
+      internalID: -5083228147091714033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 32
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18beba77222de7460800000000000000
+      internalID: 7241456296336812929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af592d494d54b1220800000000000000
+      internalID: 2457634800992949754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 13
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8ee603dc1bf0fa0800000000000000
+      internalID: -5832247497582516024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 27
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e196af4e52de3e7b0800000000000000
+      internalID: -5196048798044231394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 22
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bfa919cadb07c600800000000000000
+      internalID: 488372118897668018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 19
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d55aed69638470d0800000000000000
+      internalID: -3425968927683226159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EmberAsh_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 14
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10b582befa52ef00800000000000000
+      internalID: 1144577305268826140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EmberAsh_Sheet_0: 2873797432235757730
+      EmberAsh_Sheet_1: 6770828689017671493
+      EmberAsh_Sheet_10: -2588022475035262749
+      EmberAsh_Sheet_11: -725794601475053030
+      EmberAsh_Sheet_12: 6396740624714568884
+      EmberAsh_Sheet_13: -2625279199328582054
+      EmberAsh_Sheet_14: -5240303443666228891
+      EmberAsh_Sheet_15: -7266470241068910046
+      EmberAsh_Sheet_16: 73069312485792071
+      EmberAsh_Sheet_17: 2511038119558645191
+      EmberAsh_Sheet_18: -6891381109443781792
+      EmberAsh_Sheet_19: -3580805908591407511
+      EmberAsh_Sheet_2: -757211540449375160
+      EmberAsh_Sheet_20: 9104138030814939578
+      EmberAsh_Sheet_21: 5348560806921895663
+      EmberAsh_Sheet_22: 2968133202783535046
+      EmberAsh_Sheet_23: -3308602313014111300
+      EmberAsh_Sheet_24: -529130273125585597
+      EmberAsh_Sheet_25: -1427860982030926813
+      EmberAsh_Sheet_26: 4571816339165617137
+      EmberAsh_Sheet_27: -1747306639907600549
+      EmberAsh_Sheet_28: 4291695708696420942
+      EmberAsh_Sheet_29: -6930228092504010219
+      EmberAsh_Sheet_3: 9177420776210440408
+      EmberAsh_Sheet_30: -5315434898702887730
+      EmberAsh_Sheet_31: 7186906044522955454
+      EmberAsh_Sheet_32: -7454274664518667238
+      EmberAsh_Sheet_33: -3470902781471398366
+      EmberAsh_Sheet_34: 2157162877234838840
+      EmberAsh_Sheet_35: 2284981516575550382
+      EmberAsh_Sheet_36: -7296671811080537397
+      EmberAsh_Sheet_37: -3263367692058150738
+      EmberAsh_Sheet_38: 474394285199999560
+      EmberAsh_Sheet_39: 3902020064559950774
+      EmberAsh_Sheet_4: -9108250627539916446
+      EmberAsh_Sheet_40: 826160224416543046
+      EmberAsh_Sheet_41: -792889228207580669
+      EmberAsh_Sheet_42: -3119005361118773402
+      EmberAsh_Sheet_43: 5168001020090430867
+      EmberAsh_Sheet_44: -3399596875532257353
+      EmberAsh_Sheet_45: -3420509575285003056
+      EmberAsh_Sheet_46: -6084568323033416581
+      EmberAsh_Sheet_47: 6328293497223972056
+      EmberAsh_Sheet_48: 1140913340279225106
+      EmberAsh_Sheet_49: -5083228147091714033
+      EmberAsh_Sheet_5: 612678450375818179
+      EmberAsh_Sheet_50: 7241456296336812929
+      EmberAsh_Sheet_51: 2457634800992949754
+      EmberAsh_Sheet_52: -5832247497582516024
+      EmberAsh_Sheet_53: -5196048798044231394
+      EmberAsh_Sheet_54: 488372118897668018
+      EmberAsh_Sheet_55: -3425968927683226159
+      EmberAsh_Sheet_56: 1144577305268826140
+      EmberAsh_Sheet_6: -7314331035257457438
+      EmberAsh_Sheet_7: -6526434984604617359
+      EmberAsh_Sheet_8: 580305472298921008
+      EmberAsh_Sheet_9: -4871176481016103782
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -5,8 +5,8 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// مدیریت رابط کاربری (UI) نمایش تعداد سکه‌ها در HUD و پنجره لول‌آپ و ارتقای ویژگی‌ها (استامینا، هلث، دمیج).
-/// با فشردن کلید U یا دکمه روی صفحه باز می‌شود.
+/// مدیریت رابط کاربری (UI) نمایش تعداد سکه‌ها در HUD و منوی ارتقای هیروها (Upgrade Menu).
+/// منطبق بر گرافیک و استایل منوهای اصلی بازی (Pause / GameOver Panels) با فونت پیکسل و فریم گوتیک.
 /// </summary>
 public class UpgradeUI : MonoBehaviour
 {
@@ -23,7 +23,6 @@ public class UpgradeUI : MonoBehaviour
     public GameObject hudCoinContainer;
     public Image hudCoinIcon;
     public TMP_Text hudCoinText;
-    public Button hudUpgradeButton;
 
     [Header("Upgrade Menu Panel")]
     public GameObject upgradePanel;
@@ -56,6 +55,9 @@ public class UpgradeUI : MonoBehaviour
     private float previousTimeScale = 1f;
     private Coroutine coinPunchCoroutine;
 
+    private TMP_FontAsset cachedFont;
+    private Sprite cachedMenuFrameSprite;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -84,6 +86,7 @@ public class UpgradeUI : MonoBehaviour
         {
             if (hudCoinContainer != null) hudCoinContainer.SetActive(false);
             if (upgradePanel != null) upgradePanel.SetActive(false);
+            isMenuOpen = false;
             return;
         }
 
@@ -92,13 +95,20 @@ public class UpgradeUI : MonoBehaviour
 
     public void RebindToCurrentScene()
     {
+        isMenuOpen = false;
+        Time.timeScale = 1f;
+
         hudCoinContainer = null;
         upgradePanel = null;
         hudCoinIcon = null;
         hudCoinText = null;
 
+        cachedFont = null;
+        cachedMenuFrameSprite = null;
+
         EnsureUIConstructed();
         RefreshHUD();
+
         if (upgradePanel != null)
         {
             upgradePanel.SetActive(false);
@@ -107,7 +117,6 @@ public class UpgradeUI : MonoBehaviour
 
     private void Start()
     {
-        // در صورت عدم تنظیم دستی در اینسپکتور، کل رابط کاربری به صورت خودکار و زیبا ساخته می‌شود
         EnsureUIConstructed();
 
         if (UpgradeManager.Instance != null)
@@ -121,10 +130,9 @@ public class UpgradeUI : MonoBehaviour
             CoinManager.Instance.OnCoinCollectedEvent += OnCoinCollectedFeedback;
         }
 
-        // بررسی اینکه اگر فقط آرچر در بازی است، تب آرچر به طور پیش‌فرض انتخاب شود
         CheckDefaultPlayer();
-
         RefreshHUD();
+
         if (upgradePanel != null)
         {
             upgradePanel.SetActive(false);
@@ -151,7 +159,7 @@ public class UpgradeUI : MonoBehaviour
         {
             ToggleMenu();
         }
-        else if (Input.GetKeyDown(KeyCode.Escape) && isMenuOpen)
+        else if (Input.GetKeyDown(KeyCode.Escape) && (isMenuOpen || (upgradePanel != null && upgradePanel.activeSelf)))
         {
             CloseMenu();
         }
@@ -186,7 +194,8 @@ public class UpgradeUI : MonoBehaviour
 
     public void ToggleMenu()
     {
-        if (isMenuOpen)
+        bool isCurrentlyActive = (upgradePanel != null && upgradePanel.activeSelf) || isMenuOpen;
+        if (isCurrentlyActive)
         {
             CloseMenu();
         }
@@ -200,6 +209,7 @@ public class UpgradeUI : MonoBehaviour
     {
         EnsureUIConstructed();
         isMenuOpen = true;
+
         if (upgradePanel != null)
         {
             upgradePanel.transform.SetAsLastSibling();
@@ -212,12 +222,14 @@ public class UpgradeUI : MonoBehaviour
             Time.timeScale = 0f;
         }
 
+        RefreshHUD();
         RefreshUpgradeMenu();
     }
 
     public void CloseMenu()
     {
         isMenuOpen = false;
+
         if (upgradePanel != null)
         {
             upgradePanel.SetActive(false);
@@ -225,7 +237,7 @@ public class UpgradeUI : MonoBehaviour
 
         if (pauseGameWhileOpen)
         {
-            Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f;
+            Time.timeScale = previousTimeScale > 0.05f ? previousTimeScale : 1f;
         }
     }
 
@@ -238,7 +250,7 @@ public class UpgradeUI : MonoBehaviour
     private void OnCoinsChanged()
     {
         RefreshHUD();
-        if (isMenuOpen)
+        if (isMenuOpen || (upgradePanel != null && upgradePanel.activeSelf))
         {
             RefreshUpgradeMenu();
         }
@@ -276,6 +288,11 @@ public class UpgradeUI : MonoBehaviour
 
     public void RefreshHUD()
     {
+        if (hudCoinText == null && hudCoinContainer != null)
+        {
+            hudCoinText = hudCoinContainer.GetComponentInChildren<TMP_Text>();
+        }
+
         int coins = UpgradeManager.Instance != null ? UpgradeManager.Instance.TotalCoins : 0;
         if (hudCoinText != null)
         {
@@ -300,18 +317,17 @@ public class UpgradeUI : MonoBehaviour
         int coins = UpgradeManager.Instance.TotalCoins;
         if (menuCoinBalanceText != null)
         {
-            menuCoinBalanceText.text = $"خاکستر روح: <color=#A78BFA>{coins}</color>";
+            menuCoinBalanceText.text = $"SHADOW ASH: <color=#A78BFA>{coins}</color>";
         }
 
-        // به‌روزرسانی رنگ و استایل تب‌های شوالیه / آرچر
         bool isKnight = selectedPlayerType == PlayerStateMachine.PlayerType.Knight;
         if (knightTabButton != null)
         {
-            knightTabButton.image.color = isKnight ? new Color(0.9f, 0.75f, 0.2f, 1f) : new Color(0.2f, 0.25f, 0.35f, 0.9f);
+            knightTabButton.image.color = isKnight ? new Color(0.85f, 0.7f, 0.2f, 1f) : new Color(0.18f, 0.2f, 0.26f, 0.9f);
         }
         if (archerTabButton != null)
         {
-            archerTabButton.image.color = !isKnight ? new Color(0.9f, 0.75f, 0.2f, 1f) : new Color(0.2f, 0.25f, 0.35f, 0.9f);
+            archerTabButton.image.color = !isKnight ? new Color(0.85f, 0.7f, 0.2f, 1f) : new Color(0.18f, 0.2f, 0.26f, 0.9f);
         }
         if (knightTabText != null)
         {
@@ -322,13 +338,8 @@ public class UpgradeUI : MonoBehaviour
             archerTabText.color = !isKnight ? Color.black : Color.white;
         }
 
-        // کارت ۱: بازیابی استامینا
         UpdateStatCard(StatUpgradeType.StaminaRecovery, staminaLevelText, staminaValuesText, staminaUpgradeBtn, staminaBtnText, "/s");
-
-        // کارت ۲: حداکثر سلامتی
         UpdateStatCard(StatUpgradeType.Health, healthLevelText, healthValuesText, healthUpgradeBtn, healthBtnText, " HP");
-
-        // کارت ۳: قدرت حمله
         UpdateStatCard(StatUpgradeType.Damage, damageLevelText, damageValuesText, damageUpgradeBtn, damageBtnText, " DMG");
     }
 
@@ -344,23 +355,23 @@ public class UpgradeUI : MonoBehaviour
 
         if (levelTxt != null)
         {
-            string bars = "";
+            string pips = "";
             for (int i = 0; i < maxLvl; i++)
             {
-                bars += (i < currentLvl) ? "<color=#FFD700>■</color> " : "<color=#555555>□</color> ";
+                pips += (i < currentLvl) ? "<color=#FFD700>■</color> " : "<color=#4A5568>■</color> ";
             }
-            levelTxt.text = $"سطح {currentLvl} / {maxLvl}   {bars}";
+            levelTxt.text = $"LVL {currentLvl}/{maxLvl}   {pips}";
         }
 
         if (valuesTxt != null)
         {
             if (currentLvl >= maxLvl)
             {
-                valuesTxt.text = $"مقدار فعلی: <color=#00FFAA>{curVal:0.#}{unit}</color> (حداکثر)";
+                valuesTxt.text = $"CURRENT: <color=#00FFAA>{curVal:0.#}{unit}</color> (MAX)";
             }
             else
             {
-                valuesTxt.text = $"فعلی: <color=#FFFFFF>{curVal:0.#}{unit}</color>  ➔  بعدی: <color=#00FFAA>{nextVal:0.#}{unit}</color>";
+                valuesTxt.text = $"{curVal:0.#}{unit}  ➔  <color=#00FFAA>{nextVal:0.#}{unit}</color>";
             }
         }
 
@@ -369,16 +380,16 @@ public class UpgradeUI : MonoBehaviour
             if (currentLvl >= maxLvl)
             {
                 btn.interactable = false;
-                btn.image.color = new Color(0.35f, 0.35f, 0.35f, 0.7f);
-                btnTxt.text = "حداکثر (MAX)";
-                btnTxt.color = new Color(0.7f, 0.7f, 0.7f, 1f);
+                btn.image.color = new Color(0.25f, 0.25f, 0.28f, 0.8f);
+                btnTxt.text = "MAX";
+                btnTxt.color = new Color(0.6f, 0.6f, 0.6f, 1f);
             }
             else
             {
                 btn.interactable = canUpgrade;
-                btn.image.color = canUpgrade ? new Color(0.85f, 0.65f, 0.1f, 1f) : new Color(0.4f, 0.25f, 0.25f, 0.8f);
-                btnTxt.text = $"ارتقا ({cost} 🪙)";
-                btnTxt.color = canUpgrade ? Color.black : new Color(0.8f, 0.6f, 0.6f, 1f);
+                btn.image.color = canUpgrade ? new Color(0.85f, 0.65f, 0.15f, 1f) : new Color(0.35f, 0.22f, 0.22f, 0.85f);
+                btnTxt.text = $"UPGRADE ({cost})";
+                btnTxt.color = canUpgrade ? Color.black : new Color(0.8f, 0.65f, 0.65f, 1f);
             }
         }
     }
@@ -388,6 +399,8 @@ public class UpgradeUI : MonoBehaviour
         if (UpgradeManager.Instance != null)
         {
             UpgradeManager.Instance.TryUpgrade(selectedPlayerType, StatUpgradeType.StaminaRecovery);
+            RefreshHUD();
+            RefreshUpgradeMenu();
         }
     }
 
@@ -396,6 +409,8 @@ public class UpgradeUI : MonoBehaviour
         if (UpgradeManager.Instance != null)
         {
             UpgradeManager.Instance.TryUpgrade(selectedPlayerType, StatUpgradeType.Health);
+            RefreshHUD();
+            RefreshUpgradeMenu();
         }
     }
 
@@ -404,10 +419,77 @@ public class UpgradeUI : MonoBehaviour
         if (UpgradeManager.Instance != null)
         {
             UpgradeManager.Instance.TryUpgrade(selectedPlayerType, StatUpgradeType.Damage);
+            RefreshHUD();
+            RefreshUpgradeMenu();
         }
     }
 
-    #region Auto-Construct UI Runtime Hierarchy
+    #region Font and Sprite Loaders
+    private TMP_FontAsset GetMenuFont()
+    {
+        if (cachedFont != null) return cachedFont;
+
+        // 1. جستجوی فونت PixeloidSans در آبجکت‌های متنی منوهای صحنه (مانند PausePanel و GameOverPanel)
+        TMP_Text[] sceneTexts = Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var t in sceneTexts)
+        {
+            if (t != null && t.font != null && t.font.name.Contains("PixeloidSans"))
+            {
+                cachedFont = t.font;
+                return cachedFont;
+            }
+        }
+
+        // 2. بارگذاری از پوشه Resources
+        TMP_FontAsset resFont = Resources.Load<TMP_FontAsset>("Fonts/PixeloidSans SDF");
+        if (resFont != null)
+        {
+            cachedFont = resFont;
+            return cachedFont;
+        }
+
+        resFont = Resources.Load<TMP_FontAsset>("PixeloidSans SDF");
+        if (resFont != null)
+        {
+            cachedFont = resFont;
+            return cachedFont;
+        }
+
+        // 3. در صورت نبود، استفاده از فونت پیش‌فرض تکست‌مش‌پرو
+        cachedFont = TMP_Settings.defaultFontAsset;
+        return cachedFont;
+    }
+
+    private Sprite GetMenuFrameSprite()
+    {
+        if (cachedMenuFrameSprite != null) return cachedMenuFrameSprite;
+
+        // استخراج اسپریت دقیق فریم گوتیک منوی بازی (از PausePanel یا GameOverPanel در سناریوی فعال)
+        GameObject pauseObj = GameObject.Find("PausePanel");
+        if (pauseObj != null)
+        {
+            Image img = pauseObj.GetComponent<Image>();
+            if (img != null && img.sprite != null)
+            {
+                cachedMenuFrameSprite = img.sprite;
+                return cachedMenuFrameSprite;
+            }
+        }
+
+        GameObject gameOverObj = GameObject.Find("GameOverPanel");
+        if (gameOverObj != null)
+        {
+            Image img = gameOverObj.GetComponent<Image>();
+            if (img != null && img.sprite != null)
+            {
+                cachedMenuFrameSprite = img.sprite;
+                return cachedMenuFrameSprite;
+            }
+        }
+
+        return null;
+    }
+
     public static Sprite LoadShadowAshIconSprite()
     {
         Sprite s = Resources.Load<Sprite>("ShadowAsh");
@@ -419,7 +501,6 @@ public class UpgradeUI : MonoBehaviour
         Sprite[] all = Resources.LoadAll<Sprite>("ShadowAsh");
         if (all != null && all.Length > 0 && all[0] != null) return all[0];
 
-        // جستجوی مستقیم در پوشه پروژه برای تضمین بارگذاری فوری
         string[] candidatePaths = new string[]
         {
             Path.Combine(Application.dataPath, "Resources", "ShadowAsh.png"),
@@ -443,7 +524,9 @@ public class UpgradeUI : MonoBehaviour
 
         return Resources.Load<Sprite>("Coin");
     }
+    #endregion
 
+    #region Auto-Construct UI Hierarchy Matching Game Menu Style
     private Canvas FindTargetCanvas()
     {
         Canvas[] allCanvases = Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None);
@@ -478,12 +561,10 @@ public class UpgradeUI : MonoBehaviour
         Canvas canvas = FindTargetCanvas();
         if (canvas == null) return;
 
-        TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
-        if (font == null) font = TMP_Settings.defaultFontAsset;
+        TMP_FontAsset font = GetMenuFont();
+        Sprite menuFrameSprite = GetMenuFrameSprite();
 
-        Sprite coinSprite = LoadShadowAshIconSprite();
-
-        // 1. ساخت ابزارک سکه در HUD به استایل کراش باندیکوت (بالا وسط، بدون بک‌گراند، آیکون و عدد متناسب)
+        // 1. ویجت سکه در HUD (طراحی کراش باندیکوت، بدون پنل پس‌زمینه، با آیکون و عدد متناسب)
         if (hudCoinContainer == null)
         {
             hudCoinContainer = new GameObject("HUD_Coin_Widget", typeof(RectTransform));
@@ -495,7 +576,6 @@ public class UpgradeUI : MonoBehaviour
             hudRect.anchoredPosition = new Vector2(0f, -18f);
             hudRect.sizeDelta = new Vector2(200f, 64f);
 
-            // آیکون Shadow Ash با ابعاد بهینه 58x58
             GameObject iconObj = new GameObject("ShadowAsh_Icon", typeof(RectTransform));
             iconObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform iconRect = iconObj.GetComponent<RectTransform>();
@@ -509,7 +589,6 @@ public class UpgradeUI : MonoBehaviour
             hudCoinIcon.sprite = LoadShadowAshIconSprite();
             if (hudCoinIcon.sprite == null) hudCoinIcon.color = new Color(0.85f, 0.88f, 1f, 1f);
 
-            // عدد شمارنده بولد با سایز متناسب 38
             GameObject textObj = new GameObject("ShadowAsh_CountText", typeof(RectTransform));
             textObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform textRect = textObj.GetComponent<RectTransform>();
@@ -526,154 +605,133 @@ public class UpgradeUI : MonoBehaviour
             hudCoinText.color = Color.white;
             hudCoinText.text = "0";
 
-            // قابلیت کلیک روی ویجت جهت باز کردن پنجره ارتقا (U)
             Button clickArea = hudCoinContainer.AddComponent<Button>();
             clickArea.transition = Selectable.Transition.None;
             clickArea.onClick.AddListener(ToggleMenu);
         }
         else
         {
-            RectTransform hudRect = hudCoinContainer.GetComponent<RectTransform>();
-            if (hudRect != null)
+            if (hudCoinText == null)
             {
-                hudRect.anchorMin = new Vector2(0.5f, 1f);
-                hudRect.anchorMax = new Vector2(0.5f, 1f);
-                hudRect.pivot = new Vector2(0.5f, 1f);
-                hudRect.anchoredPosition = new Vector2(0f, -18f);
-                hudRect.sizeDelta = new Vector2(200f, 64f);
+                hudCoinText = hudCoinContainer.GetComponentInChildren<TMP_Text>();
             }
-
-            Image bg = hudCoinContainer.GetComponent<Image>();
-            if (bg != null) bg.color = Color.clear;
-
-            if (hudCoinIcon != null)
-            {
-                hudCoinIcon.sprite = LoadShadowAshIconSprite();
-                hudCoinIcon.preserveAspect = true;
-                RectTransform iconRect = hudCoinIcon.GetComponent<RectTransform>();
-                if (iconRect != null)
-                {
-                    iconRect.anchorMin = new Vector2(0f, 0.5f);
-                    iconRect.anchorMax = new Vector2(0f, 0.5f);
-                    iconRect.pivot = new Vector2(0f, 0.5f);
-                    iconRect.anchoredPosition = new Vector2(0f, 0f);
-                    iconRect.sizeDelta = new Vector2(58f, 58f);
-                }
-            }
-
             if (hudCoinText != null)
             {
+                hudCoinText.font = font;
                 hudCoinText.fontSize = 38;
                 hudCoinText.fontStyle = FontStyles.Bold;
-                hudCoinText.color = Color.white;
-                RectTransform textRect = hudCoinText.GetComponent<RectTransform>();
-                if (textRect != null)
-                {
-                    textRect.anchorMin = new Vector2(0f, 0.5f);
-                    textRect.anchorMax = new Vector2(1f, 0.5f);
-                    textRect.pivot = new Vector2(0f, 0.5f);
-                    textRect.anchoredPosition = new Vector2(70f, 0f);
-                    textRect.sizeDelta = new Vector2(130f, 56f);
-                }
             }
-
-            Transform oldBtn = hudCoinContainer.transform.Find("LevelUpHUDButton");
-            if (oldBtn != null) oldBtn.gameObject.SetActive(false);
         }
 
-        // 2. ساخت پنجره ارتقا (Upgrade Modal Window)
+        // 2. ساخت پنجره ارتقا با استایل دقیق منوهای بازی (گوتیک دارک فانتزی)
         if (upgradePanel == null)
         {
-            upgradePanel = new GameObject("Upgrade_Modal_Panel", typeof(RectTransform));
+            // آبجکت والد کلی پنجره ارتقا شامل پس‌زمینه نیمه‌شفاف تیره
+            upgradePanel = new GameObject("UpgradeMenu_Overlay", typeof(RectTransform));
             upgradePanel.transform.SetParent(canvas.transform, false);
-            RectTransform panelRect = upgradePanel.GetComponent<RectTransform>();
-            panelRect.anchorMin = new Vector2(0.5f, 0.5f);
-            panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-            panelRect.pivot = new Vector2(0.5f, 0.5f);
-            panelRect.sizeDelta = new Vector2(580f, 620f);
-            panelRect.anchoredPosition = Vector2.zero;
+            RectTransform overlayRt = upgradePanel.GetComponent<RectTransform>();
+            overlayRt.anchorMin = Vector2.zero;
+            overlayRt.anchorMax = Vector2.one;
+            overlayRt.sizeDelta = Vector2.zero;
 
-            // پس‌زمینه پنل
-            Image panelBg = upgradePanel.AddComponent<Image>();
-            panelBg.color = new Color(0.08f, 0.1f, 0.14f, 0.96f);
+            Image backdrop = upgradePanel.AddComponent<Image>();
+            backdrop.color = new Color(0f, 0f, 0f, 0.72f); // تطابق با پس‌زمینه PausePanel
 
-            // عنوان پنجره
-            CreateText(upgradePanel.transform, "Title", "✨ ارتقای مهارت و لول‌آپ ✨", font, 28, FontStyles.Bold, new Color(1f, 0.85f, 0.25f, 1f),
-                new Vector2(0f, 260f), new Vector2(500f, 40f));
+            // پنل کادر اصلی با فریم منوهای بازی (Assets/UI/3.png)
+            GameObject windowObj = new GameObject("Main_Window", typeof(RectTransform));
+            windowObj.transform.SetParent(upgradePanel.transform, false);
+            RectTransform winRt = windowObj.GetComponent<RectTransform>();
+            winRt.anchorMin = new Vector2(0.5f, 0.5f);
+            winRt.anchorMax = new Vector2(0.5f, 0.5f);
+            winRt.pivot = new Vector2(0.5f, 0.5f);
+            winRt.anchoredPosition = Vector2.zero;
+            winRt.sizeDelta = new Vector2(560f, 530f);
 
-            // موجودی سکه در منو
-            menuCoinBalanceText = CreateText(upgradePanel.transform, "CoinBalance", "خاکستر روح: 0", font, 20, FontStyles.Normal, Color.white,
-                new Vector2(0f, 215f), new Vector2(400f, 32f));
+            Image winBg = windowObj.AddComponent<Image>();
+            if (menuFrameSprite != null)
+            {
+                winBg.sprite = menuFrameSprite;
+                winBg.type = Image.Type.Simple;
+                winBg.color = Color.white;
+            }
+            else
+            {
+                winBg.color = new Color(0.10f, 0.12f, 0.18f, 0.98f);
+            }
 
-            // تب‌های انتخاب هیرو (شوالیه و کماندار)
-            GameObject tabsObj = new GameObject("HeroTabs", typeof(RectTransform));
-            tabsObj.transform.SetParent(upgradePanel.transform, false);
-            RectTransform tabsRect = tabsObj.GetComponent<RectTransform>();
-            tabsRect.anchoredPosition = new Vector2(0f, 165f);
-            tabsRect.sizeDelta = new Vector2(460f, 44f);
+            // تیتر منو: UPGRADES با رنگ طلایی چشم‌نواز
+            CreateText(windowObj.transform, "Title", "UPGRADES", font, 28, FontStyles.Bold, new Color(0.96f, 0.82f, 0.35f, 1f),
+                new Vector2(0f, 210f), new Vector2(400f, 38f));
 
-            // دکمه تب شوالیه
-            knightTabButton = CreateTabButton(tabsObj.transform, "KnightTab", "⚔️ شوالیه (Knight)", font, new Vector2(-115f, 0f), out knightTabText);
+            // بالانس سکه / خاکستر در پنجره
+            menuCoinBalanceText = CreateText(windowObj.transform, "AshBalance", "SHADOW ASH: 0", font, 18, FontStyles.Bold,
+                new Color(0.85f, 0.75f, 1f, 1f), new Vector2(0f, 175f), new Vector2(400f, 30f));
+
+            // ردیف تب انتخاب کاراکتر (Knight / Archer)
+            GameObject tabsObj = new GameObject("TabsRow", typeof(RectTransform));
+            tabsObj.transform.SetParent(windowObj.transform, false);
+            RectTransform tabsRt = tabsObj.GetComponent<RectTransform>();
+            tabsRt.anchoredPosition = new Vector2(0f, 130f);
+            tabsRt.sizeDelta = new Vector2(460f, 40f);
+
+            knightTabButton = CreateMenuStyledButton(tabsObj.transform, "KnightTab", "KNIGHT", font, new Vector2(-115f, 0f), new Vector2(210f, 38f), out knightTabText);
             knightTabButton.onClick.AddListener(() => SelectHero(PlayerStateMachine.PlayerType.Knight));
 
-            // دکمه تب کماندار
-            archerTabButton = CreateTabButton(tabsObj.transform, "ArcherTab", "🏹 کماندار (Archer)", font, new Vector2(115f, 0f), out archerTabText);
+            archerTabButton = CreateMenuStyledButton(tabsObj.transform, "ArcherTab", "ARCHER", font, new Vector2(115f, 0f), new Vector2(210f, 38f), out archerTabText);
             archerTabButton.onClick.AddListener(() => SelectHero(PlayerStateMachine.PlayerType.Archer));
 
-            // ۳ کارت ارتقا: استامینا، هلث، دمیج
-            CreateStatCardUI(upgradePanel.transform, "Card_Stamina", "⚡ بازیابی استامینا (Stamina Regen)", font, new Vector2(0f, 70f),
+            // ۳ کارت ارتقا منطبق بر تم منوهای دارک فانتزی
+            CreateStatCardUI(windowObj.transform, "Card_Stamina", "STAMINA REGEN", font, new Vector2(0f, 55f),
                 out staminaLevelText, out staminaValuesText, out staminaUpgradeBtn, out staminaBtnText);
             staminaUpgradeBtn.onClick.AddListener(OnClickUpgradeStamina);
 
-            CreateStatCardUI(upgradePanel.transform, "Card_Health", "❤️ حداکثر سلامتی (Max Health)", font, new Vector2(0f, -40f),
+            CreateStatCardUI(windowObj.transform, "Card_Health", "MAX HEALTH", font, new Vector2(0f, -40f),
                 out healthLevelText, out healthValuesText, out healthUpgradeBtn, out healthBtnText);
             healthUpgradeBtn.onClick.AddListener(OnClickUpgradeHealth);
 
-            CreateStatCardUI(upgradePanel.transform, "Card_Damage", "⚔️ قدرت ضربه و حمله (Attack Damage)", font, new Vector2(0f, -150f),
+            CreateStatCardUI(windowObj.transform, "Card_Damage", "ATTACK DAMAGE", font, new Vector2(0f, -135f),
                 out damageLevelText, out damageValuesText, out damageUpgradeBtn, out damageBtnText);
             damageUpgradeBtn.onClick.AddListener(OnClickUpgradeDamage);
 
-            // دکمه بستن (X)
-            GameObject closeObj = new GameObject("CloseButton", typeof(RectTransform));
-            closeObj.transform.SetParent(upgradePanel.transform, false);
-            RectTransform closeRect = closeObj.GetComponent<RectTransform>();
-            closeRect.anchorMin = new Vector2(1f, 1f);
-            closeRect.anchorMax = new Vector2(1f, 1f);
-            closeRect.pivot = new Vector2(1f, 1f);
-            closeRect.anchoredPosition = new Vector2(-12f, -12f);
-            closeRect.sizeDelta = new Vector2(42f, 42f);
-            Image closeBg = closeObj.AddComponent<Image>();
-            closeBg.color = new Color(0.7f, 0.2f, 0.2f, 0.9f);
-            closeButton = closeObj.AddComponent<Button>();
+            // دکمه بستن (CLOSE) در پایین به استایل دکمه‌های Resume/Restart منوی بازی
+            TMP_Text closeBtnText;
+            closeButton = CreateMenuStyledButton(windowObj.transform, "CloseBtn", "CLOSE", font, new Vector2(0f, -225f), new Vector2(180f, 40f), out closeBtnText);
             closeButton.onClick.AddListener(CloseMenu);
 
-            CreateText(closeObj.transform, "Txt", "✕", font, 24, FontStyles.Bold, Color.white, Vector2.zero, new Vector2(40f, 40f));
-
-            // دکمه بستن پایین
-            GameObject bottomCloseObj = new GameObject("BottomCloseBtn", typeof(RectTransform));
-            bottomCloseObj.transform.SetParent(upgradePanel.transform, false);
-            RectTransform bcRect = bottomCloseObj.GetComponent<RectTransform>();
-            bcRect.anchoredPosition = new Vector2(0f, -250f);
-            bcRect.sizeDelta = new Vector2(180f, 40f);
-            Image bcImg = bottomCloseObj.AddComponent<Image>();
-            bcImg.color = new Color(0.25f, 0.3f, 0.4f, 0.9f);
-            Button bcBtn = bottomCloseObj.AddComponent<Button>();
-            bcBtn.onClick.AddListener(CloseMenu);
-            CreateText(bottomCloseObj.transform, "Txt", "بستن (Close)", font, 18, FontStyles.Normal, Color.white, Vector2.zero, new Vector2(180f, 40f));
+            // دکمه X کوچک بالا راست
+            GameObject xCloseObj = new GameObject("XCloseBtn", typeof(RectTransform));
+            xCloseObj.transform.SetParent(windowObj.transform, false);
+            RectTransform xRt = xCloseObj.GetComponent<RectTransform>();
+            xRt.anchorMin = new Vector2(1f, 1f);
+            xRt.anchorMax = new Vector2(1f, 1f);
+            xRt.pivot = new Vector2(1f, 1f);
+            xRt.anchoredPosition = new Vector2(-15f, -15f);
+            xRt.sizeDelta = new Vector2(36f, 36f);
+            Image xImg = xCloseObj.AddComponent<Image>();
+            xImg.color = new Color(0.6f, 0.18f, 0.18f, 0.9f);
+            Button xBtn = xCloseObj.AddComponent<Button>();
+            xBtn.onClick.AddListener(CloseMenu);
+            CreateText(xCloseObj.transform, "Txt", "X", font, 20, FontStyles.Bold, Color.white, Vector2.zero, new Vector2(36f, 36f));
         }
     }
 
-    private Button CreateTabButton(Transform parent, string name, string label, TMP_FontAsset font, Vector2 pos, out TMP_Text textComp)
+    private Button CreateMenuStyledButton(Transform parent, string name, string label, TMP_FontAsset font, Vector2 pos, Vector2 size, out TMP_Text textComp)
     {
         GameObject obj = new GameObject(name, typeof(RectTransform));
         obj.transform.SetParent(parent, false);
         RectTransform rt = obj.GetComponent<RectTransform>();
         rt.anchoredPosition = pos;
-        rt.sizeDelta = new Vector2(210f, 42f);
+        rt.sizeDelta = size;
 
         Image img = obj.AddComponent<Image>();
-        img.color = new Color(0.2f, 0.25f, 0.35f, 0.9f);
+        img.color = new Color(0.18f, 0.2f, 0.26f, 0.92f);
         Button btn = obj.AddComponent<Button>();
+
+        ColorBlock cb = btn.colors;
+        cb.normalColor = new Color(0.18f, 0.2f, 0.26f, 0.92f);
+        cb.highlightedColor = new Color(0.35f, 0.4f, 0.5f, 1f);
+        cb.pressedColor = new Color(0.12f, 0.14f, 0.18f, 1f);
+        btn.colors = cb;
 
         GameObject txtObj = new GameObject("Text", typeof(RectTransform));
         txtObj.transform.SetParent(obj.transform, false);
@@ -683,7 +741,7 @@ public class UpgradeUI : MonoBehaviour
         tRt.sizeDelta = Vector2.zero;
         textComp = txtObj.AddComponent<TextMeshProUGUI>();
         textComp.font = font;
-        textComp.fontSize = 17;
+        textComp.fontSize = 18;
         textComp.fontStyle = FontStyles.Bold;
         textComp.alignment = TextAlignmentOptions.Center;
         textComp.color = Color.white;
@@ -699,32 +757,32 @@ public class UpgradeUI : MonoBehaviour
         card.transform.SetParent(parent, false);
         RectTransform cardRt = card.GetComponent<RectTransform>();
         cardRt.anchoredPosition = pos;
-        cardRt.sizeDelta = new Vector2(510f, 95f);
+        cardRt.sizeDelta = new Vector2(490f, 82f);
 
         Image cardBg = card.AddComponent<Image>();
-        cardBg.color = new Color(0.12f, 0.15f, 0.22f, 0.95f);
+        cardBg.color = new Color(0.08f, 0.09f, 0.14f, 0.92f);
 
-        // عنوان ویژگی
-        CreateText(card.transform, "Title", title, font, 18, FontStyles.Bold, new Color(0.95f, 0.85f, 0.4f, 1f),
-            new Vector2(-90f, 24f), new Vector2(300f, 30f), TextAlignmentOptions.MidlineLeft);
+        // تیتر ویژگی
+        CreateText(card.transform, "Title", title, font, 16, FontStyles.Bold, new Color(0.96f, 0.82f, 0.35f, 1f),
+            new Vector2(-95f, 20f), new Vector2(270f, 26f), TextAlignmentOptions.MidlineLeft);
 
         // لول و پیشرفت
-        levelTxt = CreateText(card.transform, "Level", "سطح 0 / 5", font, 14, FontStyles.Normal, new Color(0.85f, 0.85f, 0.85f, 1f),
-            new Vector2(-90f, -2f), new Vector2(300f, 24f), TextAlignmentOptions.MidlineLeft);
+        levelTxt = CreateText(card.transform, "Level", "LVL 0/5", font, 13, FontStyles.Normal, new Color(0.85f, 0.85f, 0.85f, 1f),
+            new Vector2(-95f, -2f), new Vector2(270f, 22f), TextAlignmentOptions.MidlineLeft);
 
         // مقادیر فعلی و بعدی
-        valuesTxt = CreateText(card.transform, "Values", "فعلی ➔ بعدی", font, 13, FontStyles.Normal, new Color(0.7f, 0.8f, 0.9f, 1f),
-            new Vector2(-90f, -26f), new Vector2(300f, 22f), TextAlignmentOptions.MidlineLeft);
+        valuesTxt = CreateText(card.transform, "Values", "CURRENT ➔ NEXT", font, 13, FontStyles.Normal, new Color(0.7f, 0.85f, 1f, 1f),
+            new Vector2(-95f, -24f), new Vector2(270f, 22f), TextAlignmentOptions.MidlineLeft);
 
         // دکمه ارتقا
         GameObject btnObj = new GameObject("UpgradeBtn", typeof(RectTransform));
         btnObj.transform.SetParent(card.transform, false);
         RectTransform btnRt = btnObj.GetComponent<RectTransform>();
-        btnRt.anchoredPosition = new Vector2(175f, 0f);
-        btnRt.sizeDelta = new Vector2(125f, 46f);
+        btnRt.anchoredPosition = new Vector2(165f, 0f);
+        btnRt.sizeDelta = new Vector2(130f, 44f);
 
         Image btnImg = btnObj.AddComponent<Image>();
-        btnImg.color = new Color(0.85f, 0.65f, 0.1f, 1f);
+        btnImg.color = new Color(0.85f, 0.65f, 0.15f, 1f);
         upgradeBtn = btnObj.AddComponent<Button>();
 
         GameObject bTxtObj = new GameObject("Text", typeof(RectTransform));
@@ -735,11 +793,11 @@ public class UpgradeUI : MonoBehaviour
         bTxtRt.sizeDelta = Vector2.zero;
         btnTxt = bTxtObj.AddComponent<TextMeshProUGUI>();
         btnTxt.font = font;
-        btnTxt.fontSize = 16;
+        btnTxt.fontSize = 15;
         btnTxt.fontStyle = FontStyles.Bold;
         btnTxt.alignment = TextAlignmentOptions.Center;
         btnTxt.color = Color.black;
-        btnTxt.text = "ارتقا (5 🪙)";
+        btnTxt.text = "UPGRADE";
     }
 
     private TMP_Text CreateText(Transform parent, string name, string text, TMP_FontAsset font, float size, FontStyles style, Color color,

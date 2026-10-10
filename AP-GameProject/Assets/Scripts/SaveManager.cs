@@ -225,7 +225,12 @@ public class SaveManager : MonoBehaviour
                 if (player.playerType == PlayerStateMachine.PlayerType.Knight)
                 {
                     player.transform.position = data.knightPosition;
-                    player.currentHealth = data.knightHealth;
+                    player.isDead = false;
+                    player.currentHealth = player.maxHealth;
+                    Collider2D col = player.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = true;
+                    if (!PlayerStateMachine.ActivePlayers.Contains(player)) PlayerStateMachine.ActivePlayers.Add(player);
+
                     if (data.knightWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.knightLayer;
@@ -238,7 +243,12 @@ public class SaveManager : MonoBehaviour
                 else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
                 {
                     player.transform.position = data.archerPosition;
-                    player.currentHealth = data.archerHealth;
+                    player.isDead = false;
+                    player.currentHealth = player.maxHealth;
+                    Collider2D col = player.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = true;
+                    if (!PlayerStateMachine.ActivePlayers.Contains(player)) PlayerStateMachine.ActivePlayers.Add(player);
+
                     if (data.archerWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.archerLayer;

@@ -63,6 +63,10 @@ public class GameOverManager : MonoBehaviour
 
     public void RestartGame()
     {
+        if (UpgradeUI.Instance != null)
+        {
+            UpgradeUI.Instance.CloseMenu();
+        }
         Time.timeScale = 1f;
         isGameOver = false;
         isPaused = false;

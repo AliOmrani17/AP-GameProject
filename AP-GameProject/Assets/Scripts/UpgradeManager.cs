@@ -187,6 +187,12 @@ public class UpgradeManager : MonoBehaviour
         PlayUpgradeSound();
         ApplyAllUpgradesToActivePlayers();
 
+        if (UpgradeUI.Instance != null)
+        {
+            UpgradeUI.Instance.RefreshHUD();
+            UpgradeUI.Instance.RefreshUpgradeMenu();
+        }
+
         OnCoinsChanged?.Invoke();
         OnUpgradeApplied?.Invoke();
         return true;

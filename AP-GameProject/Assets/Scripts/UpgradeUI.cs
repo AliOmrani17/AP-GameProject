@@ -424,7 +424,7 @@ public class UpgradeUI : MonoBehaviour
 
         Sprite coinSprite = LoadShadowAshIconSprite();
 
-        // 1. ساخت ابزارک سکه در HUD به استایل کراش باندیکوت (بالا وسط، بدون بک‌گراند، آیکون و عدد)
+        // 1. ساخت ابزارک سکه در HUD به استایل کراش باندیکوت (بالا وسط، بدون بک‌گراند، آیکون و عدد بزرگ)
         if (hudCoinContainer == null)
         {
             hudCoinContainer = new GameObject("HUD_Coin_Widget", typeof(RectTransform));
@@ -433,10 +433,10 @@ public class UpgradeUI : MonoBehaviour
             hudRect.anchorMin = new Vector2(0.5f, 1f);
             hudRect.anchorMax = new Vector2(0.5f, 1f);
             hudRect.pivot = new Vector2(0.5f, 1f);
-            hudRect.anchoredPosition = new Vector2(0f, -18f);
-            hudRect.sizeDelta = new Vector2(160f, 48f);
+            hudRect.anchoredPosition = new Vector2(0f, -22f);
+            hudRect.sizeDelta = new Vector2(260f, 80f);
 
-            // آیکون اسپرایت Shadow Ash
+            // آیکون بزرگ Shadow Ash
             GameObject iconObj = new GameObject("ShadowAsh_Icon", typeof(RectTransform));
             iconObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform iconRect = iconObj.GetComponent<RectTransform>();
@@ -444,48 +444,48 @@ public class UpgradeUI : MonoBehaviour
             iconRect.anchorMax = new Vector2(0f, 0.5f);
             iconRect.pivot = new Vector2(0f, 0.5f);
             iconRect.anchoredPosition = new Vector2(0f, 0f);
-            iconRect.sizeDelta = new Vector2(46f, 46f);
+            iconRect.sizeDelta = new Vector2(76f, 76f);
             hudCoinIcon = iconObj.AddComponent<Image>();
             hudCoinIcon.preserveAspect = true;
             hudCoinIcon.sprite = LoadShadowAshIconSprite();
             if (hudCoinIcon.sprite == null) hudCoinIcon.color = new Color(0.85f, 0.88f, 1f, 1f);
 
-            // عدد موجودی بقل آیکون (مشابه کراش باندیکوت)
+            // عدد بزرگ و بولد (استایل کراش باندیکوت)
             GameObject textObj = new GameObject("ShadowAsh_CountText", typeof(RectTransform));
             textObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform textRect = textObj.GetComponent<RectTransform>();
             textRect.anchorMin = new Vector2(0f, 0.5f);
             textRect.anchorMax = new Vector2(1f, 0.5f);
             textRect.pivot = new Vector2(0f, 0.5f);
-            textRect.anchoredPosition = new Vector2(52f, 0f);
-            textRect.sizeDelta = new Vector2(108f, 48f);
+            textRect.anchoredPosition = new Vector2(88f, 0f);
+            textRect.sizeDelta = new Vector2(160f, 68f);
             hudCoinText = textObj.AddComponent<TextMeshProUGUI>();
             hudCoinText.font = font;
-            hudCoinText.fontSize = 32;
+            hudCoinText.fontSize = 48;
             hudCoinText.fontStyle = FontStyles.Bold;
             hudCoinText.alignment = TextAlignmentOptions.MidlineLeft;
             hudCoinText.color = Color.white;
             hudCoinText.text = "0";
 
-            // امکان کلیک روی ویجت جهت باز کردن پنجره ارتقا (بدون هیچ دکمه یا پس‌زمینه گرافیکی مزاحم)
+            // قابلیت کلیک روی ویجت جهت باز کردن منوی ارتقا بدون داشتن دکمه و بک‌گراند اضافی
             Button clickArea = hudCoinContainer.AddComponent<Button>();
             clickArea.transition = Selectable.Transition.None;
             clickArea.onClick.AddListener(ToggleMenu);
         }
         else
         {
-            // به‌روزرسانی در صورت وجود از قبل
+            // به‌روزرسانی ابعاد ابزارک موجود
             RectTransform hudRect = hudCoinContainer.GetComponent<RectTransform>();
             if (hudRect != null)
             {
                 hudRect.anchorMin = new Vector2(0.5f, 1f);
                 hudRect.anchorMax = new Vector2(0.5f, 1f);
                 hudRect.pivot = new Vector2(0.5f, 1f);
-                hudRect.anchoredPosition = new Vector2(0f, -18f);
-                hudRect.sizeDelta = new Vector2(160f, 48f);
+                hudRect.anchoredPosition = new Vector2(0f, -22f);
+                hudRect.sizeDelta = new Vector2(260f, 80f);
             }
 
-            // حذف پس‌زمینه در صورت وجود
+            // تضمین حذف پس‌زمینه
             Image bg = hudCoinContainer.GetComponent<Image>();
             if (bg != null) bg.color = Color.clear;
 
@@ -500,13 +500,13 @@ public class UpgradeUI : MonoBehaviour
                     iconRect.anchorMax = new Vector2(0f, 0.5f);
                     iconRect.pivot = new Vector2(0f, 0.5f);
                     iconRect.anchoredPosition = new Vector2(0f, 0f);
-                    iconRect.sizeDelta = new Vector2(46f, 46f);
+                    iconRect.sizeDelta = new Vector2(76f, 76f);
                 }
             }
 
             if (hudCoinText != null)
             {
-                hudCoinText.fontSize = 32;
+                hudCoinText.fontSize = 48;
                 hudCoinText.fontStyle = FontStyles.Bold;
                 hudCoinText.color = Color.white;
                 RectTransform textRect = hudCoinText.GetComponent<RectTransform>();
@@ -515,8 +515,8 @@ public class UpgradeUI : MonoBehaviour
                     textRect.anchorMin = new Vector2(0f, 0.5f);
                     textRect.anchorMax = new Vector2(1f, 0.5f);
                     textRect.pivot = new Vector2(0f, 0.5f);
-                    textRect.anchoredPosition = new Vector2(52f, 0f);
-                    textRect.sizeDelta = new Vector2(108f, 48f);
+                    textRect.anchoredPosition = new Vector2(88f, 0f);
+                    textRect.sizeDelta = new Vector2(160f, 68f);
                 }
             }
 

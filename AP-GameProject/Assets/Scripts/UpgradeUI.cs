@@ -244,7 +244,7 @@ public class UpgradeUI : MonoBehaviour
 
         if (hudCoinIcon != null && hudCoinIcon.sprite == null)
         {
-            Sprite s = LoadSoulIconSprite();
+            Sprite s = LoadShadowAshIconSprite();
             if (s != null)
             {
                 hudCoinIcon.sprite = s;
@@ -368,20 +368,23 @@ public class UpgradeUI : MonoBehaviour
     }
 
     #region Auto-Construct UI Runtime Hierarchy
-        public static Sprite LoadSoulIconSprite()
+    public static Sprite LoadShadowAshIconSprite()
     {
-        Sprite s = Resources.Load<Sprite>("AshenHumanity");
+        Sprite s = Resources.Load<Sprite>("ShadowAsh");
         if (s != null) return s;
 
-        Sprite[] all = Resources.LoadAll<Sprite>("AshenHumanity");
+        s = Resources.Load<Sprite>("ShadowAsh/ShadowAsh_0");
+        if (s != null) return s;
+
+        Sprite[] all = Resources.LoadAll<Sprite>("ShadowAsh");
         if (all != null && all.Length > 0 && all[0] != null) return all[0];
 
         // جستجوی مستقیم در پوشه پروژه برای تضمین بارگذاری فوری
         string[] candidatePaths = new string[]
         {
-            Path.Combine(Application.dataPath, "Resources", "AshenHumanity.png"),
-            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "UI", "AshenHumanity_128.png"),
-            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "UI", "AshenHumanity_SoulIcon.png")
+            Path.Combine(Application.dataPath, "Resources", "ShadowAsh.png"),
+            Path.Combine(Application.dataPath, "Resources", "ShadowAsh", "ShadowAsh_0.png"),
+            Path.Combine(Application.dataPath, "Sprites", "AshDrops", "ShadowAsh", "ShadowAsh_0.png")
         };
 
         foreach (string p in candidatePaths)
@@ -419,9 +422,9 @@ public class UpgradeUI : MonoBehaviour
         TMP_FontAsset font = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
         if (font == null) font = TMP_Settings.defaultFontAsset;
 
-        Sprite coinSprite = LoadSoulIconSprite();
+        Sprite coinSprite = LoadShadowAshIconSprite();
 
-        // 1. ساخت ابزارک سکه در HUD (گوشه بالا وسط/راست)
+        // 1. ساخت ابزارک سکه در HUD به استایل کراش باندیکوت (بالا وسط، بدون بک‌گراند، آیکون و عدد)
         if (hudCoinContainer == null)
         {
             hudCoinContainer = new GameObject("HUD_Coin_Widget", typeof(RectTransform));
@@ -430,71 +433,95 @@ public class UpgradeUI : MonoBehaviour
             hudRect.anchorMin = new Vector2(0.5f, 1f);
             hudRect.anchorMax = new Vector2(0.5f, 1f);
             hudRect.pivot = new Vector2(0.5f, 1f);
-            hudRect.anchoredPosition = new Vector2(0f, -15f);
-            hudRect.sizeDelta = new Vector2(240f, 48f);
+            hudRect.anchoredPosition = new Vector2(0f, -18f);
+            hudRect.sizeDelta = new Vector2(160f, 48f);
 
-            // پس‌زمینه نیمه‌شفاف شیک
-            Image bg = hudCoinContainer.AddComponent<Image>();
-            bg.color = new Color(0.06f, 0.08f, 0.14f, 0.90f);
-
-            // آیکون سکه
-            GameObject iconObj = new GameObject("CoinIcon", typeof(RectTransform));
+            // آیکون اسپرایت Shadow Ash
+            GameObject iconObj = new GameObject("ShadowAsh_Icon", typeof(RectTransform));
             iconObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform iconRect = iconObj.GetComponent<RectTransform>();
             iconRect.anchorMin = new Vector2(0f, 0.5f);
             iconRect.anchorMax = new Vector2(0f, 0.5f);
             iconRect.pivot = new Vector2(0f, 0.5f);
-            iconRect.anchoredPosition = new Vector2(10f, 0f);
-            iconRect.sizeDelta = new Vector2(38f, 38f);
+            iconRect.anchoredPosition = new Vector2(0f, 0f);
+            iconRect.sizeDelta = new Vector2(46f, 46f);
             hudCoinIcon = iconObj.AddComponent<Image>();
             hudCoinIcon.preserveAspect = true;
-            if (coinSprite != null) hudCoinIcon.sprite = coinSprite;
-            else hudCoinIcon.color = new Color(0.88f, 0.92f, 1f, 1f);
+            hudCoinIcon.sprite = LoadShadowAshIconSprite();
+            if (hudCoinIcon.sprite == null) hudCoinIcon.color = new Color(0.85f, 0.88f, 1f, 1f);
 
-            // متن تعداد سکه
-            GameObject textObj = new GameObject("CoinCountText", typeof(RectTransform));
+            // عدد موجودی بقل آیکون (مشابه کراش باندیکوت)
+            GameObject textObj = new GameObject("ShadowAsh_CountText", typeof(RectTransform));
             textObj.transform.SetParent(hudCoinContainer.transform, false);
             RectTransform textRect = textObj.GetComponent<RectTransform>();
-            textRect.anchorMin = new Vector2(0f, 0f);
-            textRect.anchorMax = new Vector2(0.6f, 1f);
-            textRect.anchoredPosition = new Vector2(50f, 0f);
-            textRect.sizeDelta = new Vector2(80f, 40f);
+            textRect.anchorMin = new Vector2(0f, 0.5f);
+            textRect.anchorMax = new Vector2(1f, 0.5f);
+            textRect.pivot = new Vector2(0f, 0.5f);
+            textRect.anchoredPosition = new Vector2(52f, 0f);
+            textRect.sizeDelta = new Vector2(108f, 48f);
             hudCoinText = textObj.AddComponent<TextMeshProUGUI>();
             hudCoinText.font = font;
-            hudCoinText.fontSize = 26;
+            hudCoinText.fontSize = 32;
             hudCoinText.fontStyle = FontStyles.Bold;
             hudCoinText.alignment = TextAlignmentOptions.MidlineLeft;
-            hudCoinText.color = new Color(0.92f, 0.95f, 1f, 1f);
+            hudCoinText.color = Color.white;
             hudCoinText.text = "0";
 
-            // دکمه لول‌آپ در هاد
-            GameObject btnObj = new GameObject("LevelUpHUDButton", typeof(RectTransform));
-            btnObj.transform.SetParent(hudCoinContainer.transform, false);
-            RectTransform btnRect = btnObj.GetComponent<RectTransform>();
-            btnRect.anchorMin = new Vector2(1f, 0.5f);
-            btnRect.anchorMax = new Vector2(1f, 0.5f);
-            btnRect.pivot = new Vector2(1f, 0.5f);
-            btnRect.anchoredPosition = new Vector2(-6f, 0f);
-            btnRect.sizeDelta = new Vector2(84f, 36f);
+            // امکان کلیک روی ویجت جهت باز کردن پنجره ارتقا (بدون هیچ دکمه یا پس‌زمینه گرافیکی مزاحم)
+            Button clickArea = hudCoinContainer.AddComponent<Button>();
+            clickArea.transition = Selectable.Transition.None;
+            clickArea.onClick.AddListener(ToggleMenu);
+        }
+        else
+        {
+            // به‌روزرسانی در صورت وجود از قبل
+            RectTransform hudRect = hudCoinContainer.GetComponent<RectTransform>();
+            if (hudRect != null)
+            {
+                hudRect.anchorMin = new Vector2(0.5f, 1f);
+                hudRect.anchorMax = new Vector2(0.5f, 1f);
+                hudRect.pivot = new Vector2(0.5f, 1f);
+                hudRect.anchoredPosition = new Vector2(0f, -18f);
+                hudRect.sizeDelta = new Vector2(160f, 48f);
+            }
 
-            Image btnImg = btnObj.AddComponent<Image>();
-            btnImg.color = new Color(0.24f, 0.22f, 0.38f, 0.95f);
-            hudUpgradeButton = btnObj.AddComponent<Button>();
-            hudUpgradeButton.onClick.AddListener(ToggleMenu);
+            // حذف پس‌زمینه در صورت وجود
+            Image bg = hudCoinContainer.GetComponent<Image>();
+            if (bg != null) bg.color = Color.clear;
 
-            GameObject btnTxtObj = new GameObject("Text", typeof(RectTransform));
-            btnTxtObj.transform.SetParent(btnObj.transform, false);
-            RectTransform btnTxtRect = btnTxtObj.GetComponent<RectTransform>();
-            btnTxtRect.anchorMin = Vector2.zero;
-            btnTxtRect.anchorMax = Vector2.one;
-            btnTxtRect.sizeDelta = Vector2.zero;
-            TMP_Text bTxt = btnTxtObj.AddComponent<TextMeshProUGUI>();
-            bTxt.font = font;
-            bTxt.fontSize = 15;
-            bTxt.fontStyle = FontStyles.Bold;
-            bTxt.alignment = TextAlignmentOptions.Center;
-            bTxt.color = Color.black;
-            bTxt.text = "ارتقا (U)";
+            if (hudCoinIcon != null)
+            {
+                hudCoinIcon.sprite = LoadShadowAshIconSprite();
+                hudCoinIcon.preserveAspect = true;
+                RectTransform iconRect = hudCoinIcon.GetComponent<RectTransform>();
+                if (iconRect != null)
+                {
+                    iconRect.anchorMin = new Vector2(0f, 0.5f);
+                    iconRect.anchorMax = new Vector2(0f, 0.5f);
+                    iconRect.pivot = new Vector2(0f, 0.5f);
+                    iconRect.anchoredPosition = new Vector2(0f, 0f);
+                    iconRect.sizeDelta = new Vector2(46f, 46f);
+                }
+            }
+
+            if (hudCoinText != null)
+            {
+                hudCoinText.fontSize = 32;
+                hudCoinText.fontStyle = FontStyles.Bold;
+                hudCoinText.color = Color.white;
+                RectTransform textRect = hudCoinText.GetComponent<RectTransform>();
+                if (textRect != null)
+                {
+                    textRect.anchorMin = new Vector2(0f, 0.5f);
+                    textRect.anchorMax = new Vector2(1f, 0.5f);
+                    textRect.pivot = new Vector2(0f, 0.5f);
+                    textRect.anchoredPosition = new Vector2(52f, 0f);
+                    textRect.sizeDelta = new Vector2(108f, 48f);
+                }
+            }
+
+            Transform oldBtn = hudCoinContainer.transform.Find("LevelUpHUDButton");
+            if (oldBtn != null) oldBtn.gameObject.SetActive(false);
         }
 
         // 2. ساخت پنجره ارتقا (Upgrade Modal Window)

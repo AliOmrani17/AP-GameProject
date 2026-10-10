@@ -11,6 +11,8 @@ TagManager:
   - box
   - Wall
   - Obstacle
+  - Enemy
+  - Arrow
   layers:
   - Default
   - TransparentFX

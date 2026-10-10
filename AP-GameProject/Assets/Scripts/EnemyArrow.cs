@@ -30,7 +30,18 @@ public class EnemyArrow : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy") || collision.CompareTag("Arrow")) return;
+        // نادیده گرفتن برخورد تیر با سایر دشمنان یا سایر تیرها (بدون وابستگی شکننده به تگ)
+        if (collision.GetComponent<EnemyBase>() != null || 
+            collision.GetComponent<EnemyArrow>() != null || 
+            collision.GetComponent<Arrow>() != null)
+        {
+            return;
+        }
+
+        if (SafeCompareTag(collision, "Enemy") || SafeCompareTag(collision, "Arrow")) 
+        {
+            return;
+        }
 
         PlayerStateMachine player = collision.GetComponent<PlayerStateMachine>();
 
@@ -49,9 +60,21 @@ public class EnemyArrow : MonoBehaviour
                 Destroy(gameObject);
             }
         }
-        else if (collision.CompareTag("Obstacle") || collision.CompareTag("Wall"))
+        else if (SafeCompareTag(collision, "Obstacle") || SafeCompareTag(collision, "Wall"))
         {
             Destroy(gameObject);
+        }
+    }
+
+    private bool SafeCompareTag(Collider2D col, string tag)
+    {
+        try
+        {
+            return col.CompareTag(tag);
+        }
+        catch
+        {
+            return false;
         }
     }
 }

@@ -9,6 +9,9 @@ public class EnemyDeathState : EnemyState
         enemy.isDead = true;
         enemy.Rb.linearVelocity = Vector2.zero;
 
+        // مخفی کردن قطعی هلث بار بالای سر دشمن بلافاصله پس از مرگ
+        enemy.HideHealthBar();
+
         Collider2D collider = enemy.GetComponent<Collider2D>();
         if (collider != null)
         {

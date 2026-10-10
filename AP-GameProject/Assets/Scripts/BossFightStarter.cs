@@ -84,30 +84,40 @@ public class BossFightStarter : MonoBehaviour
             boss.gameObject.SetActive(true);
         }
 
-        if (boss != null)
+        if (!CutsceneManager.cutscenesDisabled)
         {
-            yield return null;
-            boss.SetCutsceneMode(true);
-        }
-
-        if (CutsceneManager.Instance != null && cutsceneEvents.Count > 0)
-        {
-            CutsceneManager.Instance.StartCutscene(cutsceneEvents);
-        }
-
-        yield return new WaitForSeconds(0.5f);
-
-        if (CutsceneManager.Instance != null)
-        {
-            while (CutsceneManager.Instance.isPlaying)
+            if (boss != null)
             {
                 yield return null;
+                boss.SetCutsceneMode(true);
+            }
+
+            if (CutsceneManager.Instance != null && cutsceneEvents.Count > 0)
+            {
+                CutsceneManager.Instance.StartCutscene(cutsceneEvents);
+            }
+
+            yield return new WaitForSeconds(0.5f);
+
+            if (CutsceneManager.Instance != null)
+            {
+                while (CutsceneManager.Instance.isPlaying)
+                {
+                    yield return null;
+                }
+            }
+
+            if (boss != null)
+            {
+                boss.SetCutsceneMode(false);
             }
         }
-
-        if (boss != null)
+        else
         {
-            boss.SetCutsceneMode(false);
+            if (boss != null)
+            {
+                boss.SetCutsceneMode(false);
+            }
         }
 
         if (bossHealthUI != null) bossHealthUI.SetActive(true);

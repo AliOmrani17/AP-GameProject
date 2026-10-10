@@ -16,6 +16,7 @@ public class CharacterProfile
 public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance { get; private set; }
+    public static bool cutscenesDisabled = false;
 
     [Header("Global Settings")]
     public bool isPersianLanguage = true;
@@ -114,6 +115,7 @@ public class CutsceneManager : MonoBehaviour
 
     public void StartCutscene(List<CutsceneEvent> events)
     {
+        if (cutscenesDisabled) return;
         if (events == null || events.Count == 0) return;
 
         currentEvents = events;
@@ -506,6 +508,55 @@ public class CutsceneManager : MonoBehaviour
         foreach (var player in PlayerStateMachine.ActivePlayers)
         {
             player.SetCutsceneMode(false);
+        }
+    }
+
+    public void DisableAllCutscenes()
+    {
+        cutscenesDisabled = true;
+
+        if (isPlaying)
+        {
+            if (panelFadeCoroutine != null) StopCoroutine(panelFadeCoroutine);
+            if (typeTextCoroutine != null) StopCoroutine(typeTextCoroutine);
+            isAnimatingText = false;
+            isWaitingForMovement = false;
+
+            EndCutscene();
+        }
+        else
+        {
+            if (dialoguePanel != null) dialoguePanel.SetActive(false);
+            if (cmCutscene != null) cmCutscene.Priority = 0;
+        }
+
+        DistanceCutsceneTrigger[] distTriggers = Object.FindObjectsByType<DistanceCutsceneTrigger>();
+        foreach (var dt in distTriggers)
+        {
+            if (dt != null) dt.enabled = false;
+        }
+
+        CutsceneActivator[] activators = Object.FindObjectsByType<CutsceneActivator>();
+        foreach (var ca in activators)
+        {
+            if (ca != null) ca.enabled = false;
+        }
+
+        ManualCutsceneTrigger[] manualTriggers = Object.FindObjectsByType<ManualCutsceneTrigger>();
+        foreach (var mt in manualTriggers)
+        {
+            if (mt != null) mt.enabled = false;
+        }
+
+        if (PlayerStateMachine.ActivePlayers != null)
+        {
+            foreach (var player in PlayerStateMachine.ActivePlayers)
+            {
+                if (player != null)
+                {
+                    player.SetCutsceneMode(false);
+                }
+            }
         }
     }
 }

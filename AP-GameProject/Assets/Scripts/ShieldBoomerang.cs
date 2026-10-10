@@ -16,8 +16,8 @@ public class ShieldBoomerang : MonoBehaviour
     [Tooltip("سرعت بازگشت سپر به سمت شوالیه")]
     public float returnSpeed = 15f;
 
-    [Tooltip("اندازه و اسکیل سپر (۱۳۰ درصد نسبت به حالت قبلی)")]
-    public float shieldScale = 1.65f;
+    [Tooltip("اندازه و اسکیل طبیعی و متناسب سپر پرنده")]
+    public float shieldScale = 1.15f;
 
     [Tooltip("حداقل زمان پرواز قبل از امکان دریافت")]
     public float minFlightTimeBeforeCatch = 0.35f;
@@ -62,14 +62,12 @@ public class ShieldBoomerang : MonoBehaviour
 
     private int currentFrameIndex = 0;
     private float animTimer = 0f;
-    private float trailTimer = 0f;
     private float flightTimer = 0f;
 
     private HashSet<IDamageable> hitTargetsOutgoing = new HashSet<IDamageable>();
     private HashSet<IDamageable> hitTargetsReturn = new HashSet<IDamageable>();
 
-    // نگهداری لیست افکت‌های دنباله جهت پاکسازی فوری و قطعی از صفحه
-    private List<GameObject> activeGhosts = new List<GameObject>();
+
 
     private void Awake()
     {
@@ -149,7 +147,6 @@ public class ShieldBoomerang : MonoBehaviour
         this.flightTimer = 0f;
         this.currentFrameIndex = 0;
         this.animTimer = 0f;
-        this.trailTimer = 0f;
 
         hitTargetsOutgoing.Clear();
         hitTargetsReturn.Clear();
@@ -199,7 +196,6 @@ public class ShieldBoomerang : MonoBehaviour
         }
 
         UpdateSpinAnimation();
-        UpdateGhostTrail();
 
         if (state == BoomerangState.Outgoing)
         {
@@ -225,51 +221,6 @@ public class ShieldBoomerang : MonoBehaviour
                 sr.sprite = spinFrames[currentFrameIndex];
             }
         }
-    }
-
-    private void UpdateGhostTrail()
-    {
-        trailTimer += Time.deltaTime;
-        if (trailTimer >= 0.038f)
-        {
-            trailTimer = 0f;
-            SpawnShieldGhost();
-        }
-    }
-
-    private void SpawnShieldGhost()
-    {
-        if (sr == null || sr.sprite == null) return;
-
-        GameObject ghost = new GameObject("ShieldTrailGhost");
-        ghost.transform.position = transform.position;
-        ghost.transform.rotation = transform.rotation;
-        ghost.transform.localScale = transform.localScale;
-
-        SpriteRenderer ghostSr = ghost.AddComponent<SpriteRenderer>();
-        ghostSr.sprite = sr.sprite;
-        ghostSr.sortingLayerID = sr.sortingLayerID;
-        ghostSr.sortingLayerName = sr.sortingLayerName;
-        ghostSr.sortingOrder = sr.sortingOrder - 1;
-
-        // اسکریپت اختصاصی خودتخریب‌گر روی خود شیء شبح
-        // این کار مانع از ماندن تصویر روی زمین حتی در صورت پاک شدن سپر می‌شود
-        ShieldGhostFader fader = ghost.AddComponent<ShieldGhostFader>();
-        fader.StartFade(new Color(1f, 0.9f, 0.4f, 0.5f), 0.16f);
-
-        activeGhosts.Add(ghost);
-    }
-
-    private void CleanAllGhosts()
-    {
-        for (int i = 0; i < activeGhosts.Count; i++)
-        {
-            if (activeGhosts[i] != null)
-            {
-                Destroy(activeGhosts[i]);
-            }
-        }
-        activeGhosts.Clear();
     }
 
     private void MoveOutgoing()
@@ -313,12 +264,11 @@ public class ShieldBoomerang : MonoBehaviour
 
     private void CatchShield()
     {
-        CleanAllGhosts();
-
         if (ownerKnight != null)
         {
             ownerKnight.isShieldAirborne = false;
             ownerKnight.TriggerParrySpark();
+            KnightShieldEffectsHelper.SpawnCatchPulse(transform.position);
 
             if (catchSound != null && ownerKnight.audioSource != null)
             {
@@ -331,8 +281,6 @@ public class ShieldBoomerang : MonoBehaviour
 
     private void ReleaseShieldAndDestroy()
     {
-        CleanAllGhosts();
-
         if (ownerKnight != null)
         {
             ownerKnight.isShieldAirborne = false;
@@ -342,7 +290,6 @@ public class ShieldBoomerang : MonoBehaviour
 
     private void OnDestroy()
     {
-        CleanAllGhosts();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -380,6 +327,7 @@ public class ShieldBoomerang : MonoBehaviour
 
         if (isWall && flightTimer >= 0.15f)
         {
+            KnightShieldEffectsHelper.SpawnImpactSparks(transform.position);
             SwitchToReturn();
             return;
         }
@@ -419,6 +367,7 @@ public class ShieldBoomerang : MonoBehaviour
                 Vector2 knockback = knockDir * 4.5f;
 
                 enemy.ApplyHeavyChargeHit(dmg, knockback, slow);
+                KnightShieldEffectsHelper.SpawnImpactSparks(transform.position);
 
                 if (DynamicSplitScreen.Instance != null && ownerKnight != null)
                 {

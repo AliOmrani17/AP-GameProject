@@ -57,6 +57,12 @@ public class PlayerShieldState : PlayerBaseState
 
     public override void Enter()
     {
+        if (!stateMachine.isWeaponUnlocked || stateMachine.isShieldAirborne)
+        {
+            stateMachine.SwitchState(stateMachine.IdleState);
+            return;
+        }
+
         stateMachine.isShielding = true;
         stateMachine.Rb.linearVelocity = Vector2.zero;
 
@@ -83,8 +89,8 @@ public class PlayerShieldState : PlayerBaseState
             return;
         }
 
-        // رها کردن کلید E یا مرگ شوالیه یا پرتاب شدن سپر -> خروج از حالت گارد
-        if (stateMachine.isShieldAirborne || !Input.GetKey(KeyCode.E) || stateMachine.isDead)
+        // رها کردن کلید E یا عدم آنلاک بودن سلاح/لباس یا مرگ شوالیه یا پرتاب شدن سپر -> خروج از حالت گارد
+        if (!stateMachine.isWeaponUnlocked || stateMachine.isShieldAirborne || !Input.GetKey(KeyCode.E) || stateMachine.isDead)
         {
             if (stateMachine.MoveInput != Vector2.zero)
             {
@@ -97,12 +103,15 @@ public class PlayerShieldState : PlayerBaseState
             return;
         }
 
-        // کلید Space در حالت گارد: شارژ سلحشور شوالیه با مصرف کل نوار استامینا
+        // کلید Space در حالت گارد: شارژ سلحشور شوالیه با مصرف کل نوار استامینا (یا رایگان در حالت استامینای نامحدود)
         if (Input.GetKeyDown(KeyCode.Space) && stateMachine.playerType == PlayerStateMachine.PlayerType.Knight)
         {
-            if (stateMachine.currentStamina >= 95f)
+            if (PlayerStateMachine.infiniteStamina || stateMachine.currentStamina >= 95f)
             {
-                stateMachine.currentStamina = 0f;
+                if (!PlayerStateMachine.infiniteStamina)
+                {
+                    stateMachine.currentStamina = 0f;
+                }
                 stateMachine.SwitchState(stateMachine.KnightChargeState);
                 return;
             }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 
 public class DistanceCutsceneTrigger : MonoBehaviour
@@ -19,6 +19,7 @@ public class DistanceCutsceneTrigger : MonoBehaviour
 
     private void Update()
     {
+        if (CutsceneManager.cutscenesDisabled) return;
         if (playOnlyOnce && hasPlayed) return;
 
         if (PlayerStateMachine.ActivePlayers == null) return;

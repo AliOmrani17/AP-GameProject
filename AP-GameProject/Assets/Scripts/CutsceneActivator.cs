@@ -14,6 +14,7 @@ public class CutsceneActivator : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (CutsceneManager.cutscenesDisabled) return;
         if (other.CompareTag("Player"))
         {
             if (playOnlyOnce && hasPlayed) return;
@@ -39,6 +40,7 @@ public class CutsceneActivator : MonoBehaviour
 
     public void StartCutscene()
     {
+        if (CutsceneManager.cutscenesDisabled) return;
         if (playOnlyOnce && hasPlayed) return;
         hasPlayed = true;
 

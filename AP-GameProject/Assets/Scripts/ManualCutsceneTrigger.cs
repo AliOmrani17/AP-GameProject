@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 
 public class ManualCutsceneTrigger : MonoBehaviour
@@ -8,6 +8,7 @@ public class ManualCutsceneTrigger : MonoBehaviour
 
     public void PlayCutscene()
     {
+        if (CutsceneManager.cutscenesDisabled) return;
         if (CutsceneManager.Instance != null && cutsceneEvents != null && cutsceneEvents.Count > 0)
         {
             CutsceneManager.Instance.StartCutscene(cutsceneEvents);

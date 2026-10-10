@@ -71,10 +71,21 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     private float lastSpecialTime = -100f;
 
     [Header("Archer Mouse Aim & Special Abilities")]
-    public float[] archerTripleShotAngles = new float[] { -30f, 0f, 30f }; // زوایای شلیک سه تیر همزمان (قابل تنظیم در اینسپکتور)
+    public float[] archerTripleShotAngles = new float[] { -15f, 0f, 15f }; // زوایای شلیک سه تیر همزمان (قابل تنظیم در اینسپکتور)
     public float rightClickHoldThreshold = 0.35f; // آستانه زمانی تمایز تک‌کلیک و نگه داشتن کلیک راست
     [HideInInspector] public bool isRightClickHolding = false;
     private float rightClickDownTime = -100f;
+
+    [Header("Archer Heavy Piercing Shot (Skill 2 - Right Click Hold)")]
+    public GameObject heavyArrowPrefab;
+    [Tooltip("حداقل استامینا برای امکان اجرای شلیک سنگین باد (در لحظه پرتاب کل استامینا مصرف می‌شود)")]
+    public float archerHeavyShotMinStamina = 50f;
+    [Tooltip("سرعت اجرای انیمیشن کشیدن کمان (کندتر و سنگین‌تر)")]
+    public float archerHeavyShotAnimSpeed = 0.48f;
+    [Tooltip("کل مدت زمان استیت شلیک سنگین")]
+    public float archerHeavyShotDuration = 1.95f;
+    [Tooltip("تاخیر زمانی تا لحظه رهاسازی تیر سنگین")]
+    public float archerHeavyShootDelay = 1.45f;
 
     [Header("State System")]
     private PlayerBaseState currentState;
@@ -85,8 +96,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     public PlayerBaseState AttackState { get; private set; }
     public PlayerCutsceneState CutsceneState { get; private set; }
     public PlayerKnightChargeState KnightChargeState { get; private set; }
+    public PlayerKnightShieldThrowState KnightShieldThrowState { get; private set; }
+    public PlayerArcherHeavyShotState ArcherHeavyShotState { get; private set; }
 
     [Header("Stamina System (Abstract)")]
+    public static bool infiniteStamina = false;
     public float maxStamina = 100f;
     public float currentStamina = 100f;
     public float knightStaminaRegenRate = 8.5f; // شوالیه دیرتر پر می‌شود (حدود ۱۲ ثانیه)
@@ -167,10 +181,17 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             AttackState = new PlayerAttackState(this);
             ShieldState = new PlayerShieldState(this);
             KnightChargeState = new PlayerKnightChargeState(this);
+            KnightShieldThrowState = new PlayerKnightShieldThrowState(this);
         }
         else if (playerType == PlayerType.Archer)
         {
             AttackState = new PlayerRangedAttackState(this);
+            ArcherHeavyShotState = new PlayerArcherHeavyShotState(this);
+
+            if (archerTripleShotAngles == null || archerTripleShotAngles.Length == 0 || (archerTripleShotAngles.Length == 3 && (Mathf.Approximately(archerTripleShotAngles[0], -30f) || Mathf.Approximately(archerTripleShotAngles[2], 30f))))
+            {
+                archerTripleShotAngles = new float[] { -15f, 0f, 15f };
+            }
         }
 
         LastMovedDirection = new Vector2(0, -1);
@@ -205,6 +226,11 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             shieldProjectilePrefab = Resources.Load<GameObject>("ShieldProjectile");
         }
 
+        if (heavyArrowPrefab == null && playerType == PlayerType.Archer)
+        {
+            heavyArrowPrefab = Resources.Load<GameObject>("HeavyArrow");
+        }
+
         SwitchState(IdleState);
     }
 
@@ -212,8 +238,12 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
-        // بازسازی تدریجی نوار استامینا در شرایط عادی
-        if (!isDashing && !isCharging && currentState != KnightChargeState && currentState != CutsceneState)
+        // بازسازی تدریجی نوار استامینا در شرایط عادی یا پر نگه‌داشتن در حالت استامینای نامحدود
+        if (infiniteStamina)
+        {
+            currentStamina = maxStamina;
+        }
+        else if (!isDashing && !isCharging && currentState != KnightChargeState && currentState != ArcherHeavyShotState && currentState != KnightShieldThrowState && currentState != CutsceneState)
         {
             if (currentStamina < maxStamina)
             {
@@ -419,8 +449,8 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
                 ThrowShieldBoomerang();
             }
 
-            // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E) - فقط زمانی که سپر پرتاب نشده باشد
-            if (Input.GetKey(KeyCode.E) && !isDashing && !isCharging && !isShieldAirborne && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
+            // کلید E: دفاع و گرفتن سپر شوالیه (با نگه داشتن E) - فقط زمانی که لباس/سلاح باز شده باشد و سپر پرتاب نشده باشد
+            if (Input.GetKey(KeyCode.E) && isWeaponUnlocked && !isDashing && !isCharging && !isShieldAirborne && currentState != AttackState && currentState != CutsceneState && currentState != KnightChargeState)
             {
                 if (currentState != ShieldState && ShieldState != null)
                 {
@@ -449,7 +479,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
                     AttackInput = false;
                 }
 
-                // مدیریت کلیک راست موس: تک‌کلیک (شلیک ۳ تیر با ۵۰٪ استامینا) در برابر نگه داشتن (Hold)
+                // مدیریت کلیک راست موس: تک‌کلیک (شلیک ۳ تیر با ۵۰٪ استامینا) در برابر نگه داشتن (Hold برای شلیک باد سنگین)
                 if (Input.GetMouseButtonDown(1))
                 {
                     rightClickDownTime = Time.time;
@@ -461,7 +491,10 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
                     if (!isRightClickHolding && (Time.time - rightClickDownTime >= rightClickHoldThreshold))
                     {
                         isRightClickHolding = true;
-                        // حالت نگه داشتن کلیک راست برای ابیلیتی آینده رزرو شده است
+                        if (isWeaponUnlocked)
+                        {
+                            PerformArcherHeavyShot();
+                        }
                     }
                 }
 
@@ -498,10 +531,13 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
         if (dashPressed && canDash && !isDashing && !isCharging && currentState != AttackState && currentState != KnightChargeState && Time.time >= lastDashTime + CurrentDashCooldown)
         {
-            // مصرف یک چهارم (۲۵ واحد) از نوار استامینا در هر دش
-            if (currentStamina >= 25f)
+            // مصرف یک چهارم (۲۵ واحد) از نوار استامینا در هر دش (مگر اینکه استامینا نامحدود باشد)
+            if (infiniteStamina || currentStamina >= 25f)
             {
-                currentStamina -= 25f;
+                if (!infiniteStamina)
+                {
+                    currentStamina -= 25f;
+                }
                 SwitchState(DashState);
             }
         }
@@ -584,60 +620,15 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     public void ThrowShieldBoomerang()
     {
         if (!isWeaponUnlocked || isDashing || isCharging || isShieldAirborne || isDead) return;
-        if (currentState == CutsceneState || currentState == AttackState || currentState == KnightChargeState) return;
-
-        // اگر کاربر در حال دفاع با سپر بود، فوراً از حالت سپر خارج می‌شود
-        if (currentState == ShieldState)
-        {
-            SwitchState(IdleState);
-        }
+        if (currentState == CutsceneState || currentState == AttackState || currentState == KnightChargeState || currentState == KnightShieldThrowState) return;
 
         // بررسی و کسر ۴۰ درصد استامینا
         float staminaCost = maxStamina * (shieldThrowStaminaCost / 100f);
-        if (currentStamina < staminaCost) return;
-        currentStamina -= staminaCost;
+        if (!infiniteStamina && currentStamina < staminaCost) return;
+        if (!infiniteStamina) currentStamina -= staminaCost;
 
-        isShieldAirborne = true;
-
-        Vector2 throwDir = LastMovedDirection != Vector2.zero ? LastMovedDirection.normalized : Vector2.down;
-        Vector3 spawnPos = transform.position + (Vector3)(throwDir * 0.85f) + Vector3.up * 0.45f;
-
-        GameObject shieldObj = null;
-        if (shieldProjectilePrefab != null)
-        {
-            shieldObj = Instantiate(shieldProjectilePrefab, spawnPos, Quaternion.identity);
-        }
-        else
-        {
-            GameObject resPrefab = Resources.Load<GameObject>("ShieldProjectile");
-            if (resPrefab != null)
-            {
-                shieldObj = Instantiate(resPrefab, spawnPos, Quaternion.identity);
-            }
-            else
-            {
-                shieldObj = new GameObject("ShieldBoomerang");
-                shieldObj.transform.position = spawnPos;
-                shieldObj.AddComponent<ShieldBoomerang>();
-            }
-        }
-
-        ShieldBoomerang boomerang = shieldObj.GetComponent<ShieldBoomerang>();
-        if (boomerang != null)
-        {
-            boomerang.Initialize(this, throwDir);
-        }
-
-        if (Anim != null)
-        {
-            Anim.SetFloat("MoveX", throwDir.x);
-            Anim.SetFloat("MoveY", throwDir.y);
-        }
-
-        if (audioSource != null && shieldThrowSound != null)
-        {
-            audioSource.PlayOneShot(shieldThrowSound);
-        }
+        // ورود به استیت انیمیشن و پرتاب سپر شوالیه
+        SwitchState(KnightShieldThrowState);
     }
 
     public void PerformArcherTripleShot()
@@ -646,9 +637,9 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
 
         // مصرف نصف نوار استامینا (۵۰ واحد از ۱۰۰)
         float staminaCost = maxStamina * 0.5f;
-        if (currentStamina >= staminaCost)
+        if (infiniteStamina || currentStamina >= staminaCost)
         {
-            currentStamina -= staminaCost;
+            if (!infiniteStamina) currentStamina -= staminaCost;
             isMultiShotActive = true;
             Vector2 mouseAim = GetMouseAimDirection();
             LastMovedDirection = mouseAim;
@@ -661,6 +652,16 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     private void PerformArcherSpreadShot()
     {
         PerformArcherTripleShot();
+    }
+
+    public void PerformArcherHeavyShot()
+    {
+        if (!isWeaponUnlocked || isDashing || currentState == AttackState || currentState == ArcherHeavyShotState || currentState == CutsceneState) return;
+
+        // بررسی حداقل استامینا برای امکان شروع شلیک سنگین باد
+        if (!infiniteStamina && currentStamina < archerHeavyShotMinStamina) return;
+
+        SwitchState(ArcherHeavyShotState);
     }
 
     private void TriggerSpecialFlash(Color flashCol)

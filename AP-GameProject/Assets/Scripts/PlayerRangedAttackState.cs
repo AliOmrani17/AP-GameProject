@@ -103,10 +103,10 @@ public class PlayerRangedAttackState : PlayerBaseState
 
         if (player.isMultiShotActive)
         {
-            // شلیک ۳ تیر همزمان در زوایای ۰، ۳۰ و ۳۰- درجه (همزمان و بدون فاصله زمانی)
+            // شلیک ۳ تیر همزمان در زوایای ۰، ۱۵ و ۱۵- درجه (همزمان و بدون فاصله زمانی)
             float[] angleOffsets = player.archerTripleShotAngles != null && player.archerTripleShotAngles.Length > 0
                 ? player.archerTripleShotAngles
-                : new float[] { -30f, 0f, 30f };
+                : new float[] { -15f, 0f, 15f };
 
             foreach (float offset in angleOffsets)
             {

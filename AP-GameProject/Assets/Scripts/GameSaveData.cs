@@ -48,4 +48,7 @@ public class GameSaveData
     public bool isBossDead;
 
     public List<SavedEnemy> savedEnemies = new List<SavedEnemy>();
+
+    public bool infiniteStamina;
+    public bool cutscenesDisabled;
 }

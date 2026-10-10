@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
+    public static GameOverManager Instance { get; private set; }
+
     [Header("UI Panels")]
     public GameObject gameOverPanel;
     public GameObject resumePanel;
@@ -10,6 +12,13 @@ public class GameOverManager : MonoBehaviour
 
     private bool isGameOver = false;
     private bool isPaused = false;
+
+    public bool IsGameOver => isGameOver;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
@@ -63,6 +72,10 @@ public class GameOverManager : MonoBehaviour
 
     public void RestartGame()
     {
+        if (UpgradeUI.Instance != null)
+        {
+            UpgradeUI.Instance.CloseMenu();
+        }
         Time.timeScale = 1f;
         isGameOver = false;
         isPaused = false;

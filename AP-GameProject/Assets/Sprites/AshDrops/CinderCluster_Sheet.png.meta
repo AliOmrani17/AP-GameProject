@@ -1,0 +1,1963 @@
+fileFormatVersion: 2
+guid: f77aff9ee05a5694988312e7b4c00b1f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2409263238374109851
+    second: CinderCluster_Sheet_0
+  - first:
+      213: 5245515321953623193
+    second: CinderCluster_Sheet_1
+  - first:
+      213: -4463278822234018741
+    second: CinderCluster_Sheet_2
+  - first:
+      213: 2729623204429452984
+    second: CinderCluster_Sheet_3
+  - first:
+      213: 4950565002388976404
+    second: CinderCluster_Sheet_4
+  - first:
+      213: -2571445961238115675
+    second: CinderCluster_Sheet_5
+  - first:
+      213: 7258435847572549447
+    second: CinderCluster_Sheet_6
+  - first:
+      213: -1891236316732890644
+    second: CinderCluster_Sheet_7
+  - first:
+      213: 6781399813202520989
+    second: CinderCluster_Sheet_8
+  - first:
+      213: -1071519290513107938
+    second: CinderCluster_Sheet_9
+  - first:
+      213: 1844289560430678987
+    second: CinderCluster_Sheet_10
+  - first:
+      213: 8645799079915821888
+    second: CinderCluster_Sheet_11
+  - first:
+      213: -233139828065633151
+    second: CinderCluster_Sheet_12
+  - first:
+      213: 4440714369234949631
+    second: CinderCluster_Sheet_13
+  - first:
+      213: -3172549669898023010
+    second: CinderCluster_Sheet_14
+  - first:
+      213: -2244258716338946512
+    second: CinderCluster_Sheet_15
+  - first:
+      213: -3221106845350469943
+    second: CinderCluster_Sheet_16
+  - first:
+      213: -3348028691958316329
+    second: CinderCluster_Sheet_17
+  - first:
+      213: 5715407957069965566
+    second: CinderCluster_Sheet_18
+  - first:
+      213: 5263572549707212202
+    second: CinderCluster_Sheet_19
+  - first:
+      213: 3643265289361268405
+    second: CinderCluster_Sheet_20
+  - first:
+      213: 6856092096347082175
+    second: CinderCluster_Sheet_21
+  - first:
+      213: 2179168341341802700
+    second: CinderCluster_Sheet_22
+  - first:
+      213: 4431765820820779074
+    second: CinderCluster_Sheet_23
+  - first:
+      213: 1305625287478246235
+    second: CinderCluster_Sheet_24
+  - first:
+      213: 3362233736141490639
+    second: CinderCluster_Sheet_25
+  - first:
+      213: 7000091915973374924
+    second: CinderCluster_Sheet_26
+  - first:
+      213: 6659692220334336125
+    second: CinderCluster_Sheet_27
+  - first:
+      213: 8177193907340708265
+    second: CinderCluster_Sheet_28
+  - first:
+      213: -2557971800131262199
+    second: CinderCluster_Sheet_29
+  - first:
+      213: 5754503941864955460
+    second: CinderCluster_Sheet_30
+  - first:
+      213: 8629633058487753163
+    second: CinderCluster_Sheet_31
+  - first:
+      213: 6163827583812399693
+    second: CinderCluster_Sheet_32
+  - first:
+      213: 7724525935210297176
+    second: CinderCluster_Sheet_33
+  - first:
+      213: 7691424154691262968
+    second: CinderCluster_Sheet_34
+  - first:
+      213: 5024065110658174542
+    second: CinderCluster_Sheet_35
+  - first:
+      213: -1289014462333888341
+    second: CinderCluster_Sheet_36
+  - first:
+      213: -6730334935604026913
+    second: CinderCluster_Sheet_37
+  - first:
+      213: -3467768931791340196
+    second: CinderCluster_Sheet_38
+  - first:
+      213: -5683391381257895023
+    second: CinderCluster_Sheet_39
+  - first:
+      213: 9178615343902310500
+    second: CinderCluster_Sheet_40
+  - first:
+      213: -4166598439183752452
+    second: CinderCluster_Sheet_41
+  - first:
+      213: 6162863771808366801
+    second: CinderCluster_Sheet_42
+  - first:
+      213: -3367495075878648828
+    second: CinderCluster_Sheet_43
+  - first:
+      213: -2542063364006059969
+    second: CinderCluster_Sheet_44
+  - first:
+      213: -4671546774019936543
+    second: CinderCluster_Sheet_45
+  - first:
+      213: -1671453932618634623
+    second: CinderCluster_Sheet_46
+  - first:
+      213: 8751080041335250307
+    second: CinderCluster_Sheet_47
+  - first:
+      213: -279867471005858316
+    second: CinderCluster_Sheet_48
+  - first:
+      213: -3484768306358673520
+    second: CinderCluster_Sheet_49
+  - first:
+      213: 7509207848251591577
+    second: CinderCluster_Sheet_50
+  - first:
+      213: -1629968725434076836
+    second: CinderCluster_Sheet_51
+  - first:
+      213: 8985776630959542275
+    second: CinderCluster_Sheet_52
+  - first:
+      213: -2931669259793865937
+    second: CinderCluster_Sheet_53
+  - first:
+      213: 1970151438760930409
+    second: CinderCluster_Sheet_54
+  - first:
+      213: 5858020684392284678
+    second: CinderCluster_Sheet_55
+  - first:
+      213: 5269589496293487773
+    second: CinderCluster_Sheet_56
+  - first:
+      213: -1153354876396495015
+    second: CinderCluster_Sheet_57
+  - first:
+      213: 2788609222092463258
+    second: CinderCluster_Sheet_58
+  - first:
+      213: 7483847716676951172
+    second: CinderCluster_Sheet_59
+  - first:
+      213: -4083843389234955544
+    second: CinderCluster_Sheet_60
+  - first:
+      213: -1535853318455285576
+    second: CinderCluster_Sheet_61
+  - first:
+      213: -2659686355703442405
+    second: CinderCluster_Sheet_62
+  - first:
+      213: 937496072215543914
+    second: CinderCluster_Sheet_63
+  - first:
+      213: -3252707928485261604
+    second: CinderCluster_Sheet_64
+  - first:
+      213: -8393565423798516401
+    second: CinderCluster_Sheet_65
+  - first:
+      213: -7289500952406986881
+    second: CinderCluster_Sheet_66
+  - first:
+      213: 4003813990494835089
+    second: CinderCluster_Sheet_67
+  - first:
+      213: 3946171995418746010
+    second: CinderCluster_Sheet_68
+  - first:
+      213: 6150396988606862418
+    second: CinderCluster_Sheet_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 67
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9232b5862c6f6120800000000000000
+      internalID: 2409263238374109851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 123
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c1ae4b460dbc840800000000000000
+      internalID: 5245515321953623193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 136
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ca7330f8f3f02c0800000000000000
+      internalID: -4463278822234018741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 0
+        width: 136
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b65eae97d191e520800000000000000
+      internalID: 2729623204429452984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 72
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41330e4f3a0f3b440800000000000000
+      internalID: 4950565002388976404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 101
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa0a49b583605cd0800000000000000
+      internalID: -2571445961238115675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 111
+        width: 41
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fe58f42f42bb460800000000000000
+      internalID: 7258435847572549447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 120
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce161d2179af0c5e0800000000000000
+      internalID: -1891236316732890644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 0
+        width: 48
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b26d1633f5c1e50800000000000000
+      internalID: 6781399813202520989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 115
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14dcf6e1e23121f0800000000000000
+      internalID: -1071519290513107938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 108
+        width: 23
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc39e60759b389910800000000000000
+      internalID: 1844289560430678987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 0
+        width: 15
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b18cda47c0cf770800000000000000
+      internalID: 8645799079915821888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 115
+        width: 23
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cf625cf88b3ccf0800000000000000
+      internalID: -233139828065633151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 0
+        width: 357
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5d83fd03690ad30800000000000000
+      internalID: 4440714369234949631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 113
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f027552e6d8f3d0800000000000000
+      internalID: -3172549669898023010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 92
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03efa8c869acad0e0800000000000000
+      internalID: -2244258716338946512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 42
+        width: 85
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce5e4be3645c43d0800000000000000
+      internalID: -3221106845350469943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 38
+        width: 102
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2420ea4a96981d0800000000000000
+      internalID: -3348028691958316329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 110
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef8a8936145315f40800000000000000
+      internalID: 5715407957069965566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 95
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5abcaa857fb0940800000000000000
+      internalID: 5263572549707212202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 49
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be93e25a7a7f8230800000000000000
+      internalID: 3643265289361268405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 106
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd812ebf6bb52f50800000000000000
+      internalID: 6856092096347082175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 107
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0947b8f06fd3e10800000000000000
+      internalID: 2179168341341802700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 100
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2407db5988bc08d30800000000000000
+      internalID: 4431765820820779074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 102
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b78ed08438e1210800000000000000
+      internalID: 1305625287478246235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 106
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc94c86e4cd09ae20800000000000000
+      internalID: 3362233736141490639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 102
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc33dae6282552160800000000000000
+      internalID: 7000091915973374924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 83
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78e5723acafb6c50800000000000000
+      internalID: 6659692220334336125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 69
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9088ab88a3b7170800000000000000
+      internalID: 8177193907340708265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 68
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909a5b35332408cd0800000000000000
+      internalID: -2557971800131262199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 87
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e1271b8da1cdf40800000000000000
+      internalID: 5754503941864955460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 58
+        width: 38
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc951218b8d92c770800000000000000
+      internalID: 8629633058487753163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 95
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4274e5b7805a8550800000000000000
+      internalID: 6163827583812399693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857708a6967033b60800000000000000
+      internalID: 7724525935210297176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 81
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f95b3d848d6dba60800000000000000
+      internalID: 7691424154691262968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 69
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ec639799019b540800000000000000
+      internalID: 5024065110658174542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 69
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba85f3e0d208c1ee0800000000000000
+      internalID: -1289014462333888341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 81
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd1abefe80c0992a0800000000000000
+      internalID: -6730334935604026913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 65
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5df071978200efc0800000000000000
+      internalID: -3467768931791340196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 80
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1934b9096a98021b0800000000000000
+      internalID: -5683391381257895023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 69
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4604f3f560ef06f70800000000000000
+      internalID: 9178615343902310500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 78
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf261ce8bc44d26c0800000000000000
+      internalID: -4166598439183752452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 74
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d003cdb2f3e68550800000000000000
+      internalID: 6162863771808366801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404406bf1114441d0800000000000000
+      internalID: -3367495075878648828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3062efb6d6c8bcd0800000000000000
+      internalID: -2542063364006059969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 53
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee6beeb5f45b2fb0800000000000000
+      internalID: -4671546774019936543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 63
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a26d7018dcdc8e0800000000000000
+      internalID: -1671453932618634623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 68
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d5cc0bee4127970800000000000000
+      internalID: 8751080041335250307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 69
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f542869406bd1cf0800000000000000
+      internalID: -279867471005858316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 48
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f93fe30bd93afc0800000000000000
+      internalID: -3484768306358673520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 52
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b8c93a0c0163860800000000000000
+      internalID: 7509207848251591577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51718584103169e0800000000000000
+      internalID: -1629968725434076836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 57
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3009957bc34e3bc70800000000000000
+      internalID: 8985776630959542275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 43
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23ed03475e9057d0800000000000000
+      internalID: -2931669259793865937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 45
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ce1159b42675b10800000000000000
+      internalID: 1970151438760930409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 55
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602c71c76cedb4150800000000000000
+      internalID: 5858020684392284678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 55
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94f3b63ab7512940800000000000000
+      internalID: 5269589496293487773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_57
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 46
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f1c64c9d57effe0800000000000000
+      internalID: -1153354876396495015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_58
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 53
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c1334105123b620800000000000000
+      internalID: 2788609222092463258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_59
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cd5a1e8d7fbd760800000000000000
+      internalID: 7483847716676951172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_60
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 38
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eab25a13164357c0800000000000000
+      internalID: -4083843389234955544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_61
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 35
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b82e5e4b8d8faae0800000000000000
+      internalID: -1535853318455285576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_62
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 27
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14d752e955e61bd0800000000000000
+      internalID: -2659686355703442405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_63
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 46
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a604bbae5b7a20d00800000000000000
+      internalID: 937496072215543914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_64
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 40
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde0a846f5f0cd2d0800000000000000
+      internalID: -3252707928485261604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_65
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 30
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f450d73d7b0148b80800000000000000
+      internalID: -8393565423798516401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_66
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 28
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fe8e5518d76da90800000000000000
+      internalID: -7289500952406986881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_67
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 34
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1911f2a7c97609730800000000000000
+      internalID: 4003813990494835089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 33
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c5789a58e93c630800000000000000
+      internalID: 3946171995418746010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CinderCluster_Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 28
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2545b8599799a5550800000000000000
+      internalID: 6150396988606862418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CinderCluster_Sheet_0: 2409263238374109851
+      CinderCluster_Sheet_1: 5245515321953623193
+      CinderCluster_Sheet_10: 1844289560430678987
+      CinderCluster_Sheet_11: 8645799079915821888
+      CinderCluster_Sheet_12: -233139828065633151
+      CinderCluster_Sheet_13: 4440714369234949631
+      CinderCluster_Sheet_14: -3172549669898023010
+      CinderCluster_Sheet_15: -2244258716338946512
+      CinderCluster_Sheet_16: -3221106845350469943
+      CinderCluster_Sheet_17: -3348028691958316329
+      CinderCluster_Sheet_18: 5715407957069965566
+      CinderCluster_Sheet_19: 5263572549707212202
+      CinderCluster_Sheet_2: -4463278822234018741
+      CinderCluster_Sheet_20: 3643265289361268405
+      CinderCluster_Sheet_21: 6856092096347082175
+      CinderCluster_Sheet_22: 2179168341341802700
+      CinderCluster_Sheet_23: 4431765820820779074
+      CinderCluster_Sheet_24: 1305625287478246235
+      CinderCluster_Sheet_25: 3362233736141490639
+      CinderCluster_Sheet_26: 7000091915973374924
+      CinderCluster_Sheet_27: 6659692220334336125
+      CinderCluster_Sheet_28: 8177193907340708265
+      CinderCluster_Sheet_29: -2557971800131262199
+      CinderCluster_Sheet_3: 2729623204429452984
+      CinderCluster_Sheet_30: 5754503941864955460
+      CinderCluster_Sheet_31: 8629633058487753163
+      CinderCluster_Sheet_32: 6163827583812399693
+      CinderCluster_Sheet_33: 7724525935210297176
+      CinderCluster_Sheet_34: 7691424154691262968
+      CinderCluster_Sheet_35: 5024065110658174542
+      CinderCluster_Sheet_36: -1289014462333888341
+      CinderCluster_Sheet_37: -6730334935604026913
+      CinderCluster_Sheet_38: -3467768931791340196
+      CinderCluster_Sheet_39: -5683391381257895023
+      CinderCluster_Sheet_4: 4950565002388976404
+      CinderCluster_Sheet_40: 9178615343902310500
+      CinderCluster_Sheet_41: -4166598439183752452
+      CinderCluster_Sheet_42: 6162863771808366801
+      CinderCluster_Sheet_43: -3367495075878648828
+      CinderCluster_Sheet_44: -2542063364006059969
+      CinderCluster_Sheet_45: -4671546774019936543
+      CinderCluster_Sheet_46: -1671453932618634623
+      CinderCluster_Sheet_47: 8751080041335250307
+      CinderCluster_Sheet_48: -279867471005858316
+      CinderCluster_Sheet_49: -3484768306358673520
+      CinderCluster_Sheet_5: -2571445961238115675
+      CinderCluster_Sheet_50: 7509207848251591577
+      CinderCluster_Sheet_51: -1629968725434076836
+      CinderCluster_Sheet_52: 8985776630959542275
+      CinderCluster_Sheet_53: -2931669259793865937
+      CinderCluster_Sheet_54: 1970151438760930409
+      CinderCluster_Sheet_55: 5858020684392284678
+      CinderCluster_Sheet_56: 5269589496293487773
+      CinderCluster_Sheet_57: -1153354876396495015
+      CinderCluster_Sheet_58: 2788609222092463258
+      CinderCluster_Sheet_59: 7483847716676951172
+      CinderCluster_Sheet_6: 7258435847572549447
+      CinderCluster_Sheet_60: -4083843389234955544
+      CinderCluster_Sheet_61: -1535853318455285576
+      CinderCluster_Sheet_62: -2659686355703442405
+      CinderCluster_Sheet_63: 937496072215543914
+      CinderCluster_Sheet_64: -3252707928485261604
+      CinderCluster_Sheet_65: -8393565423798516401
+      CinderCluster_Sheet_66: -7289500952406986881
+      CinderCluster_Sheet_67: 4003813990494835089
+      CinderCluster_Sheet_68: 3946171995418746010
+      CinderCluster_Sheet_69: 6150396988606862418
+      CinderCluster_Sheet_7: -1891236316732890644
+      CinderCluster_Sheet_8: 6781399813202520989
+      CinderCluster_Sheet_9: -1071519290513107938
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

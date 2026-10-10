@@ -48,7 +48,13 @@ public class GameSaveData
     public bool isBossDead;
 
     public List<SavedEnemy> savedEnemies = new List<SavedEnemy>();
-
-    public bool infiniteStamina;
-    public bool cutscenesDisabled;
+    
+    // اطلاعات سکه‌ها و سیستم ارتقا
+    public int totalCoins;
+    public int knightHealthLevel;
+    public int knightDamageLevel;
+    public int knightStaminaLevel;
+    public int archerHealthLevel;
+    public int archerDamageLevel;
+    public int archerStaminaLevel;
 }

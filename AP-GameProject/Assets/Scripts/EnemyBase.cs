@@ -140,11 +140,41 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRadius);
     }
+    public void HideHealthBar()
+    {
+        if (healthBarFill != null)
+        {
+            if (healthBarFill.parent != null && healthBarFill.parent != transform)
+            {
+                healthBarFill.parent.gameObject.SetActive(false);
+            }
+            else
+            {
+                healthBarFill.gameObject.SetActive(false);
+            }
+        }
+
+        Transform[] allChildren = GetComponentsInChildren<Transform>(true);
+        foreach (Transform child in allChildren)
+        {
+            if (child != null && child != transform && child.name.ToLower().Contains("healthbar"))
+            {
+                child.gameObject.SetActive(false);
+            }
+        }
+    }
+
     protected void UpdateHealthBar()
     {
+        if (isDead || currentHealth <= 0)
+        {
+            HideHealthBar();
+            return;
+        }
+
         if (healthBarFill == null) return;
 
-        float percent = (float)currentHealth / maxHealth;
+        float percent = Mathf.Clamp01((float)currentHealth / maxHealth);
         healthBarFill.localScale = new Vector3(percent, 1f, 1f);
     }
 }

@@ -232,6 +232,16 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         }
 
         SwitchState(IdleState);
+
+        if (GetComponent<PlayerReviveController>() == null)
+        {
+            gameObject.AddComponent<PlayerReviveController>();
+        }
+
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.ApplyUpgradesToPlayer(this);
+        }
     }
 
     void Update()
@@ -385,7 +395,33 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             }
             else
             {
-                StartCoroutine(GameOverRoutine());
+                // بررسی اینکه آیا هم‌تیمی هنوز زنده است یا خیر
+                bool anyOtherPlayerAlive = false;
+                PlayerStateMachine[] allPlayers = Object.FindObjectsByType<PlayerStateMachine>(FindObjectsInactive.Exclude);
+                foreach (var p in allPlayers)
+                {
+                    if (p != null && p != this && !p.isDead)
+                    {
+                        anyOtherPlayerAlive = true;
+                        break;
+                    }
+                }
+
+                if (!anyOtherPlayerAlive)
+                {
+                    // هر دو بازیکن جان باخته‌اند -> گیم‌اور
+                    StartCoroutine(GameOverRoutine());
+                }
+                else
+                {
+                    // یک بازیکن دیگر زنده است -> فعال‌سازی سیستم ریوایو
+                    PlayerReviveController reviveCtrl = GetComponent<PlayerReviveController>();
+                    if (reviveCtrl == null)
+                    {
+                        reviveCtrl = gameObject.AddComponent<PlayerReviveController>();
+                    }
+                    reviveCtrl.OnDowned();
+                }
             }
         }
     }
@@ -394,6 +430,60 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     {
         yield return new WaitForSeconds(1.2f);
         Object.FindAnyObjectByType<GameOverManager>()?.ShowGameOverMenu();
+    }
+
+    /// <summary>
+    /// احیای بازیکن (Revive) با درصد مشخصی از ماکزیمم سلامت (پیش‌فرض ۳۰٪)
+    /// </summary>
+    public void Revive(float healthPercent = 0.30f)
+    {
+        isDead = false;
+        currentHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * healthPercent));
+
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = true;
+
+        if (!ActivePlayers.Contains(this))
+        {
+            ActivePlayers.Add(this);
+        }
+
+        Rb.linearVelocity = Vector2.zero;
+        if (Anim != null)
+        {
+            Anim.Play("Idle");
+        }
+        SwitchState(IdleState);
+
+        StartCoroutine(ReviveInvulnerabilityRoutine(2.5f));
+
+        PlayerReviveController reviveCtrl = GetComponent<PlayerReviveController>();
+        if (reviveCtrl != null)
+        {
+            reviveCtrl.OnRevived();
+        }
+    }
+
+    private IEnumerator ReviveInvulnerabilityRoutine(float duration)
+    {
+        isInvulnerable = true;
+        float elapsed = 0f;
+        SpriteRenderer sr = CharacterSprite != null ? CharacterSprite : GetComponent<SpriteRenderer>();
+        Color origColor = sr != null ? sr.color : Color.white;
+
+        while (elapsed < duration)
+        {
+            if (sr != null)
+            {
+                float alpha = Mathf.PingPong(elapsed * 7f, 1f) * 0.6f + 0.4f;
+                sr.color = new Color(origColor.r, origColor.g, origColor.b, alpha);
+            }
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (sr != null) sr.color = origColor;
+        isInvulnerable = false;
     }
 
     public void Heal(int amount)
@@ -818,5 +908,23 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         {
             characterSprite.color = originalColor;
         }
+    }
+
+    public void SetUpgradedStats(int newMaxHealth, int newAttackDamage, float newStaminaRegen)
+    {
+        int healthDiff = newMaxHealth - maxHealth;
+        maxHealth = newMaxHealth;
+        if (healthDiff > 0)
+        {
+            currentHealth = Mathf.Min(currentHealth + healthDiff, maxHealth);
+        }
+
+        baseAttackDamage = newAttackDamage;
+        originalDamage = baseAttackDamage;
+
+        if (playerType == PlayerType.Knight)
+            knightStaminaRegenRate = newStaminaRegen;
+        else
+            archerStaminaRegenRate = newStaminaRegen;
     }
 }

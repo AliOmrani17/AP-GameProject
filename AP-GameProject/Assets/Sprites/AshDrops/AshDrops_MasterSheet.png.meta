@@ -1,0 +1,4017 @@
+fileFormatVersion: 2
+guid: e980259a2d62a4e49b01424bb3f1d373
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 119349811227186607
+    second: AshDrops_MasterSheet_0
+  - first:
+      213: -5524709463757807867
+    second: AshDrops_MasterSheet_1
+  - first:
+      213: 3082947839024279267
+    second: AshDrops_MasterSheet_2
+  - first:
+      213: -1957784244981662722
+    second: AshDrops_MasterSheet_3
+  - first:
+      213: 6716222460783964680
+    second: AshDrops_MasterSheet_4
+  - first:
+      213: -38495126477979284
+    second: AshDrops_MasterSheet_5
+  - first:
+      213: 3686179746503756286
+    second: AshDrops_MasterSheet_6
+  - first:
+      213: 3572575200402371898
+    second: AshDrops_MasterSheet_7
+  - first:
+      213: -3349084527298834887
+    second: AshDrops_MasterSheet_8
+  - first:
+      213: 7090051503431875940
+    second: AshDrops_MasterSheet_9
+  - first:
+      213: -7930868498446910671
+    second: AshDrops_MasterSheet_10
+  - first:
+      213: 4054776933245657506
+    second: AshDrops_MasterSheet_11
+  - first:
+      213: -5346895704675889030
+    second: AshDrops_MasterSheet_12
+  - first:
+      213: 6483543984080496160
+    second: AshDrops_MasterSheet_13
+  - first:
+      213: 3908244905075941767
+    second: AshDrops_MasterSheet_14
+  - first:
+      213: -6865016497614261559
+    second: AshDrops_MasterSheet_15
+  - first:
+      213: -4927111942983674884
+    second: AshDrops_MasterSheet_16
+  - first:
+      213: 3308553038128100294
+    second: AshDrops_MasterSheet_17
+  - first:
+      213: 5934677843386981268
+    second: AshDrops_MasterSheet_18
+  - first:
+      213: 1901966534230238927
+    second: AshDrops_MasterSheet_19
+  - first:
+      213: 3625331653163054855
+    second: AshDrops_MasterSheet_20
+  - first:
+      213: -106501406791320872
+    second: AshDrops_MasterSheet_21
+  - first:
+      213: 5767299324775889671
+    second: AshDrops_MasterSheet_22
+  - first:
+      213: 7690100297444223542
+    second: AshDrops_MasterSheet_23
+  - first:
+      213: 2523189945698797990
+    second: AshDrops_MasterSheet_24
+  - first:
+      213: -7321021245443628585
+    second: AshDrops_MasterSheet_25
+  - first:
+      213: 4189303993435240757
+    second: AshDrops_MasterSheet_26
+  - first:
+      213: -890161163142217170
+    second: AshDrops_MasterSheet_27
+  - first:
+      213: 5982415873010790387
+    second: AshDrops_MasterSheet_28
+  - first:
+      213: -5050881395167713970
+    second: AshDrops_MasterSheet_29
+  - first:
+      213: 2324070677040199287
+    second: AshDrops_MasterSheet_30
+  - first:
+      213: -7052857069645226319
+    second: AshDrops_MasterSheet_31
+  - first:
+      213: -9207170798831870141
+    second: AshDrops_MasterSheet_32
+  - first:
+      213: -826040510939154381
+    second: AshDrops_MasterSheet_33
+  - first:
+      213: -4433461045868537467
+    second: AshDrops_MasterSheet_34
+  - first:
+      213: 7475731853275663542
+    second: AshDrops_MasterSheet_35
+  - first:
+      213: 1604258489153555601
+    second: AshDrops_MasterSheet_36
+  - first:
+      213: -7319960824745358416
+    second: AshDrops_MasterSheet_37
+  - first:
+      213: -4058804989151922583
+    second: AshDrops_MasterSheet_38
+  - first:
+      213: -8190742874428370812
+    second: AshDrops_MasterSheet_39
+  - first:
+      213: 898662506646394983
+    second: AshDrops_MasterSheet_40
+  - first:
+      213: -5201396157755519358
+    second: AshDrops_MasterSheet_41
+  - first:
+      213: -8766410437776595711
+    second: AshDrops_MasterSheet_42
+  - first:
+      213: -1900739621929494112
+    second: AshDrops_MasterSheet_43
+  - first:
+      213: 7902721623424402246
+    second: AshDrops_MasterSheet_44
+  - first:
+      213: -424198254855184851
+    second: AshDrops_MasterSheet_45
+  - first:
+      213: -695059020882226318
+    second: AshDrops_MasterSheet_46
+  - first:
+      213: 179514460108370738
+    second: AshDrops_MasterSheet_47
+  - first:
+      213: 4278839587295536272
+    second: AshDrops_MasterSheet_48
+  - first:
+      213: 3364530461217189212
+    second: AshDrops_MasterSheet_49
+  - first:
+      213: 4323034962243948604
+    second: AshDrops_MasterSheet_50
+  - first:
+      213: -4796880492736496814
+    second: AshDrops_MasterSheet_51
+  - first:
+      213: -561925764535900169
+    second: AshDrops_MasterSheet_52
+  - first:
+      213: 4395808939782455124
+    second: AshDrops_MasterSheet_53
+  - first:
+      213: -2020753032775766724
+    second: AshDrops_MasterSheet_54
+  - first:
+      213: 3831018963965942463
+    second: AshDrops_MasterSheet_55
+  - first:
+      213: -2538316973834670947
+    second: AshDrops_MasterSheet_56
+  - first:
+      213: 8721875735328930856
+    second: AshDrops_MasterSheet_57
+  - first:
+      213: 4211318197193089302
+    second: AshDrops_MasterSheet_58
+  - first:
+      213: 3602090520385584440
+    second: AshDrops_MasterSheet_59
+  - first:
+      213: 7724675597461237588
+    second: AshDrops_MasterSheet_60
+  - first:
+      213: 6781486818624587165
+    second: AshDrops_MasterSheet_61
+  - first:
+      213: 8727071181135663202
+    second: AshDrops_MasterSheet_62
+  - first:
+      213: 391007176793161616
+    second: AshDrops_MasterSheet_63
+  - first:
+      213: -1174245830838980389
+    second: AshDrops_MasterSheet_64
+  - first:
+      213: 6496829016658378954
+    second: AshDrops_MasterSheet_65
+  - first:
+      213: -2723837771797244317
+    second: AshDrops_MasterSheet_66
+  - first:
+      213: 5565460617243701623
+    second: AshDrops_MasterSheet_67
+  - first:
+      213: 1849329896825895576
+    second: AshDrops_MasterSheet_68
+  - first:
+      213: -146347360453366418
+    second: AshDrops_MasterSheet_69
+  - first:
+      213: -7318905292279326861
+    second: AshDrops_MasterSheet_70
+  - first:
+      213: -132337515760853661
+    second: AshDrops_MasterSheet_71
+  - first:
+      213: 4441911233792746174
+    second: AshDrops_MasterSheet_72
+  - first:
+      213: -3653824914936816263
+    second: AshDrops_MasterSheet_73
+  - first:
+      213: 3232779174968531345
+    second: AshDrops_MasterSheet_74
+  - first:
+      213: 8035862888396405116
+    second: AshDrops_MasterSheet_75
+  - first:
+      213: -2158568505229594981
+    second: AshDrops_MasterSheet_76
+  - first:
+      213: -7379528921035795080
+    second: AshDrops_MasterSheet_77
+  - first:
+      213: 5482194574817665731
+    second: AshDrops_MasterSheet_78
+  - first:
+      213: -7562662878316663933
+    second: AshDrops_MasterSheet_79
+  - first:
+      213: -5176189856431510794
+    second: AshDrops_MasterSheet_80
+  - first:
+      213: -9053735310226400285
+    second: AshDrops_MasterSheet_81
+  - first:
+      213: -3230832901204369220
+    second: AshDrops_MasterSheet_82
+  - first:
+      213: 5493385270330112881
+    second: AshDrops_MasterSheet_83
+  - first:
+      213: 249226913950442622
+    second: AshDrops_MasterSheet_84
+  - first:
+      213: -6303117969435098676
+    second: AshDrops_MasterSheet_85
+  - first:
+      213: 7782753072863340272
+    second: AshDrops_MasterSheet_86
+  - first:
+      213: 1817978838912001048
+    second: AshDrops_MasterSheet_87
+  - first:
+      213: 9039852947297669859
+    second: AshDrops_MasterSheet_88
+  - first:
+      213: -3961763339225398150
+    second: AshDrops_MasterSheet_89
+  - first:
+      213: -2097781992759664060
+    second: AshDrops_MasterSheet_90
+  - first:
+      213: -6631839685337735661
+    second: AshDrops_MasterSheet_91
+  - first:
+      213: -3846608960033993951
+    second: AshDrops_MasterSheet_92
+  - first:
+      213: 3517206824999810517
+    second: AshDrops_MasterSheet_93
+  - first:
+      213: -2905722071375250726
+    second: AshDrops_MasterSheet_94
+  - first:
+      213: 927344494954592669
+    second: AshDrops_MasterSheet_95
+  - first:
+      213: -3407184049421909264
+    second: AshDrops_MasterSheet_96
+  - first:
+      213: -5641537074680200837
+    second: AshDrops_MasterSheet_97
+  - first:
+      213: 395882121298754051
+    second: AshDrops_MasterSheet_98
+  - first:
+      213: 5165295462521564632
+    second: AshDrops_MasterSheet_99
+  - first:
+      213: 640398692397292058
+    second: AshDrops_MasterSheet_100
+  - first:
+      213: 7396500674962567652
+    second: AshDrops_MasterSheet_101
+  - first:
+      213: -7413263628678769327
+    second: AshDrops_MasterSheet_102
+  - first:
+      213: 1914073629403899875
+    second: AshDrops_MasterSheet_103
+  - first:
+      213: 401087649649591047
+    second: AshDrops_MasterSheet_104
+  - first:
+      213: 2153048977501060311
+    second: AshDrops_MasterSheet_105
+  - first:
+      213: 7514541557298955046
+    second: AshDrops_MasterSheet_106
+  - first:
+      213: -3559804645873190142
+    second: AshDrops_MasterSheet_107
+  - first:
+      213: -3696635176264401718
+    second: AshDrops_MasterSheet_108
+  - first:
+      213: -4770526892536976335
+    second: AshDrops_MasterSheet_109
+  - first:
+      213: 2067288159660192489
+    second: AshDrops_MasterSheet_110
+  - first:
+      213: 8173908210914743903
+    second: AshDrops_MasterSheet_111
+  - first:
+      213: 8290926247990208204
+    second: AshDrops_MasterSheet_112
+  - first:
+      213: 8263875038666379544
+    second: AshDrops_MasterSheet_113
+  - first:
+      213: -4331153492312967796
+    second: AshDrops_MasterSheet_114
+  - first:
+      213: 8755904148308415716
+    second: AshDrops_MasterSheet_115
+  - first:
+      213: -7786027198282255900
+    second: AshDrops_MasterSheet_116
+  - first:
+      213: 6043756179772401067
+    second: AshDrops_MasterSheet_117
+  - first:
+      213: 4993461430132043792
+    second: AshDrops_MasterSheet_118
+  - first:
+      213: 6606584454083941056
+    second: AshDrops_MasterSheet_119
+  - first:
+      213: 1327341912672646340
+    second: AshDrops_MasterSheet_120
+  - first:
+      213: 6954945606873578828
+    second: AshDrops_MasterSheet_121
+  - first:
+      213: 6341082331978411862
+    second: AshDrops_MasterSheet_122
+  - first:
+      213: -6614414875847035688
+    second: AshDrops_MasterSheet_123
+  - first:
+      213: -4493429257150142771
+    second: AshDrops_MasterSheet_124
+  - first:
+      213: 3937394291748401636
+    second: AshDrops_MasterSheet_125
+  - first:
+      213: 1457589637958215006
+    second: AshDrops_MasterSheet_126
+  - first:
+      213: 4966895644677013413
+    second: AshDrops_MasterSheet_127
+  - first:
+      213: 7352785541737137559
+    second: AshDrops_MasterSheet_128
+  - first:
+      213: -4837346620976794584
+    second: AshDrops_MasterSheet_129
+  - first:
+      213: 359710461668829251
+    second: AshDrops_MasterSheet_130
+  - first:
+      213: -2482365988826948511
+    second: AshDrops_MasterSheet_131
+  - first:
+      213: -5837169001310267977
+    second: AshDrops_MasterSheet_132
+  - first:
+      213: -2439815692620477015
+    second: AshDrops_MasterSheet_133
+  - first:
+      213: -7370463826789931176
+    second: AshDrops_MasterSheet_134
+  - first:
+      213: -5553141343052827897
+    second: AshDrops_MasterSheet_135
+  - first:
+      213: -2883484041376617424
+    second: AshDrops_MasterSheet_136
+  - first:
+      213: 2767054864955442501
+    second: AshDrops_MasterSheet_137
+  - first:
+      213: 7524886998930714468
+    second: AshDrops_MasterSheet_138
+  - first:
+      213: -8283825179508489284
+    second: AshDrops_MasterSheet_139
+  - first:
+      213: -1438001962656592833
+    second: AshDrops_MasterSheet_140
+  - first:
+      213: 8603308043991048389
+    second: AshDrops_MasterSheet_141
+  - first:
+      213: -4379503087654966106
+    second: AshDrops_MasterSheet_142
+  - first:
+      213: -8782845602747688294
+    second: AshDrops_MasterSheet_143
+  - first:
+      213: -9187265303570444900
+    second: AshDrops_MasterSheet_144
+  - first:
+      213: -5196716146473896098
+    second: AshDrops_MasterSheet_145
+  - first:
+      213: 5673816123756126436
+    second: AshDrops_MasterSheet_146
+  - first:
+      213: -2538129400454407881
+    second: AshDrops_MasterSheet_147
+  - first:
+      213: 2419928266747772817
+    second: AshDrops_MasterSheet_148
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 456
+        width: 45
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5d43e550408a100800000000000000
+      internalID: 119349811227186607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_1
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 10
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f1a7d830a4453b0800000000000000
+      internalID: -5524709463757807867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_2
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 453
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eea916b9b4d8ca20800000000000000
+      internalID: 3082947839024279267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_3
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 458
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbf20b1a9d84d4e0800000000000000
+      internalID: -1957784244981662722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 18
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80237877eb0d43d50800000000000000
+      internalID: 6716222460783964680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_5
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 453
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6142bce2ec377ff0800000000000000
+      internalID: -38495126477979284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_6
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 436
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9889003f0f72330800000000000000
+      internalID: 3686179746503756286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_7
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 461
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a357a596736549130800000000000000
+      internalID: 3572575200402371898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_8
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 0
+        width: 45
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e889bdd59a581d0800000000000000
+      internalID: -3349084527298834887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_9
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 0
+        width: 133
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46df745174ce46260800000000000000
+      internalID: 7090051503431875940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_10
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 452
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b7cb5ce15efe190800000000000000
+      internalID: -7930868498446910671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_11
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 449
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a12e8d3326754830800000000000000
+      internalID: 4054776933245657506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_12
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 461
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a705bb78fa20cc5b0800000000000000
+      internalID: -5346895704675889030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_13
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 0
+        width: 73
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0262db8f6ec2af950800000000000000
+      internalID: 6483543984080496160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_14
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 149
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781284ec800ec3630800000000000000
+      internalID: 3908244905075941767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_15
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 450
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2718a2edf8ab0a0800000000000000
+      internalID: -6865016497614261559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_16
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 429
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf39fd5fac16f9bb0800000000000000
+      internalID: -4927111942983674884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_17
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 0
+        width: 178
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c33a2e65775aed20800000000000000
+      internalID: 3308553038128100294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 315
+        width: 145
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b56772e063c5250800000000000000
+      internalID: 5934677843386981268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_19
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 318
+        width: 131
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6697f5c74256a10800000000000000
+      internalID: 1901966534230238927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_20
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 318
+        width: 125
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70773c34ee3cf4230800000000000000
+      internalID: 3625331653163054855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_21
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 332
+        width: 132
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dabf18e881a58ef0800000000000000
+      internalID: -106501406791320872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_22
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 318
+        width: 121
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70bfd9eed20990050800000000000000
+      internalID: 5767299324775889671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_23
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 448
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ae9440a79b8ba60800000000000000
+      internalID: 7690100297444223542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_24
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 450
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9c63e13eb240320800000000000000
+      internalID: 2523189945698797990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_25
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 430
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1ae3837f1866a90800000000000000
+      internalID: -7321021245443628585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_26
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 435
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53935d049c5632a30800000000000000
+      internalID: 4189303993435240757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_27
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 439
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e224f0e632385a3f0800000000000000
+      internalID: -890161163142217170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_28
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 409
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff67715a8fc50350800000000000000
+      internalID: 5982415873010790387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_29
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 406
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45266eb12aa7e9b0800000000000000
+      internalID: -5050881395167713970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_30
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 389
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776f1e1a7f1c04020800000000000000
+      internalID: 2324070677040199287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_31
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 402
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be9130ecd73f1e90800000000000000
+      internalID: -7052857069645226319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_32
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 384
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fd64da0fe893080800000000000000
+      internalID: -9207170798831870141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_33
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 406
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338b36728805984f0800000000000000
+      internalID: -826040510939154381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_34
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 392
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58959731bae2972c0800000000000000
+      internalID: -4433461045868537467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_35
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 318
+        width: 101
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc819e23822fb760800000000000000
+      internalID: 7475731853275663542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_36
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 398
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c07ed9898734610800000000000000
+      internalID: 1604258489153555601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_37
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 405
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb0747a9664a6a90800000000000000
+      internalID: -7319960824745358416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_38
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 380
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9663409ed5a3ca7c0800000000000000
+      internalID: -4058804989151922583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_39
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 382
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480922b80c2a45e80800000000000000
+      internalID: -8190742874428370812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_40
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 392
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768de99d9c0b87c00800000000000000
+      internalID: 898662506646394983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_41
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 387
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e86e0b0cde0d7b0800000000000000
+      internalID: -5201396157755519358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_42
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 342
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105ac0d3724775680800000000000000
+      internalID: -8766410437776595711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_43
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 343
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9d16862673f95e0800000000000000
+      internalID: -1900739621929494112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_44
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 364
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6438203327b1cad60800000000000000
+      internalID: 7902721623424402246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_45
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 376
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e14094fe1fc1af0800000000000000
+      internalID: -424198254855184851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_46
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 371
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273526ac087aa56f0800000000000000
+      internalID: -695059020882226318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_47
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 371
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2333eca4373cd7200800000000000000
+      internalID: 179514460108370738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_48
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 318
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09421a33fed716b30800000000000000
+      internalID: 4278839587295536272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_49
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 358
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5de4d0e0a631be20800000000000000
+      internalID: 3364530461217189212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_50
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 344
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30152cc4618efb30800000000000000
+      internalID: 4323034962243948604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_51
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 359
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bb0785b9e0e6db0800000000000000
+      internalID: -4796880492736496814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_52
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 346
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7a2be8e73a338f0800000000000000
+      internalID: -561925764535900169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_53
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 361
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f3834d0fc010d30800000000000000
+      internalID: 4395808939782455124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_54
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 354
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d6b96b2d7d4f3e0800000000000000
+      internalID: -2020753032775766724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_55
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 352
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba99fa33738a2530800000000000000
+      internalID: 3831018963965942463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_56
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 360
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9c6d3f292616ccd0800000000000000
+      internalID: -2538316973834670947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_57
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 318
+        width: 72
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c316355c35a0970800000000000000
+      internalID: 8721875735328930856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_58
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 347
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61125db769b917a30800000000000000
+      internalID: 4211318197193089302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_59
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 342
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d726c5e323df130800000000000000
+      internalID: 3602090520385584440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_60
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 339
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f2ecf578f833b60800000000000000
+      internalID: 7724675597461237588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_61
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 318
+        width: 131
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95cc19e45eac1e50800000000000000
+      internalID: 6781486818624587165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 153
+        width: 138
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260d3215009cc1970800000000000000
+      internalID: 8727071181135663202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_63
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 158
+        width: 121
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f7265a4f22d6500800000000000000
+      internalID: 391007176793161616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_64
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 158
+        width: 126
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0fbd563ad34bfe0800000000000000
+      internalID: -1174245830838980389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_65
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 268
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac08f58a19f592a50800000000000000
+      internalID: 6496829016658378954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_66
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 172
+        width: 123
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366db326afbf23ad0800000000000000
+      internalID: -2723837771797244317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_67
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 175
+        width: 128
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771bc3eb1fc7c3d40800000000000000
+      internalID: 5565460617243701623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_68
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 270
+        width: 67
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a31d43eb32aa910800000000000000
+      internalID: 1849329896825895576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_69
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 254
+        width: 48
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d6c5ed9d118fdf0800000000000000
+      internalID: -146347360453366418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_70
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 258
+        width: 38
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377d6f4f9660e6a90800000000000000
+      internalID: -7318905292279326861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_71
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 236
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ddd960bb7d92ef0800000000000000
+      internalID: -132337515760853661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_72
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 265
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2a80e9bb6d4ad30800000000000000
+      internalID: 4441911233792746174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_73
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 238
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d18b149910b4dc0800000000000000
+      internalID: -3653824914936816263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_74
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 218
+        width: 19
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199974918832ddc20800000000000000
+      internalID: 3232779174968531345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_75
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 250
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79bc9e98be158f60800000000000000
+      internalID: 8035862888396405116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_76
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 214
+        width: 18
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ea17e81693b02e0800000000000000
+      internalID: -2158568505229594981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_77
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 188
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87590f37b85a69990800000000000000
+      internalID: -7379528921035795080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_78
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 215
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2a49d7beaa41c40800000000000000
+      internalID: 5482194574817665731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_79
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 173
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38be6ed4e260c0790800000000000000
+      internalID: -7562662878316663933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_80
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 158
+        width: 75
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa6b6d00ca7a28b0800000000000000
+      internalID: -5176189856431510794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_81
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 111
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb5b8f34bbaa5280800000000000000
+      internalID: -9053735310226400285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_82
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 123
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0a1131896c923d0800000000000000
+      internalID: -3230832901204369220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_83
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 33
+        width: 111
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17bb3645ccc6c3c40800000000000000
+      internalID: 5493385270330112881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_84
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 29
+        width: 113
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74ab7ace8e657300800000000000000
+      internalID: 249226913950442622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_85
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 101
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc180762a93d688a0800000000000000
+      internalID: -6303117969435098676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_86
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 120
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6699a5fa4e10c60800000000000000
+      internalID: 7782753072863340272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_87
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 111
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814e6863f12ca3910800000000000000
+      internalID: 1817978838912001048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_88
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 116
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e212714c52047d70800000000000000
+      internalID: 9039852947297669859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_89
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 115
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a740e49bb3df409c0800000000000000
+      internalID: -3961763339225398150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_90
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 108
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4426951646e23e2e0800000000000000
+      internalID: -2097781992759664060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_91
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 115
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e1b1471f8f6f3a0800000000000000
+      internalID: -6631839685337735661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_92
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 113
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12bc653f7891e9ac0800000000000000
+      internalID: -3846608960033993951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_93
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 92
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d571bde8f0afc030800000000000000
+      internalID: 3517206824999810517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_94
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 42
+        width: 85
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada7aa7db2dcca7d0800000000000000
+      internalID: -2905722071375250726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_95
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 38
+        width: 102
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99be26a7e69edc00800000000000000
+      internalID: 927344494954592669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_96
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 110
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f284d9b82047b0d0800000000000000
+      internalID: -3407184049421909264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_97
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 95
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b718d74bbeb35b1b0800000000000000
+      internalID: -5641537074680200837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_98
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 49
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ab0fc11b47e7500800000000000000
+      internalID: 395882121298754051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_99
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 106
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dde8833bd0dea740800000000000000
+      internalID: 5165295462521564632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_100
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 107
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a17feb73723e800800000000000000
+      internalID: 640398692397292058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_101
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 100
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1b410fc26a5a660800000000000000
+      internalID: 7396500674962567652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_102
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 102
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1555742c10cce1990800000000000000
+      internalID: -7413263628678769327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_103
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 106
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7ef8223d7209a10800000000000000
+      internalID: 1914073629403899875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_104
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 102
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7030921a713f09500800000000000000
+      internalID: 401087649649591047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_105
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 83
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcf7ff33aa21ed10800000000000000
+      internalID: 2153048977501060311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_106
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 69
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62307bc8bb3094860800000000000000
+      internalID: 7514541557298955046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_107
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 68
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b71f40988099ec0800000000000000
+      internalID: -3559804645873190142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_108
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 87
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accfb8e84e9e2bcc0800000000000000
+      internalID: -3696635176264401718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_109
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 58
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ca2ea011fabcdb0800000000000000
+      internalID: -4770526892536976335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_110
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 95
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2bae4d0ab70bc10800000000000000
+      internalID: 2067288159660192489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_111
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 95
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f56d83ae53e8f6170800000000000000
+      internalID: 8173908210914743903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_112
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 81
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc62b6ece794f0370800000000000000
+      internalID: 8290926247990208204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_113
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 69
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8115de3509e2fa270800000000000000
+      internalID: 8263875038666379544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_114
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 69
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c853efe98d6a4e3c0800000000000000
+      internalID: -4331153492312967796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_115
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 81
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4da4f9e68338970800000000000000
+      internalID: 8755904148308415716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_116
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 65
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e13bdae38972f390800000000000000
+      internalID: -7786027198282255900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_117
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 80
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5e76c693cbfd350800000000000000
+      internalID: 6043756179772401067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_118
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 69
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01072a6d6b65c4540800000000000000
+      internalID: 4993461430132043792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_119
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 78
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c29a4cce8d4fab50800000000000000
+      internalID: 6606584454083941056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_120
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 74
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c43750ef6aab6210800000000000000
+      internalID: 1327341912672646340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_121
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 63
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4dfcd93e2ee48060800000000000000
+      internalID: 6954945606873578828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_122
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f2411d8cc000850800000000000000
+      internalID: 6341082331978411862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_123
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 69
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4f31017b0e434a0800000000000000
+      internalID: -6614414875847035688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_124
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6e738d5e124a1c0800000000000000
+      internalID: -4493429257150142771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_125
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 53
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e170544f3f64a630800000000000000
+      internalID: 3937394291748401636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_126
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 55
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e552ac69d066a3410800000000000000
+      internalID: 1457589637958215006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_127
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 68
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af7869e545fde440800000000000000
+      internalID: 4966895644677013413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_128
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 48
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795ced45e775a0660800000000000000
+      internalID: 7352785541737137559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_129
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 52
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 824fd39a0ea4edcb0800000000000000
+      internalID: -4837346620976794584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_130
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34823c152c2fdf400800000000000000
+      internalID: 359710461668829251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_131
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 57
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c5579094ddc8dd0800000000000000
+      internalID: -2482365988826948511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_132
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 43
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5dafe48b53efea0800000000000000
+      internalID: -5837169001310267977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_133
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 45
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9adcee3ed88042ed0800000000000000
+      internalID: -2439815692620477015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_134
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 35
+        width: 16
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857e15e233ad6b990800000000000000
+      internalID: -7370463826789931176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_135
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 46
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703fccbce574fe2b0800000000000000
+      internalID: -5553141343052827897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_136
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 53
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c2d3eaa8ecbf7d0800000000000000
+      internalID: -2883484041376617424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_137
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5458fab3dbd866620800000000000000
+      internalID: 2767054864955442501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_138
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 38
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f68326bd4cd6860800000000000000
+      internalID: 7524886998930714468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_139
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 35
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3c5f983e0f90d80800000000000000
+      internalID: -8283825179508489284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_140
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 27
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c0a8575d03b0ce0800000000000000
+      internalID: -1438001962656592833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_141
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 46
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0e85f6517156770800000000000000
+      internalID: 8603308043991048389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_142
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 40
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac69973521e833c0800000000000000
+      internalID: -4379503087654966106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_143
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 30
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a5f1335701d1680800000000000000
+      internalID: -8782845602747688294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_144
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 28
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d8963f1e6408080800000000000000
+      internalID: -9187265303570444900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_145
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 34
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57f2eab23e81e7b0800000000000000
+      internalID: -5196716146473896098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_146
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 33
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e02e5114b17dbe40800000000000000
+      internalID: 5673816123756126436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_147
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 28
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73990f302c0c6ccd0800000000000000
+      internalID: -2538129400454407881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshDrops_MasterSheet_148
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 36
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f7d61ffef459120800000000000000
+      internalID: 2419928266747772817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AshDrops_MasterSheet_0: 119349811227186607
+      AshDrops_MasterSheet_1: -5524709463757807867
+      AshDrops_MasterSheet_10: -7930868498446910671
+      AshDrops_MasterSheet_100: 640398692397292058
+      AshDrops_MasterSheet_101: 7396500674962567652
+      AshDrops_MasterSheet_102: -7413263628678769327
+      AshDrops_MasterSheet_103: 1914073629403899875
+      AshDrops_MasterSheet_104: 401087649649591047
+      AshDrops_MasterSheet_105: 2153048977501060311
+      AshDrops_MasterSheet_106: 7514541557298955046
+      AshDrops_MasterSheet_107: -3559804645873190142
+      AshDrops_MasterSheet_108: -3696635176264401718
+      AshDrops_MasterSheet_109: -4770526892536976335
+      AshDrops_MasterSheet_11: 4054776933245657506
+      AshDrops_MasterSheet_110: 2067288159660192489
+      AshDrops_MasterSheet_111: 8173908210914743903
+      AshDrops_MasterSheet_112: 8290926247990208204
+      AshDrops_MasterSheet_113: 8263875038666379544
+      AshDrops_MasterSheet_114: -4331153492312967796
+      AshDrops_MasterSheet_115: 8755904148308415716
+      AshDrops_MasterSheet_116: -7786027198282255900
+      AshDrops_MasterSheet_117: 6043756179772401067
+      AshDrops_MasterSheet_118: 4993461430132043792
+      AshDrops_MasterSheet_119: 6606584454083941056
+      AshDrops_MasterSheet_12: -5346895704675889030
+      AshDrops_MasterSheet_120: 1327341912672646340
+      AshDrops_MasterSheet_121: 6954945606873578828
+      AshDrops_MasterSheet_122: 6341082331978411862
+      AshDrops_MasterSheet_123: -6614414875847035688
+      AshDrops_MasterSheet_124: -4493429257150142771
+      AshDrops_MasterSheet_125: 3937394291748401636
+      AshDrops_MasterSheet_126: 1457589637958215006
+      AshDrops_MasterSheet_127: 4966895644677013413
+      AshDrops_MasterSheet_128: 7352785541737137559
+      AshDrops_MasterSheet_129: -4837346620976794584
+      AshDrops_MasterSheet_13: 6483543984080496160
+      AshDrops_MasterSheet_130: 359710461668829251
+      AshDrops_MasterSheet_131: -2482365988826948511
+      AshDrops_MasterSheet_132: -5837169001310267977
+      AshDrops_MasterSheet_133: -2439815692620477015
+      AshDrops_MasterSheet_134: -7370463826789931176
+      AshDrops_MasterSheet_135: -5553141343052827897
+      AshDrops_MasterSheet_136: -2883484041376617424
+      AshDrops_MasterSheet_137: 2767054864955442501
+      AshDrops_MasterSheet_138: 7524886998930714468
+      AshDrops_MasterSheet_139: -8283825179508489284
+      AshDrops_MasterSheet_14: 3908244905075941767
+      AshDrops_MasterSheet_140: -1438001962656592833
+      AshDrops_MasterSheet_141: 8603308043991048389
+      AshDrops_MasterSheet_142: -4379503087654966106
+      AshDrops_MasterSheet_143: -8782845602747688294
+      AshDrops_MasterSheet_144: -9187265303570444900
+      AshDrops_MasterSheet_145: -5196716146473896098
+      AshDrops_MasterSheet_146: 5673816123756126436
+      AshDrops_MasterSheet_147: -2538129400454407881
+      AshDrops_MasterSheet_148: 2419928266747772817
+      AshDrops_MasterSheet_15: -6865016497614261559
+      AshDrops_MasterSheet_16: -4927111942983674884
+      AshDrops_MasterSheet_17: 3308553038128100294
+      AshDrops_MasterSheet_18: 5934677843386981268
+      AshDrops_MasterSheet_19: 1901966534230238927
+      AshDrops_MasterSheet_2: 3082947839024279267
+      AshDrops_MasterSheet_20: 3625331653163054855
+      AshDrops_MasterSheet_21: -106501406791320872
+      AshDrops_MasterSheet_22: 5767299324775889671
+      AshDrops_MasterSheet_23: 7690100297444223542
+      AshDrops_MasterSheet_24: 2523189945698797990
+      AshDrops_MasterSheet_25: -7321021245443628585
+      AshDrops_MasterSheet_26: 4189303993435240757
+      AshDrops_MasterSheet_27: -890161163142217170
+      AshDrops_MasterSheet_28: 5982415873010790387
+      AshDrops_MasterSheet_29: -5050881395167713970
+      AshDrops_MasterSheet_3: -1957784244981662722
+      AshDrops_MasterSheet_30: 2324070677040199287
+      AshDrops_MasterSheet_31: -7052857069645226319
+      AshDrops_MasterSheet_32: -9207170798831870141
+      AshDrops_MasterSheet_33: -826040510939154381
+      AshDrops_MasterSheet_34: -4433461045868537467
+      AshDrops_MasterSheet_35: 7475731853275663542
+      AshDrops_MasterSheet_36: 1604258489153555601
+      AshDrops_MasterSheet_37: -7319960824745358416
+      AshDrops_MasterSheet_38: -4058804989151922583
+      AshDrops_MasterSheet_39: -8190742874428370812
+      AshDrops_MasterSheet_4: 6716222460783964680
+      AshDrops_MasterSheet_40: 898662506646394983
+      AshDrops_MasterSheet_41: -5201396157755519358
+      AshDrops_MasterSheet_42: -8766410437776595711
+      AshDrops_MasterSheet_43: -1900739621929494112
+      AshDrops_MasterSheet_44: 7902721623424402246
+      AshDrops_MasterSheet_45: -424198254855184851
+      AshDrops_MasterSheet_46: -695059020882226318
+      AshDrops_MasterSheet_47: 179514460108370738
+      AshDrops_MasterSheet_48: 4278839587295536272
+      AshDrops_MasterSheet_49: 3364530461217189212
+      AshDrops_MasterSheet_5: -38495126477979284
+      AshDrops_MasterSheet_50: 4323034962243948604
+      AshDrops_MasterSheet_51: -4796880492736496814
+      AshDrops_MasterSheet_52: -561925764535900169
+      AshDrops_MasterSheet_53: 4395808939782455124
+      AshDrops_MasterSheet_54: -2020753032775766724
+      AshDrops_MasterSheet_55: 3831018963965942463
+      AshDrops_MasterSheet_56: -2538316973834670947
+      AshDrops_MasterSheet_57: 8721875735328930856
+      AshDrops_MasterSheet_58: 4211318197193089302
+      AshDrops_MasterSheet_59: 3602090520385584440
+      AshDrops_MasterSheet_6: 3686179746503756286
+      AshDrops_MasterSheet_60: 7724675597461237588
+      AshDrops_MasterSheet_61: 6781486818624587165
+      AshDrops_MasterSheet_62: 8727071181135663202
+      AshDrops_MasterSheet_63: 391007176793161616
+      AshDrops_MasterSheet_64: -1174245830838980389
+      AshDrops_MasterSheet_65: 6496829016658378954
+      AshDrops_MasterSheet_66: -2723837771797244317
+      AshDrops_MasterSheet_67: 5565460617243701623
+      AshDrops_MasterSheet_68: 1849329896825895576
+      AshDrops_MasterSheet_69: -146347360453366418
+      AshDrops_MasterSheet_7: 3572575200402371898
+      AshDrops_MasterSheet_70: -7318905292279326861
+      AshDrops_MasterSheet_71: -132337515760853661
+      AshDrops_MasterSheet_72: 4441911233792746174
+      AshDrops_MasterSheet_73: -3653824914936816263
+      AshDrops_MasterSheet_74: 3232779174968531345
+      AshDrops_MasterSheet_75: 8035862888396405116
+      AshDrops_MasterSheet_76: -2158568505229594981
+      AshDrops_MasterSheet_77: -7379528921035795080
+      AshDrops_MasterSheet_78: 5482194574817665731
+      AshDrops_MasterSheet_79: -7562662878316663933
+      AshDrops_MasterSheet_8: -3349084527298834887
+      AshDrops_MasterSheet_80: -5176189856431510794
+      AshDrops_MasterSheet_81: -9053735310226400285
+      AshDrops_MasterSheet_82: -3230832901204369220
+      AshDrops_MasterSheet_83: 5493385270330112881
+      AshDrops_MasterSheet_84: 249226913950442622
+      AshDrops_MasterSheet_85: -6303117969435098676
+      AshDrops_MasterSheet_86: 7782753072863340272
+      AshDrops_MasterSheet_87: 1817978838912001048
+      AshDrops_MasterSheet_88: 9039852947297669859
+      AshDrops_MasterSheet_89: -3961763339225398150
+      AshDrops_MasterSheet_9: 7090051503431875940
+      AshDrops_MasterSheet_90: -2097781992759664060
+      AshDrops_MasterSheet_91: -6631839685337735661
+      AshDrops_MasterSheet_92: -3846608960033993951
+      AshDrops_MasterSheet_93: 3517206824999810517
+      AshDrops_MasterSheet_94: -2905722071375250726
+      AshDrops_MasterSheet_95: 927344494954592669
+      AshDrops_MasterSheet_96: -3407184049421909264
+      AshDrops_MasterSheet_97: -5641537074680200837
+      AshDrops_MasterSheet_98: 395882121298754051
+      AshDrops_MasterSheet_99: 5165295462521564632
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

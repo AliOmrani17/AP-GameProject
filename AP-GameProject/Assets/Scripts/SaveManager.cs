@@ -62,8 +62,8 @@ public class SaveManager : MonoBehaviour
             DeleteSaveAndReset();
         }
 
-        // کلید / برای ذخیره فوری بازی از همان نقطه، غیرفعال‌سازی کات‌سین‌ها و استامینای نامحدود
-        if (Input.GetKeyDown(KeyCode.Slash) || Input.GetKeyDown(KeyCode.KeypadDivide) || (!string.IsNullOrEmpty(Input.inputString) && Input.inputString.Contains("/")))
+        // کلید دیباگ تستی برای باز شدن در و گرفتن سلاح و لباس هر دو بازیکن
+        if (Input.GetKeyDown(KeyCode.Slash) || Input.GetKeyDown(KeyCode.KeypadDivide))
         {
             UnlockAllAndOpenDoorDebug();
         }
@@ -71,41 +71,28 @@ public class SaveManager : MonoBehaviour
 
     public void UnlockAllAndOpenDoorDebug()
     {
-        Debug.Log("<color=green>[DEBUG CHEAT]</color> کلید / فشرده شد: ذخیره فوری بازی از همین نقطه، غیرفعال‌سازی کات‌سین‌ها و استامینای نامحدود.");
+        Debug.Log("<color=green>[DEBUG CHEAT]</color> کلید / فشرده شد: در باز شد و اسلحه و لباس هر دو بازیکن آنلاک شد.");
 
-        // ۱. فعال‌سازی استامینای نامحدود برای تمام بازیکنان
-        PlayerStateMachine.infiniteStamina = true;
-        PlayerStateMachine[] players = Object.FindObjectsByType<PlayerStateMachine>();
-        foreach (var player in players)
-        {
-            if (player.isDead || player.currentHealth <= 0)
-            {
-                player.isDead = false;
-                player.currentHealth = player.maxHealth;
-            }
-            player.currentStamina = player.maxStamina;
-            player.UnlockWeaponAndSkin();
-        }
-
-        // ۲. غیرفعال‌سازی کامل کات‌سین‌ها
-        if (CutsceneManager.Instance != null)
-        {
-            CutsceneManager.Instance.DisableAllCutscenes();
-        }
-        else
-        {
-            CutsceneManager.cutscenesDisabled = true;
-        }
-
-        // ۳. باز کردن در مرحله ۱
+        // 1. باز کردن در مرحله ۱
         DoorLevel1[] doors = Object.FindObjectsByType<DoorLevel1>();
         foreach (var door in doors)
         {
             door.SetOpenedDirectly();
         }
 
-        // ۴. ذخیره فوری بازی از همین نقطه
-        SaveGame();
+        // 2. آنلاک کردن لباس و سلاح برای شوالیه و آرچر
+        PlayerStateMachine[] players = Object.FindObjectsByType<PlayerStateMachine>();
+        foreach (var player in players)
+        {
+            player.UnlockWeaponAndSkin();
+        }
+
+        // 3. نمایش فیدبک بصری روی صفحه
+        if (saveNotificationPanel != null)
+        {
+            if (notificationCoroutine != null) StopCoroutine(notificationCoroutine);
+            notificationCoroutine = StartCoroutine(ShowNotificationRoutine());
+        }
     }
 
     private IEnumerator DelayedLoadRoutine()
@@ -208,8 +195,10 @@ public class SaveManager : MonoBehaviour
             }
         }
 
-        data.infiniteStamina = PlayerStateMachine.infiniteStamina;
-        data.cutscenesDisabled = CutsceneManager.cutscenesDisabled;
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.SaveToData(data);
+        }
 
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
@@ -236,7 +225,12 @@ public class SaveManager : MonoBehaviour
                 if (player.playerType == PlayerStateMachine.PlayerType.Knight)
                 {
                     player.transform.position = data.knightPosition;
-                    player.currentHealth = data.knightHealth;
+                    player.isDead = false;
+                    player.currentHealth = player.maxHealth;
+                    Collider2D col = player.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = true;
+                    if (!PlayerStateMachine.ActivePlayers.Contains(player)) PlayerStateMachine.ActivePlayers.Add(player);
+
                     if (data.knightWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.knightLayer;
@@ -249,7 +243,12 @@ public class SaveManager : MonoBehaviour
                 else if (player.playerType == PlayerStateMachine.PlayerType.Archer)
                 {
                     player.transform.position = data.archerPosition;
-                    player.currentHealth = data.archerHealth;
+                    player.isDead = false;
+                    player.currentHealth = player.maxHealth;
+                    Collider2D col = player.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = true;
+                    if (!PlayerStateMachine.ActivePlayers.Contains(player)) PlayerStateMachine.ActivePlayers.Add(player);
+
                     if (data.archerWeaponUnlocked) player.UnlockWeaponAndSkin();
 
                     player.gameObject.layer = data.archerLayer;
@@ -345,25 +344,9 @@ public class SaveManager : MonoBehaviour
                 }
             }
 
-            if (data.infiniteStamina)
+            if (UpgradeManager.Instance != null)
             {
-                PlayerStateMachine.infiniteStamina = true;
-                foreach (var player in players)
-                {
-                    player.currentStamina = player.maxStamina;
-                }
-            }
-
-            if (data.cutscenesDisabled)
-            {
-                if (CutsceneManager.Instance != null)
-                {
-                    CutsceneManager.Instance.DisableAllCutscenes();
-                }
-                else
-                {
-                    CutsceneManager.cutscenesDisabled = true;
-                }
+                UpgradeManager.Instance.LoadFromData(data);
             }
         }
     }

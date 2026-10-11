@@ -37,6 +37,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     public float swordSoundDelay = 0.2f;
     public AudioClip bowSound;
     public float bowSoundDelay = 0.2f;
+    public AudioClip shieldBlockSound;
 
     public int AttackDamage
     {
@@ -221,6 +222,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             Anim.runtimeAnimatorController = overrideAnimator;
         }
 
+        if (shieldBlockSound == null) shieldBlockSound = Resources.Load<AudioClip>("ShieldBlock");
         if (shieldProjectilePrefab == null && playerType == PlayerType.Knight)
         {
             shieldProjectilePrefab = Resources.Load<GameObject>("ShieldProjectile");
@@ -360,10 +362,7 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
         {
             damageAmount = Mathf.Max(1, (int)(damageAmount * 0.4f)); // فقط ۴۰ درصد آسیب اعمال می‌شود (۶۰٪ دفاع)
             TriggerParrySpark();
-            if (audioSource != null && swordSound != null)
-            {
-                audioSource.PlayOneShot(swordSound);
-            }
+            PlayShieldBlockSound();
         }
 
         currentHealth -= damageAmount;
@@ -530,7 +529,8 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
             {
                 AttackInput = isWeaponUnlocked && knightInput.Attack.WasPressedThisFrame();
                 dashPressed = isWeaponUnlocked && (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.Q));
-                specialPressed = isWeaponUnlocked && Input.GetKeyDown(KeyCode.F);
+                bool nearDownedAlly = IsNearDownedTeammate();
+                specialPressed = isWeaponUnlocked && !nearDownedAlly && (Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.G) || Input.GetKeyDown(KeyCode.V));
             }
 
             // کلید R: پرتاب سپر بومرنگ شوالیه
@@ -881,15 +881,89 @@ public class PlayerStateMachine : MonoBehaviour, IDamageable
     public void DeflectArrow(Vector2 arrowPos)
     {
         TriggerParrySpark();
-        if (audioSource != null && swordSound != null)
-        {
-            audioSource.PlayOneShot(swordSound);
-        }
+        PlayShieldBlockSound();
         if (DynamicSplitScreen.Instance != null)
         {
             DynamicSplitScreen.Instance.ShakeCameraForPlayer(playerType);
         }
     }
+    public void PlayShieldBlockSound()
+    {
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+
+        if (shieldBlockSound == null)
+        {
+            shieldBlockSound = Resources.Load<AudioClip>("ShieldBlock");
+        }
+
+        if (shieldBlockSound == null)
+        {
+            shieldBlockSound = GenerateProceduralShieldBlockSound();
+        }
+
+        if (shieldBlockSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(shieldBlockSound, 1.0f);
+        }
+    }
+
+    private static AudioClip proceduralBlockClip;
+    private AudioClip GenerateProceduralShieldBlockSound()
+    {
+        if (proceduralBlockClip != null) return proceduralBlockClip;
+
+        int sampleRate = 44100;
+        float duration = 0.35f;
+        int numSamples = (int)(sampleRate * duration);
+        float[] samples = new float[numSamples];
+
+        float[] modeFreqs = { 650f, 1180f, 1820f, 2750f, 4100f };
+        float[] modeAmps = { 0.35f, 0.40f, 0.30f, 0.22f, 0.15f };
+        float[] modeDecays = { 0.22f, 0.26f, 0.20f, 0.15f, 0.10f };
+
+        System.Random rand = new System.Random(42);
+
+        for (int i = 0; i < numSamples; i++)
+        {
+            float t = (float)i / sampleRate;
+
+            float noiseEnv = (t < 0.03f) ? Mathf.Exp(-t / 0.007f) : 0f;
+            float val = ((float)rand.NextDouble() * 2f - 1f) * noiseEnv * 0.4f;
+
+            val += Mathf.Sin(2f * Mathf.PI * 120f * (1f + 0.3f * Mathf.Exp(-t / 0.02f)) * t) * 0.4f * Mathf.Exp(-t / 0.09f);
+
+            for (int m = 0; m < modeFreqs.Length; m++)
+            {
+                float freq = modeFreqs[m];
+                float env = Mathf.Exp(-t / modeDecays[m]);
+                val += Mathf.Sin(2f * Mathf.PI * freq * t) * modeAmps[m] * env;
+            }
+
+            samples[i] = Mathf.Clamp(val * 0.8f, -1f, 1f);
+        }
+
+        proceduralBlockClip = AudioClip.Create("ProceduralShieldBlock", numSamples, 1, sampleRate, false);
+        proceduralBlockClip.SetData(samples, 0);
+        return proceduralBlockClip;
+    }
+
+    private bool IsNearDownedTeammate()
+    {
+        PlayerReviveController[] revs = Object.FindObjectsByType<PlayerReviveController>(FindObjectsInactive.Exclude);
+        foreach (var r in revs)
+        {
+            if (r != null && r.gameObject != gameObject && r.IsDowned)
+            {
+                if (Vector2.Distance(transform.position, r.transform.position) <= r.reviveRadius)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
 
     public void TriggerParrySpark()
     {

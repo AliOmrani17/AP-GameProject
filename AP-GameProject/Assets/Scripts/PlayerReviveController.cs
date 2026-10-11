@@ -24,6 +24,7 @@ public class PlayerReviveController : MonoBehaviour
     private PlayerStateMachine player;
     private float currentHoldTimer = 0f;
     private bool isDowned = false;
+    public bool IsDowned => isDowned;
 
     // UI Elements
     private GameObject reviveCanvasObj;
@@ -196,14 +197,15 @@ public class PlayerReviveController : MonoBehaviour
     {
         if (rescuer == null) return false;
 
+        // کلید ریوایو برای هر دو پلیر (Knight و Archer) روی کلید F
+        if (Input.GetKey(KeyCode.F)) return true;
+
         if (rescuer.playerType == PlayerStateMachine.PlayerType.Knight)
         {
-            // کلیدهای ریوایو شوالیه (سمت چپ کیبورد / WASD)
-            return Input.GetKey(KeyCode.E) || Input.GetKey(KeyCode.F);
+            return Input.GetKey(KeyCode.E);
         }
         else if (rescuer.playerType == PlayerStateMachine.PlayerType.Archer)
         {
-            // کلیدهای ریوایو کماندار (سمت راست کیبورد / کلیدهای جهت‌نما و ماوس)
             return Input.GetKey(KeyCode.RightControl) ||
                    Input.GetKey(KeyCode.Keypad0) ||
                    Input.GetKey(KeyCode.RightShift) ||
@@ -218,16 +220,7 @@ public class PlayerReviveController : MonoBehaviour
 
     private string GetRescuerPromptKey(PlayerStateMachine rescuer)
     {
-        if (rescuer == null) return "[E]";
-
-        if (rescuer.playerType == PlayerStateMachine.PlayerType.Knight)
-        {
-            return "[ E ]";
-        }
-        else
-        {
-            return "[ R-CTRL / NUM0 ]";
-        }
+        return "[ F ]";
     }
 
     private void UpdateUI(PlayerStateMachine rescuer, bool inRange)
@@ -338,7 +331,7 @@ public class PlayerReviveController : MonoBehaviour
         promptText.fontStyle = FontStyles.Bold;
         promptText.alignment = TextAlignmentOptions.Center;
         promptText.color = new Color(1f, 0.85f, 0.2f, 1f);
-        promptText.text = "HOLD [E] TO REVIVE";
+        promptText.text = "HOLD [ F ] TO REVIVE";
 
         // متن تایمر داخل بار (0.0s / 3.0s)
         GameObject timerObj = new GameObject("TimerText", typeof(RectTransform));

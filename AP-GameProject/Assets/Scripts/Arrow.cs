@@ -20,6 +20,15 @@ public class Arrow : MonoBehaviour
 
     private HashSet<SpriteRenderer> detectedBushes = new HashSet<SpriteRenderer>();
 
+    private void Awake()
+    {
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.useFullKinematicContacts = true;
+        }
+    }
+
     public void Setup(int dmg, int floor, GameObject owner)
     {
         this.damage = dmg;
@@ -35,7 +44,25 @@ public class Arrow : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector2.right * speed * Time.deltaTime);
+        float moveDist = speed * Time.deltaTime;
+        Vector2 dir = transform.right;
+
+        // بررسی برخورد با دیوارها در طول مسیر حرکت برای جلوگیری قطعی از رد شدن تیر از دیوارها
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, dir, moveDist);
+        foreach (var hit in hits)
+        {
+            if (hit.collider == null || hit.collider.gameObject == gameObject) continue;
+            if (hit.collider.gameObject == shooter) continue;
+
+            if (IsWallOrObstacle(hit.collider))
+            {
+                transform.position = hit.point;
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        transform.Translate(Vector2.right * moveDist);
 
         ScanBushesMidAir();
     }
@@ -152,10 +179,72 @@ public class Arrow : MonoBehaviour
             }
         }
 
-        if (collision.CompareTag("Obstacle") || collision.CompareTag("Wall"))
+        if (IsWallOrObstacle(collision))
         {
             Destroy(gameObject);
         }
+    }
+
+    /// <summary>
+    /// تشخیص دقیق و جامع انواع دیوارها، موانع محیطی، ستون‌ها و تایل‌مپ‌ها برای جلوگیری از عبور تیر
+    /// </summary>
+    public static bool IsWallOrObstacle(Collider2D col)
+    {
+        if (col == null) return false;
+
+        // بوته‌ها و مناطق تریگر شفاف مانع تیر نیستند
+        if (col.CompareTag("Bush")) return false;
+
+        // تگ‌های شناخته‌شده دیوار و موانع
+        if (col.CompareTag("Wall") || col.CompareTag("Obstacle") ||
+            col.CompareTag("Rock") || col.CompareTag("barrel") || col.CompareTag("box"))
+        {
+            return true;
+        }
+
+        // تایل‌مپ کلایدرها و کامپوزیت کلایدرهای نقشه
+        if (col.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>() != null || 
+            col.GetComponent<CompositeCollider2D>() != null)
+        {
+            return true;
+        }
+
+        // نام گیم‌آبجکت یا والد
+        string colName = col.gameObject.name.ToLower();
+        if (colName.Contains("wall") || colName.Contains("pillar") || 
+            colName.Contains("gate") || colName.Contains("door") || 
+            colName.Contains("obstacle") || colName.Contains("fence") ||
+            colName.Contains("barrier"))
+        {
+            return true;
+        }
+
+        if (col.transform.parent != null)
+        {
+            string pName = col.transform.parent.gameObject.name.ToLower();
+            if (pName.Contains("wall") || pName.Contains("pillar") || 
+                pName.Contains("gate") || pName.Contains("door") || 
+                pName.Contains("obstacle"))
+            {
+                return true;
+            }
+        }
+
+        // هر کلایدر فیزیکی سالید (غیر تریگر) که کاراکتر، تیر یا بومرنگ نباشد
+        if (!col.isTrigger)
+        {
+            if (col.GetComponentInParent<PlayerStateMachine>() == null &&
+                col.GetComponentInParent<EnemyBase>() == null &&
+                col.GetComponent<Arrow>() == null &&
+                col.GetComponent<EnemyArrow>() == null &&
+                col.GetComponent<HeavyArrow>() == null &&
+                col.GetComponent<ShieldBoomerang>() == null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void OnDrawGizmos()

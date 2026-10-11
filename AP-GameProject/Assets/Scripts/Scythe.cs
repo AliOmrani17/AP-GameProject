@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class Scythe : MonoBehaviour
 {
@@ -16,6 +16,7 @@ public class Scythe : MonoBehaviour
 
         rb.gravityScale = 0f;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        rb.useFullKinematicContacts = true;
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null)
@@ -41,6 +42,12 @@ public class Scythe : MonoBehaviour
         if (player != null && !player.isDead)
         {
             player.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
+
+        if (Arrow.IsWallOrObstacle(other))
+        {
             Destroy(gameObject);
         }
     }

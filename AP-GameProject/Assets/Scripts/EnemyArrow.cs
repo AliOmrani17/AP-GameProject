@@ -9,6 +9,15 @@ public class EnemyArrow : MonoBehaviour
     private int arrowFloor;
     private float timer;
 
+    private void Awake()
+    {
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.useFullKinematicContacts = true;
+        }
+    }
+
     public void Setup(int dmg, int floor)
     {
         this.damage = dmg;
@@ -18,7 +27,26 @@ public class EnemyArrow : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector2.right * speed * Time.deltaTime);
+        float moveDist = speed * Time.deltaTime;
+        Vector2 dir = transform.right;
+
+        // بررسی برخورد با دیوارها در طول مسیر حرکت برای جلوگیری از عبور تیر از دیوارها
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, dir, moveDist);
+        foreach (var hit in hits)
+        {
+            if (hit.collider == null || hit.collider.gameObject == gameObject) continue;
+            if (hit.collider.GetComponent<EnemyBase>() != null) continue;
+            if (hit.collider.GetComponent<EnemyArrow>() != null) continue;
+
+            if (Arrow.IsWallOrObstacle(hit.collider))
+            {
+                transform.position = hit.point;
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        transform.Translate(Vector2.right * moveDist);
 
         timer -= Time.deltaTime;
 
@@ -30,7 +58,7 @@ public class EnemyArrow : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // نادیده گرفتن برخورد تیر با سایر دشمنان یا سایر تیرها (بدون وابستگی شکننده به تگ)
+        // نادیده گرفتن برخورد تیر با سایر دشمنان یا سایر تیرها
         if (collision.GetComponent<EnemyBase>() != null || 
             collision.GetComponent<EnemyArrow>() != null || 
             collision.GetComponent<Arrow>() != null)
@@ -59,8 +87,10 @@ public class EnemyArrow : MonoBehaviour
                 player.TakeDamage(damage);
                 Destroy(gameObject);
             }
+            return;
         }
-        else if (SafeCompareTag(collision, "Obstacle") || SafeCompareTag(collision, "Wall"))
+
+        if (Arrow.IsWallOrObstacle(collision))
         {
             Destroy(gameObject);
         }

@@ -134,8 +134,26 @@ public class HeavyArrow : MonoBehaviour
 
     private void Update()
     {
+        float moveDist = speed * Time.deltaTime;
+        Vector2 dir = transform.right;
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, dir, moveDist);
+        foreach (var hit in hits)
+        {
+            if (hit.collider == null || hit.collider.gameObject == gameObject) continue;
+            if (hit.collider.gameObject == shooter) continue;
+
+            if (Arrow.IsWallOrObstacle(hit.collider))
+            {
+                transform.position = hit.point;
+                TriggerWindExplosion(transform.position);
+                Destroy(gameObject);
+                return;
+            }
+        }
+
         // حرکت مستقیم رو به جلو با سرعت بالا
-        transform.Translate(Vector2.right * speed * Time.deltaTime);
+        transform.Translate(Vector2.right * moveDist);
 
         // تولید حلقه‌های ملایم شکست صوتی در انتهای تیر (شبیه گلوله فراصوت انیمه‌ای)
         if (enableSlipstreamRings)
@@ -279,10 +297,11 @@ public class HeavyArrow : MonoBehaviour
         }
 
         // برخورد با دیوار و موانع محیطی: ایجاد انفجار نهایی باد و نابودی تیر
-        if (collision.CompareTag("Obstacle") || collision.CompareTag("Wall") || collision.gameObject.name.Contains("Wall") || collision.gameObject.name.Contains("Pillar"))
+        if (Arrow.IsWallOrObstacle(collision))
         {
             TriggerWindExplosion(transform.position);
             Destroy(gameObject);
+            return;
         }
     }
 
@@ -375,6 +394,7 @@ public class HeavyArrow : MonoBehaviour
         Rigidbody2D rb = arrowObj.AddComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
+        rb.useFullKinematicContacts = true;
 
         arrowObj.AddComponent<HeavyArrow>();
         return arrowObj;
